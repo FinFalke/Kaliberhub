@@ -1,5 +1,6 @@
 {
   "framework": "astro",
   "trailingSlash": true,
+  "crons": [{ "path": "/api/erinnern/", "schedule": "0 7 * * *" }],
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }

@@ -32,6 +32,7 @@ export function Booking() {
         <section>
           <h2>{t('bkManage')}</h2>
           <p>{t('bkManageText')}</p>
+          <p><a class="ghost" href={links.page('account')}>{t('acTitle')}</a></p>
         </section>
       </main>
     </Shell>

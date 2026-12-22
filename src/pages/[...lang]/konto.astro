@@ -1,0 +1,12 @@
+---
+import AccountIsland, { AccountFrame } from '../../components/Account.jsx';
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../lib/data.js';
+import { translator } from '../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base noindex lang={lang} path="konto/" title={`${t('acTitle')} | KaliberHub`} description={t('acLoginText')}>
+<AccountFrame lang={lang}><AccountIsland client:load lang={lang} /></AccountFrame>
+</Base>

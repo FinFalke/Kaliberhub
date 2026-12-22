@@ -46,6 +46,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
           <strong>KaliberHub</strong>
           <a href={links.page('law')}>{t('lawMore')}</a>
           <a href={links.page('sources')}>{t('footSources')}</a>
+          <a href={links.page('account')}>{t('acTitle')}</a>
           <a href={links.page('imprint')}>{t('footImprint')}</a>
           <a href={links.page('privacy')}>{t('footPrivacy')}</a>
           <p>{t('footLine')} {t('footData')} <a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>

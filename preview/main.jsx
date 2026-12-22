@@ -1,11 +1,13 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import '../src/styles.css';
+import { AccountPanel } from '../src/components/Account.jsx';
 import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
 import { Home } from '../src/components/Home.jsx';
 import { Models } from '../src/components/Models.jsx';
 import { Model } from '../src/components/Model.jsx';
+import { Shell } from '../src/components/Shell.jsx';
 import { SearchPanel } from '../src/components/Search.jsx';
 import { Partner } from '../src/components/Partner.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
@@ -74,6 +76,7 @@ function App() {
     view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
   } else if (hash === 'haendler') view = <Dealers />;
   else if (/^partner(-stand|-waffen)?$/.test(hash)) view = data.partner && data.index ? <Partner p={data.partner} sub={hash.slice(8)} guns={data.index} /> : wait;
+  else if (hash === 'konto') view = <Shell><main class="wrap searchpage account"><AccountPanel demo /></main></Shell>;
   else if (hash === 'buchen') view = <Booking />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;
   else if (hash === 'impressum' || hash === 'datenschutz') view = <Pending kind={hash === 'impressum' ? 'footImprint' : 'footPrivacy'} />;

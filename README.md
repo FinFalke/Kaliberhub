@@ -18,8 +18,13 @@ Prices and packages are in `src/lib/plans.js`, what each package includes in `sr
 ## Online payment (switched off)
 `/buchen/`: dealers and ranges choose a package, accept the terms and pay with a TWINT payment link. `api/abo.js` mails each order to info@kaliberhub.ch.
 A payment link charges once. For each renewal we have to send a new link; automatic TWINT charges need a payment provider (TWINT terms 3.3.5).
-To switch it on: 1. TWINT has approved the business in writing (its terms 6.2 exclude weapons without an extra agreement). 2. The Händlerbereich exists, because the terms promise that customers cancel there.
-3. The mailbox works (`SMTP_USER`, `SMTP_PASS`). 4. One payment link per amount is in `PAYLINKS` and `PAYMENT_ON` is true (`src/lib/plans.js`). 5. A lawyer has checked the terms; it is clear whether prices include VAT.
+To switch it on: 1. TWINT has approved the business in writing (its terms 6.2 exclude weapons without an extra agreement). 2. Vercel has a Postgres database (Storage > Neon, sets `DATABASE_URL`), and `SESSION_SECRET` and `CRON_SECRET` (two different random texts of 40 characters) are in its settings.
+3. The mailbox works (`SMTP_USER`, `SMTP_PASS`). 4. One payment link per amount is in `PAYLINKS` and `PAYMENT_ON` is true (`src/lib/plans.js`). 5. A lawyer has checked the terms; it is clear whether prices include VAT; company, address and VAT are filled in on the invoice (`acIssuer`, `acVat` in i18n.js).
+
+## Back office
+`/konto/`: customers log in with a link by email, cancel, and print invoices. Logged in as info@kaliberhub.ch, the same page lists all customers and has the button "Zahlung erhalten", which extends the subscription and writes the invoice.
+While payment is switched off the page works with invented customers and stores nothing. `api/erinnern.js` runs daily and mails the next payment link seven days before the paid time ends.
+Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 
 ## Premium partner pages
 `/partner/<id>/` with `stand/` and `waffen/`; the public site only has the invented example in `src/lib/partners.js`.
