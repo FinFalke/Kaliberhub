@@ -25,6 +25,8 @@ export function Shell({ children, wideHeaderSearch = true }) {
           <nav aria-label={t('menu')}>
             <a href={links.page('models')}>{t('navModels')}</a>
             <a href={links.page('law')}>{t('navLaw')}</a>
+            <a href={links.page('shops')}>{t('navShops')}</a>
+            <a href={links.page('ranges')}>{t('navRanges')}</a>
             <a href={links.page('dealers')}>{t('navDealers')}</a>
           </nav>
           {wideHeaderSearch && (

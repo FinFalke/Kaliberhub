@@ -7,6 +7,7 @@ Dealer listings and the reservation checkout can be added later as Astro server 
 - `npm run data` rebuilds the model data from the files in `sources/` (copied from the project's catalogue folder)
 - `python3 scripts/build_images.py <project-files folder>` rebuilds the pictures (needs Pillow)
 - `python3 scripts/build_logos.py <logo folder>` rebuilds the makers' logos
+- `python3 scripts/build_places.py <folder>` loads the dealers and shooting ranges from `dealers.csv` and `ranges.csv`
 - `npm run preview:build` builds the private one-page preview into `preview/dist/`
 
 The dealer page's form is sent by `api/kontakt.js` (a Vercel function) to info@kaliberhub.ch. It needs `SMTP_USER` and `SMTP_PASS`

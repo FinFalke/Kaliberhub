@@ -6,8 +6,11 @@ import { Home } from '../src/components/Home.jsx';
 import { Models } from '../src/components/Models.jsx';
 import { Model } from '../src/components/Model.jsx';
 import { SearchPanel } from '../src/components/Search.jsx';
+import { Place, Places } from '../src/components/Places.jsx';
 import { Law, NotFound, Pending, SearchPage, Sources } from '../src/components/Texts.jsx';
 import { startContact } from '../src/lib/contact.js';
+import { EXAMPLES } from '../src/lib/places.js';
+import { startPlaces } from '../src/lib/places-ui.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 import { lawExamples, overview, popularBrands, popularModels } from '../src/lib/popular.js';
 import { EMPTY } from '../src/lib/search.js';
@@ -16,7 +19,8 @@ import { PAGES, Site } from '../src/lib/site.js';
 const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
-const links = { asset: (p) => `./${p.replace('-klein', '')}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche' };
+const KIND = { dealer: 'geschaeft', range: 'stand' };
+const links = { asset: (p) => `./${p.replace('-klein', '')}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -41,6 +45,7 @@ function App() {
   useEffect(() => {
     const need = id ? `daten/modelle-${chunkOf(id)}.json` : hash === 'quellen' ? 'daten/fotos.json' : null;
     if (need && !data[need]) json(`./${need}`).then((d) => setData((old) => ({ ...old, [need]: d })));
+    if (/^(geschaeft-|stand-|waffengeschaefte$|schiessstaende$)/.test(hash) && !data.places) json('./daten/orte.json').then((d) => setData((old) => ({ ...old, places: [...EXAMPLES, ...d] })));
     if ((id || ['', 'start', 'waffen', 'waffenrecht'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
   }, [hash]);
 
@@ -56,7 +61,12 @@ function App() {
   } else if (hash === 'suche') view = <SearchPage><SearchPanel key={round} initial={filters} onChange={(f) => { filters = f; }} /></SearchPage>;
   else if (hash === 'waffenrecht') view = data.index ? <Law examples={lawExamples(data.index)} /> : wait;
   else if (hash === 'waffen') view = data.index ? <Models data={overview(data.index)} /> : wait;
-  else if (hash === 'haendler') view = <Dealers />;
+  else if (hash === 'waffengeschaefte' || hash === 'schiessstaende') view = data.places ? <Places kind={hash === 'schiessstaende' ? 'range' : 'dealer'} list={data.places} /> : wait;
+  else if (/^(geschaeft|stand)-/.test(hash)) {
+    const [, word, place] = hash.match(/^(geschaeft|stand)-(.*)$/);
+    const p = data.places?.find((x) => KIND[x.kind] === word && x.id === place);
+    view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
+  } else if (hash === 'haendler') view = <Dealers />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;
   else if (hash === 'impressum' || hash === 'datenschutz') view = <Pending kind={hash === 'impressum' ? 'footImprint' : 'footPrivacy'} />;
   else if (!hash || hash === 'start' || hash === 'kategorien') view = data.index ? <Home popular={popularModels(data.index)} brands={popularBrands(data.index)} /> : wait;
@@ -64,4 +74,5 @@ function App() {
   return <Site.Provider value={{ t, links, langLinks: Object.fromEntries(LANGS.map((l) => [l, `#${hash || 'start'}`])) }}>{view}</Site.Provider>;
 }
 startContact(null);
+startPlaces();
 render(<App />, document.getElementById('app'));

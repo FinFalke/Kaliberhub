@@ -1,0 +1,14 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths, places } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="schiessstaende/" title={`${t('rangesTitle')} | KaliberHub`} description={t('rangesText')}><Page view="Places" lang={lang} path="schiessstaende/" kind="range" list={places} /></Base>
+<script>
+  import { startPlaces } from '../../../lib/places-ui.js';
+  startPlaces();
+</script>

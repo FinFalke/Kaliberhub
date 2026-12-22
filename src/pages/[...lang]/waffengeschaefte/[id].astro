@@ -1,0 +1,16 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths, places } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => places.filter((p) => p.kind === 'dealer').map((p) => ({ params: { ...params, id: p.id }, props: { p } })));
+const { lang = 'de' } = Astro.params;
+const { p } = Astro.props;
+const t = translator(lang);
+const path = `waffengeschaefte/${p.id}/`;
+---
+<Base lang={lang} path={path} title={`${p.example ? t('exShop') : `${p.name}${p.city ? `, ${p.city}` : ''}`} | KaliberHub`} description={t('shopsText')}><Page view="Place" lang={lang} path={path} p={p} /></Base>
+<script>
+  import { startPlaces } from '../../../lib/places-ui.js';
+  startPlaces();
+</script>
