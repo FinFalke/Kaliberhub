@@ -1,64 +1,29 @@
-import { PAYMENT_ON, cost } from '../src/lib/plans.js';
+import { PAYMENT_ON, cost, payLink } from '../src/lib/plans.js';
+import { isEmail, isForeign, mailUs, readFields } from '../src/server/mail.js';
 
 /*
- * Starts the payment of a package: creates a Stripe Checkout page for a subscription that renews until it is cancelled.
- * Off until PAYMENT_ON is true in src/lib/plans.js and STRIPE_SECRET_KEY is set in Vercel.
- * The price always comes from plans.js, never from the browser.
+ * Books a package: mails the order to info@kaliberhub.ch and answers with the TWINT payment link for its price.
+ * Off until PAYMENT_ON is true and the links are filled in (src/lib/plans.js). The price never comes from the browser.
  */
-const NAMES = { pro: 'KaliberHub Händler', plus: 'KaliberHub Händler Plus', rangeplus: 'KaliberHub Partner (Schiessstand)' };
-const COMPANY = { de: 'Firma oder Verein', fr: 'Entreprise ou société', it: 'Ditta o società' };
-const TERMS = {
-  de: 'Das Abo verlängert sich automatisch, bis Sie kündigen. Kündigen können Sie jederzeit auf das Ende der bezahlten Zeit.',
-  fr: 'L’abonnement se renouvelle automatiquement jusqu’à résiliation, possible à tout moment pour la fin de la période payée.',
-  it: 'L’abbonamento si rinnova automaticamente fino alla disdetta, possibile in ogni momento per la fine del periodo pagato.',
-};
+const FIELDS = { company: 200, name: 200, email: 200, address: 200, plan: 20, interval: 10, lang: 2 };
 const answer = (status, data = {}) => Response.json(data, { status });
 
 export async function POST(request) {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!PAYMENT_ON || !key) return answer(503);
-  const site = new URL(request.url).origin;
-  const origin = request.headers.get('origin');
-  if (origin && origin !== site) return answer(403);
+  if (!PAYMENT_ON) return answer(503);
+  if (isForeign(request)) return answer(403);
   const body = await request.json().catch(() => null);
-  const { plan, interval } = body ?? {};
-  const club = body?.club === 'yes';
-  const lang = Object.hasOwn(TERMS, body?.lang) ? body.lang : 'de';
-  const price = cost(plan, interval, club);
-  if (!price) return answer(400);
-
-  const root = `${site}/${lang === 'de' ? '' : `${lang}/`}`;
-  const form = {
-    mode: 'subscription',
-    locale: lang,
-    success_url: `${root}buchen/danke/`,
-    cancel_url: `${root}buchen/`,
-    'line_items[0][quantity]': 1,
-    'line_items[0][price_data][currency]': 'chf',
-    'line_items[0][price_data][unit_amount]': Math.round(price * 100),
-    'line_items[0][price_data][recurring][interval]': interval,
-    'line_items[0][price_data][product_data][name]': NAMES[plan] + (club ? ', Verein' : ''),
-    billing_address_collection: 'required',
-    'phone_number_collection[enabled]': true,
-    'custom_fields[0][key]': 'company',
-    'custom_fields[0][type]': 'text',
-    'custom_fields[0][label][type]': 'custom',
-    'custom_fields[0][label][custom]': COMPANY[lang],
-    'custom_text[submit][message]': TERMS[lang],
-    'subscription_data[metadata][plan]': plan,
-    'subscription_data[metadata][club]': club ? 'yes' : 'no',
-  };
-  try {
-    const reply = await fetch('https://api.stripe.com/v1/checkout/sessions', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'stripe-version': '2025-06-30.basil' },
-      body: new URLSearchParams(form),
-    });
-    const session = await reply.json();
-    if (!reply.ok) throw new Error(session.error?.message);
-    return answer(200, { url: session.url });
-  } catch (error) {
-    console.error('Payment:', error.message);
-    return answer(502);
-  }
+  if (!body || typeof body !== 'object' || body.fax || body.terms !== 'yes') return answer(400);
+  const f = readFields(body, FIELDS);
+  const club = body.club === 'yes';
+  const price = cost(f.plan, f.interval, club);
+  if (!price || !f.company || !f.name || !f.address || !isEmail(f.email)) return answer(400);
+  const url = payLink(f.plan, f.interval, club);
+  if (!url) return answer(503);
+  const status = await mailUs(f, `Buchung von ${f.company}`, [
+    `Paket: ${f.plan}${club ? ' (Verein, bitte prüfen)' : ''}`, `Betrag: CHF ${price} pro ${f.interval === 'year' ? 'Jahr' : 'Monat'}`,
+    `Firma: ${f.company}`, `Name: ${f.name}`, `E-Mail: ${f.email}`, `Adresse: ${f.address}`, `Sprache: ${f.lang}`,
+    `Abo-Bedingungen akzeptiert (automatische Verlängerung): ja, ${new Date().toISOString()}`, '',
+    'Bitte im TWINT Business Portal prüfen, ob die Zahlung eingegangen ist, bevor das Paket eingerichtet wird.',
+  ].join('\n'));
+  return status === 200 ? answer(200, { url }) : answer(status);
 }

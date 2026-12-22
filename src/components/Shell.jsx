@@ -71,7 +71,7 @@ export function Badge({ badge }) {
 }
 
 /** One gun in a grid. `e` is an entry of public/daten/suche.json. */
-export function Card({ e }) {
+export function Card({ e, extra }) {
   const { t, links } = useSite();
   const cal = e.c ?? [];
   const spec = [cal.slice(0, 2).map(t.caliber).join(', ') + (cal.length > 2 ? ' …' : ''), /^[\d.]+$/.test(e.l ?? '') && `${e.l} mm`, t.type(e.t)].filter(Boolean).join(' · ');
@@ -86,6 +86,7 @@ export function Card({ e }) {
         <b>{e.n}</b>
         <span class="spec">{spec}</span>
         {e.v > 0 && <small>{e.v === 1 ? t('variant1') : t('variantsN', { n: e.v })}</small>}
+        {extra}
       </span>
     </a>
   );

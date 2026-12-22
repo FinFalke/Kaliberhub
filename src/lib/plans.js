@@ -1,9 +1,10 @@
 /** Packages, prices and the switch for online payment. The pages and api/abo.js both use this file. */
 
-/** Set to true only after the payment provider has approved KaliberHub and its keys are in Vercel (see README.md). */
+/** Set to true only when everything under "Online payment" in README.md is done. */
 export const PAYMENT_ON = false;
-/** The address of Stripe's customer portal, where customers cancel and find their invoices. */
-export const PORTAL = '';
+/** TWINT payment links from the TWINT Business Portal, one per amount: 'pro-month', 'pro-year', 'plus-month', 'plus-year', 'rangeplus-month', 'rangeplus-year', 'rangeplus-month-club', 'rangeplus-year-club'. */
+export const PAYLINKS = {};
+export const payLink = (id, interval, club) => PAYLINKS[`${id}-${interval}${club ? '-club' : ''}`];
 
 /** Prices in CHF a month; 0 is free. `club` is the price for shooting clubs. Change prices only here. */
 export const PLANS = {

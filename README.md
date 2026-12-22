@@ -16,10 +16,14 @@ The dealer page's form is sent by `api/kontakt.js` (a Vercel function) to info@k
 Prices and packages are in `src/lib/plans.js`, what each package includes in `src/components/Dealers.jsx`.
 
 ## Online payment (switched off)
-`/buchen/` lets dealers and ranges choose a package; `api/abo.js` then opens a Stripe page for a subscription that renews until cancelled.
-To switch it on: 1. Stripe has approved KaliberHub in writing. 2. In Stripe, turn on cards and TWINT, the customer portal link (cancelling at the end of the paid period, invoices, change of card)
-and the emails to customers for payments, invoices and failed payments. 3. Put `STRIPE_SECRET_KEY` into the Vercel settings, first with a test key. 4. In `plans.js` fill in `PORTAL` and set `PAYMENT_ON` to true.
-A new booking is set up by hand; check there that a club really is one. Before launch: terms of business (AGB), and whether the prices include VAT.
+`/buchen/`: dealers and ranges choose a package, accept the terms and pay with a TWINT payment link. `api/abo.js` mails each order to info@kaliberhub.ch.
+A payment link charges once. For each renewal we have to send a new link; automatic TWINT charges need a payment provider (TWINT terms 3.3.5).
+To switch it on: 1. TWINT has approved the business in writing (its terms 6.2 exclude weapons without an extra agreement). 2. The Händlerbereich exists, because the terms promise that customers cancel there.
+3. The mailbox works (`SMTP_USER`, `SMTP_PASS`). 4. One payment link per amount is in `PAYLINKS` and `PAYMENT_ON` is true (`src/lib/plans.js`). 5. A lawyer has checked the terms; it is clear whether prices include VAT.
+
+## Premium partner pages
+`/partner/<id>/` with `stand/` and `waffen/`; the public site only has the invented example in `src/lib/partners.js`.
+A draft for a real business goes into `preview/partner-draft/` (ignored by git) and appears only in the private preview, until the business has agreed.
 
 Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/components/`.
 

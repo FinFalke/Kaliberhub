@@ -57,7 +57,7 @@ export function Dealers() {
         </section>
 
         <section class="split">
-          <div><h2>{t('dlRange')}</h2><p>{t('dlRangeText')}</p><p><a href={links.place('range', 'beispiel')}>{t('seeExample')} →</a></p></div>
+          <div><h2>{t('dlRange')}</h2><p>{t('dlRangeText')}</p><p><a href={links.partner('beispiel')}>{t('paSeeExample')} →</a></p></div>
           <div class="box sample">
             <p class="spec">{t('dlExample')}</p>
             <div class="stand"><b>{t('dlRangeName')}</b><em>{t('dlPartner')}</em></div>

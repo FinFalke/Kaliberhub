@@ -1,0 +1,14 @@
+---
+import Page from '../../../../components/Page.jsx';
+import Base from '../../../../layouts/Base.astro';
+import { index, langPaths } from '../../../../lib/data.js';
+import { translator } from '../../../../lib/i18n.js';
+import { PARTNERS } from '../../../../lib/partners.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => PARTNERS.flatMap((p) => ['', 'stand', 'waffen'].map((sub) => ({ params: { ...params, id: p.id, sub: sub || undefined }, props: { p, sub } }))));
+const { lang = 'de' } = Astro.params;
+const { p, sub } = Astro.props;
+const t = translator(lang);
+const path = `partner/${p.id}/${sub ? `${sub}/` : ''}`;
+const guns = sub === 'waffen' ? index.filter((e) => p.guns.some((g) => g.id === e.i)) : [];
+---
+<Base noindex={p.example} lang={lang} path={path} title={`${p.example ? t('exRange') : p.name}: ${t({ '': 'paPremium', stand: 'paRange', waffen: 'paGuns' }[sub])} | KaliberHub`} description={t(sub === 'waffen' ? 'paGunsText' : 'paRangeText')}><Page view="Partner" lang={lang} path={path} p={p} sub={sub} guns={guns} /></Base>

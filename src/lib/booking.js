@@ -26,7 +26,7 @@ export function startBooking() {
     try {
       const answer = await fetch('/api/abo/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
       const { url } = await answer.json();
-      if (!answer.ok || new URL(url).hostname !== 'checkout.stripe.com') throw new Error('no payment page');
+      if (!answer.ok || !url) throw new Error('no payment page');
       location.href = url;
     } catch {
       status.textContent = texts.fail;

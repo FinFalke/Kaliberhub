@@ -5,3 +5,4 @@ preview/dist/
 .vercel/
 sources/search-volumes.csv
 sources/volume-notes.csv
+preview/partner-draft/
