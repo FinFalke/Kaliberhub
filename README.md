@@ -11,7 +11,15 @@ Dealer listings and the reservation checkout can be added later as Astro server 
 - `npm run preview:build` builds the private one-page preview into `preview/dist/`
 
 The dealer page's form is sent by `api/kontakt.js` (a Vercel function) to info@kaliberhub.ch. It needs `SMTP_USER` and `SMTP_PASS`
-(a Google app password for that mailbox) in the Vercel project's settings. Prices are in `src/components/Dealers.jsx`.
+(a Google app password for that mailbox) in the Vercel project's settings.
+
+Prices and packages are in `src/lib/plans.js`, what each package includes in `src/components/Dealers.jsx`.
+
+## Online payment (switched off)
+`/buchen/` lets dealers and ranges choose a package; `api/abo.js` then opens a Stripe page for a subscription that renews until cancelled.
+To switch it on: 1. Stripe has approved KaliberHub in writing. 2. In Stripe, turn on cards and TWINT, the customer portal link (cancelling at the end of the paid period, invoices, change of card)
+and the emails to customers for payments, invoices and failed payments. 3. Put `STRIPE_SECRET_KEY` into the Vercel settings, first with a test key. 4. In `plans.js` fill in `PORTAL` and set `PAYMENT_ON` to true.
+A new booking is set up by hand; check there that a club really is one. Before launch: terms of business (AGB), and whether the prices include VAT.
 
 Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/components/`.
 

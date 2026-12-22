@@ -1,0 +1,14 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base noindex lang={lang} path="buchen/" title={`${t('bkTitle')} | KaliberHub`} description={t('bkLead')}><Page view="Booking" lang={lang} path="buchen/" /></Base>
+<script>
+  import { startBooking } from '../../../lib/booking.js';
+  startBooking();
+</script>

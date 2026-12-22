@@ -1,14 +1,7 @@
+import { PAYMENT_ON, PLANS, YEARLY, cost } from '../lib/plans.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { Badge, Shell } from './Shell.jsx';
 
-/** Planned prices in CHF a month; 0 is free. `club` is the price for shooting clubs. Change prices and packages only here. */
-export const PLANS = {
-  dlDealers: [{ id: 'start', price: 0 }, { id: 'pro', price: 90 }, { id: 'plus', price: 190 }],
-  dlRanges: [{ id: 'range', price: 0 }, { id: 'rangeplus', price: 90, club: 45 }],
-};
-/** Discount in percent for a yearly subscription. */
-const YEARLY = 10;
-const year = (price) => (price * 12 * (100 - YEARLY)) / 100;
 /** What each package includes, in the order of PLANS; a text key shows its text next to the check. */
 const FEATURES = {
   dlDealers: { page: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], media: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], setup: [0, 0, 1] },
@@ -22,7 +15,7 @@ function PriceTable({ group }) {
       <thead>
         <tr>
           <th scope="col"><span class="sr">{t('priceFeature')}</span></th>
-          {PLANS[group].map(({ id, price, club }) => <th scope="col"><b>{t(`plan_${id}`)}</b><strong>{price ? `CHF ${price}` : t('dlFree')}</strong>{price > 0 && <><small>{t('dlMonth')}</small><small class="year">{t('yearPrice', { n: t.number(year(price)) })}</small></>}{club && <small class="club">{t('clubPrice', { n: club })}<br />{t('yearPrice', { n: t.number(year(club)) })}</small>}</th>)}
+          {PLANS[group].map(({ id, price, club }) => <th scope="col"><b>{t(`plan_${id}`)}</b><strong>{price ? `CHF ${price}` : t('dlFree')}</strong>{price > 0 && <><small>{t('dlMonth')}</small><small class="year">{t('yearPrice', { n: t.number(cost(id, 'year')) })}</small></>}{club && <small class="club">{t('clubPrice', { n: club })}<br />{t('yearPrice', { n: t.number(cost(id, 'year', true)) })}</small>}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -75,8 +68,9 @@ export function Dealers() {
 
         <section id="preise">
           <h2>{t('dlPrices')}</h2>
-          <p class="lead">{t('dlPricesText')} {t('yearText', { p: YEARLY, n: PLANS.dlDealers[1].price, m: year(PLANS.dlDealers[1].price) / 12 })}</p>
+          <p class="lead">{t('dlPricesText')} {t('yearText', { p: YEARLY, n: PLANS.dlDealers[1].price, m: cost('pro', 'year') / 12 })}</p>
           {Object.keys(PLANS).map((group) => <><h3>{t(group)}</h3><PriceTable group={group} />{group === 'dlRanges' && <p>{t('clubText')}</p>}</>)}
+          <p><a href={links.page('booking')}>{t(PAYMENT_ON ? 'bkLink' : 'bkLinkOff')} →</a></p>
         </section>
 
         <section id="anfrage">

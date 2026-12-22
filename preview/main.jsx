@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import '../src/styles.css';
+import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
 import { Home } from '../src/components/Home.jsx';
 import { Models } from '../src/components/Models.jsx';
@@ -8,6 +9,7 @@ import { Model } from '../src/components/Model.jsx';
 import { SearchPanel } from '../src/components/Search.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
 import { Law, NotFound, Pending, SearchPage, Sources } from '../src/components/Texts.jsx';
+import { startBooking } from '../src/lib/booking.js';
 import { startContact } from '../src/lib/contact.js';
 import { EXAMPLES } from '../src/lib/places.js';
 import { startPlaces } from '../src/lib/places-ui.js';
@@ -67,6 +69,7 @@ function App() {
     const p = data.places?.find((x) => KIND[x.kind] === word && x.id === place);
     view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
   } else if (hash === 'haendler') view = <Dealers />;
+  else if (hash === 'buchen') view = <Booking />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;
   else if (hash === 'impressum' || hash === 'datenschutz') view = <Pending kind={hash === 'impressum' ? 'footImprint' : 'footPrivacy'} />;
   else if (!hash || hash === 'start' || hash === 'kategorien') view = data.index ? <Home popular={popularModels(data.index)} brands={popularBrands(data.index)} /> : wait;
@@ -75,4 +78,5 @@ function App() {
 }
 startContact(null);
 startPlaces();
+startBooking();
 render(<App />, document.getElementById('app'));

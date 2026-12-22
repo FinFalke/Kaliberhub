@@ -21,7 +21,9 @@ for kind, file in (('dealer', 'dealers.csv'), ('range', 'ranges.csv')):
                  hours=r['opening_hours'], source=r['source'], sourceUrl=web(r['source_url']), date=r['source_date'], licence=r['licence'], dist=[int(float(d)) for d in split(r.get('distances_m'))],
                  disc=split(r.get('disciplines')), indoor=r.get('indoor', '').lower(), operator=r.get('operator', ''), services=split(r.get('services')))
         if r.get('name_generated') == 'yes': p['placeOnly'] = True
-        if r.get('address_note'): p['noShop'] = True
+        note = r.get('address_note') or ''
+        if note == 'by appointment only': p['byAppointment'] = True
+        elif note: p['noShop'] = True
         assert set(p['disc'] + p['services']) <= WORDS, r['id']
         p = {k: v for k, v in p.items() if v or k in ('dist', 'city', 'canton')}
         out.append(p)

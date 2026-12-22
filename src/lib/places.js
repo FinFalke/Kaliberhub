@@ -18,9 +18,12 @@ export const EXAMPLES = [
   { id: 'beispiel', kind: 'range', example: true, hours: 'We 18:00-20:00; Sa 09:00-12:00', dist: [25, 50, 300], indoor: 'no' },
 ];
 
+const NTH = { de: ['ab dem', 'im Monat'], fr: ['dès le', 'du mois'], it: ['dal', 'del mese'] };
+const SEASON = { de: { Apr: 'April', Sep: 'September', Oct: 'Oktober', Mar: 'März' }, fr: { Apr: 'avril', Sep: 'septembre', Oct: 'octobre', Mar: 'mars' }, it: { Apr: 'aprile', Sep: 'settembre', Oct: 'ottobre', Mar: 'marzo' } };
 const DAYS = { de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So', 'Feiertage', 'geschlossen'], fr: ['lu', 'ma', 'me', 'je', 've', 'sa', 'di', 'jours fériés', 'fermé'], it: ['lu', 'ma', 'me', 'gi', 've', 'sa', 'do', 'festivi', 'chiuso'] };
 /** Turns simple OpenStreetMap opening hours into readable lines. */
 export function readHours(text, lang) {
   const words = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su', 'PH', 'off'];
-  return text.split(';').map((part) => part.trim().replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off|closed)\b/g, (w) => DAYS[lang][words.indexOf(w === 'closed' ? 'off' : w)]).replace(/-/g, '–').replace(/,(?=\S)/g, ', ')).filter(Boolean);
+  const nth = (list) => (list.includes('-') ? `(${NTH[lang][0]} 2. ${NTH[lang][1]})` : `(${list}. ${NTH[lang][1]})`);
+  return text.split(';').map((part) => part.trim().replace(/\[2-5\]/g, ` ${nth('2-5')}`).replace(/\[([\d,]+)\]/g, (_, n) => ` ${nth(n)}`).replace(/\b(Apr|Sep|Oct|Mar)\b/g, (m) => SEASON[lang][m]).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off|closed)\b/g, (w) => DAYS[lang][words.indexOf(w === 'closed' ? 'off' : w)]).replace(/-/g, '–').replace(/,(?=\S)/g, ', ')).filter(Boolean);
 }
