@@ -1,0 +1,12 @@
+{
+ "Beretta": {
+  "file": "beretta.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Beretta_logo.svg",
+  "licence": "Public domain"
+ },
+ "Colt": {
+  "file": "colt.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Colt_logo.png",
+  "licence": "Public domain"
+ }
+}

@@ -1,0 +1,20 @@
+import { createContext } from 'preact';
+import { useContext } from 'preact/hooks';
+
+export const EMAIL = 'info@kaliberhub.ch';
+export const PAGES = { home: '', models: 'waffen', search: 'suche', law: 'waffenrecht', dealers: 'haendler', sources: 'quellen', imprint: 'impressum', privacy: 'datenschutz' };
+
+/** Addresses of the real website, e.g. /waffen/glock-17/ or /fr/suche/?q=k31 */
+export function siteLinks(lang) {
+  const root = lang === 'de' ? '/' : `/${lang}/`;
+  return {
+    asset: (path) => `/${path}`,
+    page: (name) => root + (PAGES[name] ? `${PAGES[name]}/` : ''),
+    model: (id) => `${root}waffen/${id}/`,
+    search: (filters) => `${root}suche/?${new URLSearchParams(filters)}`,
+  };
+}
+
+export const Site = createContext(null);
+/** { t, links, langLinks } for the page being drawn */
+export const useSite = () => useContext(Site);

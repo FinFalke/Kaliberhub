@@ -1,0 +1,10 @@
+---
+import Page from '../../components/Page.jsx';
+import Base from '../../layouts/Base.astro';
+import { langPaths, photoList } from '../../lib/data.js';
+import { translator } from '../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="quellen/" title={`${t('footSources')} | KaliberHub`} description={t('homeDesc')}><Page view="Sources" lang={lang} path="quellen/" photos={photoList} /></Base>

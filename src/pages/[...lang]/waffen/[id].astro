@@ -1,0 +1,12 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths, models, similarTo } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => models.map((m) => ({ params: { ...params, id: m.id }, props: { m } })));
+const { lang = 'de' } = Astro.params;
+const { m } = Astro.props;
+const t = translator(lang);
+const path = `waffen/${m.id}/`;
+---
+<Base lang={lang} path={path} title={`${t('modelTitle', { m: m.name })} | KaliberHub`} description={t('modelDesc', { m: m.name })}><Page view="Model" lang={lang} path={path} m={m} similar={similarTo(m)} /></Base>

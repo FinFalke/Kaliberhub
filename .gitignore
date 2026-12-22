@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+preview/dist/
+.vercel/
+sources/search-volumes.csv
+sources/volume-notes.csv

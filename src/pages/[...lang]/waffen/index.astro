@@ -1,0 +1,10 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { index, langPaths, overview } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="waffen/" title={`${t('navModels')} | KaliberHub`} description={t('homeDesc')}><Page view="Models" lang={lang} path="waffen/" data={overview(index)} /></Base>

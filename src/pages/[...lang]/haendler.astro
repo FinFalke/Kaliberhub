@@ -1,0 +1,14 @@
+---
+import Page from '../../components/Page.jsx';
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../lib/data.js';
+import { translator } from '../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="haendler/" title={`${t('dlTitle')} | KaliberHub`} description={t('dlLead')}><Page view="Dealers" lang={lang} path="haendler/" /></Base>
+<script>
+  import { startContact } from '../../lib/contact.js';
+  startContact('/api/kontakt/');
+</script>

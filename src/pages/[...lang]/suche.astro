@@ -1,0 +1,13 @@
+---
+import SearchFrame from '../../components/SearchFrame.jsx';
+import SearchIsland from '../../components/Search.jsx';
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../lib/data.js';
+import { translator } from '../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="suche/" title={`${t('searchTitle')} | KaliberHub`} description={t('homeDesc')}>
+<SearchFrame lang={lang}><SearchIsland client:load lang={lang} /></SearchFrame>
+</Base>

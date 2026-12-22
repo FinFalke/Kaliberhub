@@ -1,0 +1,25 @@
+"""Converts the makers' logos to web sizes. Usage: build_logos.py <folder with the downloaded logos and m.json>"""
+import json, re, shutil, sys
+from pathlib import Path
+from PIL import Image, ImageChops
+src = Path(sys.argv[1]); root = Path(__file__).parent.parent
+FILES = {'Beretta': ('beretta.svg', 'Beretta logo.svg'), 'Blaser': ('blaser.svg', 'Logo Blaser Jagdwaffen.svg'), 'Heckler & Koch': ('heckler-koch.svg', 'Heckler & Koch logo.svg'),
+         'Walther': ('walther.svg', 'Walther Logo.svg'), 'Steyr': ('steyr.jpg', 'STEYR ARMS GmbH Logo 2019.jpg'), 'Mauser': ('mauser.svg', 'Mauser Logo.svg'), 'Benelli': ('benelli.svg', 'Logo Benelli Armi.svg'),
+         'Sako': ('sako.png', 'Sako.png'), 'Browning': ('browning.png', 'Browning text logo.png'), 'Colt': ('colt.png', 'Colt logo.png')}
+info = {m['t'][5:]: m for m in json.loads((src/'m.json').read_text())}
+out = {}
+for brand, (file, title) in FILES.items():
+    if not (src/file).exists(): print('missing', brand); continue
+    m = info[title]; name = file
+    if file.endswith('.svg'):
+        text = (src/file).read_text(encoding='utf-8')
+        assert not re.search(r'<script|\son\w+=|href="https?:', text), file
+        shutil.copyfile(src/file, root/'public/marken'/file)
+    else:
+        name = file[:-4] + '.webp'
+        im = Image.open(src/file).convert('RGBA'); bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); im = bg.convert('RGB')
+        box = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).convert('L').point(lambda v: 255 if v > 20 else 0).getbbox()
+        im = im.crop(box); im.thumbnail((400, 240), Image.LANCZOS); im.save(root/'public/marken'/name, quality=90)
+    out[brand] = dict(file=name, source=m['page'], licence=m['lic'])
+(root/'src/data/logos.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+print(len(out), 'logos')

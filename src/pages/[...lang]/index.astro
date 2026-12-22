@@ -1,0 +1,10 @@
+---
+import Page from '../../components/Page.jsx';
+import Base from '../../layouts/Base.astro';
+import { index, langPaths, popularBrands, popularModels } from '../../lib/data.js';
+import { translator } from '../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="" title={t('homeTitle')} description={t('homeDesc')}><Page view="Home" lang={lang} path="" popular={popularModels(index)} brands={popularBrands(index)} /></Base>

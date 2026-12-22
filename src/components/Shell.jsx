@@ -1,0 +1,90 @@
+import LOGOS from '../data/logos.json';
+import { LANGS } from '../lib/i18n.js';
+import { EMAIL, useSite } from '../lib/site.js';
+
+const Logo = () => (
+  <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" class="logo">
+    <circle cx="20" cy="20" r="18.4" /><circle cx="20" cy="20" r="7.4" />
+    <text x="20" y="10.9" text-anchor="middle">CH</text><text x="20" y="33.9" text-anchor="middle">26</text>
+  </svg>
+);
+
+export function SearchLink({ filters, children, ...rest }) {
+  const { links } = useSite();
+  return <a href={links.search(filters)} data-filters={JSON.stringify(filters)} {...rest}>{children}</a>;
+}
+
+export function Shell({ children, wideHeaderSearch = true }) {
+  const { t, links, langLinks } = useSite();
+  return (
+    <>
+      <p class="strip">{t('preview')}</p>
+      <header class="top">
+        <div class="wrap">
+          <a class="brand" href={links.page('home')}><Logo /><span>KaliberHub</span></a>
+          <nav aria-label={t('menu')}>
+            <a href={links.page('models')}>{t('navModels')}</a>
+            <a href={links.page('law')}>{t('navLaw')}</a>
+            <a href={links.page('dealers')}>{t('navDealers')}</a>
+          </nav>
+          {wideHeaderSearch && (
+            <form class="mini" role="search" action={links.page('search')} data-search>
+              <input type="search" name="q" aria-label={t('search')} placeholder={t('placeholder')} autocomplete="off" />
+              <button aria-label={t('go')}><SearchIcon /></button>
+            </form>
+          )}
+          <div class="langs" role="group" aria-label={t('language')}>
+            {LANGS.map((l) => <a href={langLinks[l]} data-lang={l} hreflang={l} lang={l} aria-current={l === t.lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+          </div>
+        </div>
+      </header>
+      {children}
+      <footer class="foot">
+        <div class="wrap">
+          <strong>KaliberHub</strong>
+          <a href={links.page('law')}>{t('lawMore')}</a>
+          <a href={links.page('sources')}>{t('footSources')}</a>
+          <a href={links.page('imprint')}>{t('footImprint')}</a>
+          <a href={links.page('privacy')}>{t('footPrivacy')}</a>
+          <p>{t('footLine')} {t('footData')} <a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export const SearchIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>;
+
+/** The maker's logo, or its name where we have no logo we may use. */
+export function BrandLogo({ name }) {
+  const { links } = useSite();
+  const logo = LOGOS[name];
+  return <span class="logobox">{logo ? <img src={links.asset(`marken/${logo.file}`)} alt={name} loading="lazy" /> : <b>{name}</b>}</span>;
+}
+
+export function Badge({ badge }) {
+  const { t } = useSite();
+  const p = t.permit(badge);
+  return <span class={`badge ${p.tone}`}>{p.label}</span>;
+}
+
+/** One gun in a grid. `e` is an entry of public/daten/suche.json. */
+export function Card({ e }) {
+  const { t, links } = useSite();
+  const cal = e.c ?? [];
+  const spec = [cal.slice(0, 2).map(t.caliber).join(', ') + (cal.length > 2 ? ' …' : ''), /^[\d.]+$/.test(e.l ?? '') && `${e.l} mm`, t.type(e.t)].filter(Boolean).join(' · ');
+  const [file, clean] = e.f || [];
+  return (
+    <a class="card" href={links.model(e.i)}>
+      <span class={`pic ${file ? (clean ? 'clean' : 'full') : ''}`}>
+        {file ? <img src={links.asset(`fotos/${file}-klein.webp`)} alt={e.n} loading="lazy" /> : e.s && <img src={links.asset(`symbol/${e.s}.svg`)} alt="" loading="lazy" />}
+      </span>
+      <span class="body">
+        <Badge badge={e.p ?? ''} />
+        <b>{e.n}</b>
+        <span class="spec">{spec}</span>
+        {e.v > 0 && <small>{e.v === 1 ? t('variant1') : t('variantsN', { n: e.v })}</small>}
+      </span>
+    </a>
+  );
+}
