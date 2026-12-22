@@ -59,11 +59,11 @@ export function Place({ p }) {
   const town = p.example ? `0000 ${t('exCity')}` : [p.zip, p.city].filter(Boolean).join(' ');
   const services = p.example && shop ? t('exServices').split('|') : (p.services ?? []).map((w) => t(`w_${w}`));
   const rows = [
-    [t('address'), (street || town) && <>{street}{street && town && <br />}{town}{(p.byAppointment || p.noShop) && <><br />{t(p.byAppointment ? 'byAppointment' : 'noShop')}</>}</>],
+    [t('address'), (street || town) && <>{street}{street && town && <br />}{town}</>],
     [t('phone'), p.phone && <a href={`tel:${p.phone.replace(/[^+\d]/g, '')}`}>{p.phone}</a>],
     ['E-Mail', p.email && <a href={`mailto:${p.email}`}>{p.email}</a>],
     [t('website'), p.website && <a href={p.website} rel="nofollow">{host(p.website)}</a>],
-    [t(shop ? 'hours' : 'shootHours'), p.hours && readHours(p.hours, t.lang).map((h) => <>{h}<br /></>)],
+    [t(shop ? 'hours' : 'shootHours'), (p.hours || p.note) && <>{p.hours && readHours(p.hours, t.lang).map((h) => <>{h}<br /></>)}{p.note && t(p.note)}</>],
     [t('distances'), p.dist?.length > 0 && `${p.dist.join(', ')} m`],
     [t('disciplines'), p.disc?.map((w) => t(`w_${w}`)).join(', ')],
     [t('indoor'), p.indoor && t(p.indoor === 'yes' ? 'indoorYes' : 'indoorNo')],
