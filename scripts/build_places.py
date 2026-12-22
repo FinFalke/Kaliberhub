@@ -1,13 +1,16 @@
-"""Turns the public dealer and range lists into src/data/places.json. Usage: build_places.py <folder with dealers.csv and ranges.csv>"""
+"""Turns the public dealer and range lists into public/daten/haendler.json and schiessstaende.json. They stay two files:
+the range list holds OpenStreetMap data and is under the share-alike licence ODbL, the dealer list is not.
+ Usage: build_places.py <folder with dealers.csv and ranges.csv>"""
 import csv, json, re, sys
 from pathlib import Path
-root = Path(__file__).parent.parent; src = Path(sys.argv[1]); out = []
+root = Path(__file__).parent.parent; src = Path(sys.argv[1]); totals = {}
 CANTONS = set('AG AI AR BE BL BS FR GE GL GR JU LU NE NW OW SG SH SO SZ TG TI UR VD VS ZG ZH'.split())
+WORDS = set('gunsmith hunting sport auction reloading rifle pistol smallbore clay'.split())  # translated in i18n.js as w_...
 split = lambda s: [x.strip() for x in (s or '').split('|') if x.strip()]
 web = lambda s: s if re.match(r'https?://[^\s/]+\.[^\s]+$', s or '') else ''
 for kind, file in (('dealer', 'dealers.csv'), ('range', 'ranges.csv')):
     if not (src/file).exists(): print('missing', file); continue
-    seen = set()
+    seen = set(); out = []
     for r in csv.DictReader(open(src/file, encoding='utf-8-sig')):
         r = {k: (v or '').strip() for k, v in r.items()}
         assert re.fullmatch(r'[a-z0-9-]+', r['id']) and r['id'] not in seen | {'beispiel'} and r['name'], r
@@ -17,7 +20,14 @@ for kind, file in (('dealer', 'dealers.csv'), ('range', 'ranges.csv')):
         p = dict(id=r['id'], kind=kind, name=r['name'], street=r['street'], zip=r['zip'], city=r['city'], canton=canton, lat=r['lat'], lon=r['lon'], website=web(r['website']), phone=r['phone'], email=r.get('email', ''),
                  hours=r['opening_hours'], source=r['source'], sourceUrl=web(r['source_url']), date=r['source_date'], licence=r['licence'], dist=[int(float(d)) for d in split(r.get('distances_m'))],
                  disc=split(r.get('disciplines')), indoor=r.get('indoor', '').lower(), operator=r.get('operator', ''), services=split(r.get('services')))
+        if r.get('name_generated') == 'yes': p['placeOnly'] = True
+        if r.get('address_note'): p['noShop'] = True
+        assert set(p['disc'] + p['services']) <= WORDS, r['id']
+        p = {k: v for k, v in p.items() if v or k in ('dist', 'city', 'canton')}
         out.append(p)
-out.sort(key=lambda p: (p['city'].lower(), p['name'].lower()))
-(root/'src/data/places.json').write_text('[\n' + ',\n'.join(json.dumps(p, ensure_ascii=False) for p in out) + '\n]\n', encoding='utf-8')
-print(len(out), 'entries', {k: sum(p['kind'] == k for p in out) for k in ('dealer', 'range')})
+    out.sort(key=lambda p: (p['city'].lower(), p['name'].lower()))
+    target = 'haendler' if kind == 'dealer' else 'schiessstaende'
+    (root/f'public/daten/{target}.json').write_text('[\n' + ',\n'.join(json.dumps(p, ensure_ascii=False) for p in out) + '\n]\n', encoding='utf-8')
+    totals[kind] = len(out)
+(root/'src/data/place-stats.json').write_text(json.dumps(totals) + '\n')
+print(totals)

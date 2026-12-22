@@ -45,7 +45,7 @@ function App() {
   useEffect(() => {
     const need = id ? `daten/modelle-${chunkOf(id)}.json` : hash === 'quellen' ? 'daten/fotos.json' : null;
     if (need && !data[need]) json(`./${need}`).then((d) => setData((old) => ({ ...old, [need]: d })));
-    if (/^(geschaeft-|stand-|waffengeschaefte$|schiessstaende$)/.test(hash) && !data.places) json('./daten/orte.json').then((d) => setData((old) => ({ ...old, places: [...EXAMPLES, ...d] })));
+    if (/^(geschaeft-|stand-|waffengeschaefte$|schiessstaende$)/.test(hash) && !data.places) Promise.all(['haendler', 'schiessstaende'].map((f) => json(`./daten/${f}.json`))).then((d) => setData((old) => ({ ...old, places: [...EXAMPLES, ...d.flat()] })));
     if ((id || ['', 'start', 'waffen', 'waffenrecht'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
   }, [hash]);
 

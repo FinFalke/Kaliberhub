@@ -6,9 +6,12 @@ export const PLANS = {
   dlDealers: [{ id: 'start', price: 0 }, { id: 'pro', price: 90 }, { id: 'plus', price: 190 }],
   dlRanges: [{ id: 'range', price: 0 }, { id: 'rangeplus', price: 90, club: 45 }],
 };
+/** Discount in percent for a yearly subscription. */
+const YEARLY = 10;
+const year = (price) => (price * 12 * (100 - YEARLY)) / 100;
 /** What each package includes, in the order of PLANS; a text key shows its text next to the check. */
 const FEATURES = {
-  dlDealers: { page: [1, 1, 1], guns: ['upTo10', 'unlimited', 'unlimited'], reserve: [1, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], media: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], setup: [0, 0, 1] },
+  dlDealers: { page: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], media: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], setup: [0, 0, 1] },
   dlRanges: { rpage: [1, 1], rlink: [1, 1], rmedia: [0, 1], rguests: [0, 1], rask: [0, 1], rtop: [0, 1] },
 };
 
@@ -19,7 +22,7 @@ function PriceTable({ group }) {
       <thead>
         <tr>
           <th scope="col"><span class="sr">{t('priceFeature')}</span></th>
-          {PLANS[group].map(({ id, price, club }) => <th scope="col"><b>{t(`plan_${id}`)}</b><strong>{price ? `CHF ${price}` : t('dlFree')}</strong>{price > 0 && <small>{t('dlMonth')}</small>}{club && <small class="club">{t('clubPrice', { n: club })}</small>}</th>)}
+          {PLANS[group].map(({ id, price, club }) => <th scope="col"><b>{t(`plan_${id}`)}</b><strong>{price ? `CHF ${price}` : t('dlFree')}</strong>{price > 0 && <><small>{t('dlMonth')}</small><small class="year">{t('yearPrice', { n: t.number(year(price)) })}</small></>}{club && <small class="club">{t('clubPrice', { n: club })}<br />{t('yearPrice', { n: t.number(year(club)) })}</small>}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -72,7 +75,7 @@ export function Dealers() {
 
         <section id="preise">
           <h2>{t('dlPrices')}</h2>
-          <p class="lead">{t('dlPricesText')}</p>
+          <p class="lead">{t('dlPricesText')} {t('yearText', { p: YEARLY, n: PLANS.dlDealers[1].price, m: year(PLANS.dlDealers[1].price) / 12 })}</p>
           {Object.keys(PLANS).map((group) => <><h3>{t(group)}</h3><PriceTable group={group} />{group === 'dlRanges' && <p>{t('clubText')}</p>}</>)}
         </section>
 

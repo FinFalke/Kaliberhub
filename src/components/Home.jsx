@@ -1,4 +1,5 @@
 import LOGOS from '../data/logos.json';
+import placeStats from '../data/place-stats.json';
 import stats from '../data/stats.json';
 import { PERMITS } from '../lib/i18n.js';
 import { EMAIL, useSite } from '../lib/site.js';
@@ -77,12 +78,22 @@ export function Home({ popular, brands }) {
         </section>
 
         <section class="wrap block">
+          <h2>{t('findHead')}</h2>
+          <div class="find">
+            <a href={links.page('shops')}><b>{t('shopsTitle')}</b><span>{t('placeCount', { n: t.number(placeStats.dealer) })} →</span></a>
+            <a href={links.page('ranges')}><b>{t('rangesTitle')}</b><span>{t('placeCount', { n: t.number(placeStats.range) })} →</span></a>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="wrap block">
           <h2>{t('lawHead')}</h2>
           <p class="lead">{t('lawIntro')}</p>
           <div class="laws">
             {['Waffenerwerbsvertrag', 'Waffenerwerbsschein', 'Ausnahmebewilligung'].map((p) => <div><Badge badge={p} /><p>{t.permit(p).text}</p></div>)}
           </div>
           <p><a href={links.page('law')}>{t('lawMore')} →</a></p>
+          </div>
         </section>
 
         <section class="dealers">

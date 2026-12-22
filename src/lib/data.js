@@ -5,7 +5,7 @@ export { lawExamples, overview, popularBrands, popularModels } from './popular.j
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 export const models = read('src/data/models.json');
-export const places = [...EXAMPLES, ...read('src/data/places.json')];
+export const places = [...EXAMPLES, ...read('public/daten/haendler.json'), ...read('public/daten/schiessstaende.json')];
 export const index = read('public/daten/suche.json');
 
 const byBrand = Map.groupBy(index, (e) => e.b);

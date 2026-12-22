@@ -9,7 +9,7 @@ const { p } = Astro.props;
 const t = translator(lang);
 const path = `waffengeschaefte/${p.id}/`;
 ---
-<Base lang={lang} path={path} title={`${p.example ? t('exShop') : `${p.name}${p.city ? `, ${p.city}` : ''}`} | KaliberHub`} description={t('shopsText')}><Page view="Place" lang={lang} path={path} p={p} /></Base>
+<Base noindex={p.example} lang={lang} path={path} title={`${p.example ? t('exShop') : `${p.name}${p.city ? `, ${p.city}` : ''}`} | KaliberHub`} description={t('shopsText')}><Page view="Place" lang={lang} path={path} p={p} /></Base>
 <script>
   import { startPlaces } from '../../../lib/places-ui.js';
   startPlaces();

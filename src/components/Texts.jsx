@@ -1,6 +1,7 @@
 import LOGOS from '../data/logos.json';
 import { EMAIL, useSite } from '../lib/site.js';
 import { PhotoCredit } from './Model.jsx';
+import { Credit } from './Places.jsx';
 import { Badge, SearchLink, Shell } from './Shell.jsx';
 
 const Page = ({ title, children }) => <Shell><main class="wrap text"><h1>{title}</h1>{children}</main></Shell>;
@@ -69,6 +70,8 @@ export function Sources({ photos }) {
       <h2>{t('srcPhotos')}</h2>
       <p>{t('srcPhotosText')} {t('srcOwn')}</p>
       <ul class="credits">{photos.map((p) => <li><a href={links.model(p.id)}><b>{p.name}</b></a><span><PhotoCredit p={p.photo} /></span></li>)}</ul>
+      <h2>{t('srcPlaces')}</h2>
+      <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
       <ul class="credits">{Object.entries(LOGOS).map(([name, l]) => <li><b>{name}</b><span><a href={l.source}>Wikimedia Commons</a>, {l.licence}</span></li>)}</ul>

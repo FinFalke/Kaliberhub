@@ -1,5 +1,16 @@
-/** Dealers and shooting ranges. Real entries come from src/data/places.json (scripts/build_places.py). */
-export const CANTONS = { AG: 'Aargau', AI: 'Appenzell Innerrhoden', AR: 'Appenzell Ausserrhoden', BE: 'Bern', BL: 'Basel-Landschaft', BS: 'Basel-Stadt', FR: 'Fribourg', GE: 'Genève', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Luzern', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn', SZ: 'Schwyz', TG: 'Thurgau', TI: 'Ticino', UR: 'Uri', VD: 'Vaud', VS: 'Valais', ZG: 'Zug', ZH: 'Zürich' };
+/** Dealers and shooting ranges. Real entries come from public/daten/haendler.json and schiessstaende.json (scripts/build_places.py). */
+const CODES = 'AG AI AR BE BL BS FR GE GL GR JU LU NE NW OW SG SH SO SZ TG TI UR VD VS ZG ZH'.split(' ');
+const NAMES = {
+  de: 'Aargau|Appenzell Innerrhoden|Appenzell Ausserrhoden|Bern|Basel-Landschaft|Basel-Stadt|Freiburg|Genf|Glarus|Graubünden|Jura|Luzern|Neuenburg|Nidwalden|Obwalden|St. Gallen|Schaffhausen|Solothurn|Schwyz|Thurgau|Tessin|Uri|Waadt|Wallis|Zug|Zürich',
+  fr: 'Argovie|Appenzell Rhodes-Intérieures|Appenzell Rhodes-Extérieures|Berne|Bâle-Campagne|Bâle-Ville|Fribourg|Genève|Glaris|Grisons|Jura|Lucerne|Neuchâtel|Nidwald|Obwald|Saint-Gall|Schaffhouse|Soleure|Schwytz|Thurgovie|Tessin|Uri|Vaud|Valais|Zoug|Zurich',
+  it: 'Argovia|Appenzello Interno|Appenzello Esterno|Berna|Basilea Campagna|Basilea Città|Friburgo|Ginevra|Glarona|Grigioni|Giura|Lucerna|Neuchâtel|Nidvaldo|Obvaldo|San Gallo|Sciaffusa|Soletta|Svitto|Turgovia|Ticino|Uri|Vaud|Vallese|Zugo|Zurigo',
+};
+export const canton = (code, lang) => NAMES[lang].split('|')[CODES.indexOf(code)];
+/** The public data the entries come from, and what their licences ask us to show. */
+export const CREDITS = [
+  { match: 'OpenStreetMap', name: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL', licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+  { match: 'Overture', name: 'Overture Maps Foundation', url: 'https://overturemaps.org', licence: 'CDLA-Permissive-2.0', licenceUrl: 'https://cdla.dev/permissive-2-0/' },
+];
 
 /** Invented entries that show what a full page looks like; their texts are in i18n.js. */
 export const EXAMPLES = [
