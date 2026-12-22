@@ -4,9 +4,96 @@
   "source": "https://commons.wikimedia.org/wiki/File:Beretta_logo.svg",
   "licence": "Public domain"
  },
+ "Blaser": {
+  "file": "blaser.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_Blaser_Jagdwaffen.svg",
+  "licence": "Public domain"
+ },
+ "Heckler & Koch": {
+  "file": "heckler-koch.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_logo.svg",
+  "licence": "Public domain"
+ },
+ "Walther": {
+  "file": "walther.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Walther_Logo.svg",
+  "licence": "Public domain"
+ },
+ "Steyr": {
+  "file": "steyr.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:STEYR_ARMS_GmbH_Logo_2019.jpg",
+  "licence": "Public domain"
+ },
+ "Mauser": {
+  "file": "mauser.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mauser_Logo.svg",
+  "licence": "Public domain"
+ },
+ "Benelli": {
+  "file": "benelli.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_Benelli_Armi.svg",
+  "licence": "Public domain"
+ },
+ "Sako": {
+  "file": "sako.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Sako.png",
+  "licence": "Public domain"
+ },
+ "Browning": {
+  "file": "browning.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:Browning_text_logo.png",
+  "licence": "Public domain"
+ },
  "Colt": {
   "file": "colt.webp",
   "source": "https://commons.wikimedia.org/wiki/File:Colt_logo.png",
+  "licence": "Public domain"
+ },
+ "Merkel": {
+  "file": "merkel.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Merkel_Logo.svg",
+  "licence": "Public domain"
+ },
+ "Winchester": {
+  "file": "winchester.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Winchester-logo.svg",
+  "licence": "Public domain"
+ },
+ "FN": {
+  "file": "fn.webp",
+  "source": "https://commons.wikimedia.org/wiki/File:FN_Logo.png",
+  "licence": "CC BY-SA 4.0",
+  "author": "FN-Digital",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "Glock": {
+  "file": "glock.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Glock_Logo_2017.svg",
+  "licence": "Public domain"
+ },
+ "Remington": {
+  "file": "remington.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Remington_logo.svg",
+  "licence": "Public domain"
+ },
+ "Savage": {
+  "file": "savage-arms.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Savage_Arms_logo.svg",
+  "licence": "Public domain"
+ },
+ "Springfield Armory": {
+  "file": "springfield-armory.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Springfield_Armory.svg",
+  "licence": "Public domain"
+ },
+ "Franchi": {
+  "file": "franchi.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_Franchi.svg",
+  "licence": "Public domain"
+ },
+ "Anschütz": {
+  "file": "anschuetz.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Anschuetz_Logo_2016.svg",
   "licence": "Public domain"
  }
 }

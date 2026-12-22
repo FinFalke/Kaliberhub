@@ -74,7 +74,7 @@ export function Sources({ photos }) {
       <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
-      <ul class="credits">{Object.entries(LOGOS).map(([name, l]) => <li><b>{name}</b><span><a href={l.source}>Wikimedia Commons</a>, {l.licence}</span></li>)}</ul>
+      <ul class="credits">{Object.entries(LOGOS).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
     </Page>
   );
 }

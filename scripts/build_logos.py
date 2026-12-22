@@ -5,12 +5,17 @@ from PIL import Image, ImageChops
 src = Path(sys.argv[1]); root = Path(__file__).parent.parent
 FILES = {'Beretta': ('beretta.svg', 'Beretta logo.svg'), 'Blaser': ('blaser.svg', 'Logo Blaser Jagdwaffen.svg'), 'Heckler & Koch': ('heckler-koch.svg', 'Heckler & Koch logo.svg'),
          'Walther': ('walther.svg', 'Walther Logo.svg'), 'Steyr': ('steyr.jpg', 'STEYR ARMS GmbH Logo 2019.jpg'), 'Mauser': ('mauser.svg', 'Mauser Logo.svg'), 'Benelli': ('benelli.svg', 'Logo Benelli Armi.svg'),
-         'Sako': ('sako.png', 'Sako.png'), 'Browning': ('browning.png', 'Browning text logo.png'), 'Colt': ('colt.png', 'Colt logo.png')}
+         'Sako': ('sako.png', 'Sako.png'), 'Browning': ('browning.png', 'Browning text logo.png'), 'Colt': ('colt.png', 'Colt logo.png'),
+         'Merkel': ('merkel.svg', 'Merkel Logo.svg'), 'Winchester': ('winchester.svg', 'Winchester-logo.svg'), 'FN': ('fn.png', 'FN Logo.png'), 'Glock': ('glock.svg', 'Glock Logo 2017.svg'),
+         'Remington': ('remington.svg', 'Remington logo.svg'), 'Savage': ('savage-arms.svg', 'Savage Arms logo.svg'), 'Springfield Armory': ('springfield-armory.svg', 'Springfield Armory.svg'),
+         'Franchi': ('franchi.svg', 'Logo Franchi.svg'), 'Anschütz': ('anschuetz.svg', 'Anschuetz Logo 2016.svg')}
+# The licence of these asks for the author's name and a link to the licence.
+CREDIT = {'FN': dict(author='FN-Digital', licenceUrl='https://creativecommons.org/licenses/by-sa/4.0/')}
 info = {m['t'][5:]: m for m in json.loads((src/'m.json').read_text())}
 out = {}
 for brand, (file, title) in FILES.items():
     if not (src/file).exists(): print('missing', brand); continue
-    m = info[title]; name = file
+    m = info.get(title, {}); name = file
     if file.endswith('.svg'):
         text = (src/file).read_text(encoding='utf-8')
         assert not re.search(r'<script|\son\w+=|href="https?:', text), file
@@ -20,6 +25,6 @@ for brand, (file, title) in FILES.items():
         im = Image.open(src/file).convert('RGBA'); bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); im = bg.convert('RGB')
         box = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).convert('L').point(lambda v: 255 if v > 20 else 0).getbbox()
         im = im.crop(box); im.thumbnail((400, 240), Image.LANCZOS); im.save(root/'public/marken'/name, quality=90)
-    out[brand] = dict(file=name, source=m['page'], licence=m['lic'])
+    out[brand] = dict(file=name, source=m.get('page') or 'https://commons.wikimedia.org/wiki/File:' + title.replace(' ', '_'), licence=m.get('lic', 'Public domain'), **CREDIT.get(brand, {}))
 (root/'src/data/logos.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(len(out), 'logos')
