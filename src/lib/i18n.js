@@ -299,7 +299,7 @@ const T = {
   groupsHead: ['Gruppen', 'Groupes', 'Gruppi'],
   brandsHead: ['Beliebte Hersteller', 'Fabricants populaires', 'Marche popolari'],
   brandsAll: ['Alle Hersteller von A bis Z', 'Tous les fabricants de A à Z', 'Tutte le marche dalla A alla Z'],
-  modelsIntro: ['Wählen Sie eine Waffenart oder einen Hersteller, oder suchen Sie direkt nach einem Modell.', 'Choisissez un type d’arme ou un fabricant, ou cherchez directement un modèle.', 'Scegliete un tipo di arma o una marca, oppure cercate direttamente un modello.'],
+  modelsIntro: ['Wählen Sie eine Kategorie oder einen Hersteller, oder suchen Sie direkt nach einem Modell.', 'Choisissez une catégorie ou un fabricant, ou cherchez directement un modèle.', 'Scegliete una categoria o una marca, oppure cercate direttamente un modello.'],
   popularOf: ['Beliebte {k}', '{k} populaires', '{k} popolari'],
   allOfKind: ['Alle ansehen', 'Tout voir', 'Vedi tutti'],
   chooseBrand: ['Hersteller wählen', 'Choisir un fabricant', 'Scegliere una marca'],

@@ -6,7 +6,7 @@ const TYPE_WORDS = { pistol: 'pistole pistolet pistola', revolver: 'revolver', s
 /** SIG and SIG Sauer are one brand for visitors. */
 export const brandOf = (b) => (b === 'SIG' ? 'SIG Sauer' : b);
 
-export const EMPTY = { q: '', cat: '', cal: '', permit: '', brand: '', sort: 'pop' };
+export const EMPTY = { q: '', cat: '', type: '', cal: '', permit: '', brand: '', sort: 'pop' };
 
 /** Adds the searchable text to every entry, once after loading. */
 export function prepare(list) {
@@ -45,6 +45,7 @@ export function find(list, f) {
   const hits = [];
   for (const e of list) {
     if (f.cat && !e.g.includes(f.cat)) continue;
+    if (f.type && !e.g.includes(f.type)) continue;
     if (f.cal && !e.c.includes(f.cal)) continue;
     if (f.permit && e.p !== (f.permit === 'offen' ? '' : f.permit)) continue;
     if (f.brand && brandOf(e.b) !== f.brand) continue;

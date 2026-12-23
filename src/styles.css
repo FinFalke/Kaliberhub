@@ -119,7 +119,17 @@ input, select, button { font: inherit; color: inherit; }
 .searchpage h1 + .lead { margin-top: 10px; }
 .models section > .lead { margin: -4px 0 14px; }
 .kinds a { hyphens: manual; overflow-wrap: normal; }
-.models .filters { max-width: 720px; }
+.models .filters { max-width: 600px; padding: 6px; }
+.models .filters label { padding: 2px 10px; }
+.models .filters .big { flex-basis: 150px; }
+.models .filters .dark { min-height: 40px; padding: 0 18px; }
+.types { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+.types button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 12px; text-align: left; color: var(--ink); cursor: pointer; }
+.types button:hover { border-color: var(--ink); }
+.types button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.types img { width: 100%; height: 84px; margin: -10px 0 -8px; object-fit: contain; }
+.types b { font-size: 15px; line-height: 1.3; }
+.types small { font-size: 13px; color: var(--quiet); }
 .kinds, .brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .kinds a, .brands a { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; padding: 14px 16px; }
 .kinds a:hover, .brands a:hover { border-color: var(--ink); }
@@ -257,6 +267,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
   .prices thead b { font-size: 14px; } .prices thead strong { font-size: 14px; white-space: nowrap; } .prices small, .prices td > span:not(.sr) { font-size: 12px; } .prices .plain { padding: 0; width: 100%; font-size: 12px; white-space: nowrap; }
   .kinds, .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .kinds img { height: 84px; }
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .types img { height: 66px; }
   .kinds a > span, .brands a { padding: 10px 12px 12px; }
   .kinds b, .brands b { font-size: 16px; }
   .compare > div { grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 12px 14px; font-size: 15px; }

@@ -20,6 +20,33 @@
   "kombinierte": 72,
   "vorderlader": 112
  },
+ "types": {
+  "kurzwaffen": {
+   "pistolen": 1448,
+   "revolver": 396,
+   "seriefeuer": 14,
+   "vorderlader": 46
+  },
+  "langwaffen": {
+   "seriefeuer": 635,
+   "repetierer": 567,
+   "halbautomaten": 264,
+   "gewehre": 822,
+   "unterhebel": 30,
+   "kombinierte": 72,
+   "vorderlader": 66
+  },
+  "flinten": {},
+  "ordonnanz": {
+   "pistolen": 3,
+   "repetierer": 5,
+   "seriefeuer": 6,
+   "revolver": 2,
+   "gewehre": 2,
+   "halbautomaten": 2
+  },
+  "luft": {}
+ },
  "calibers": [
   "9mm Luger",
   "12 Gauge",

@@ -143,8 +143,10 @@ for e in index: e['o'] = round(math.log10(1 + e['o']) * 3)  # the site only gets
 slim = [{k: v for k, v in e.items() if v not in ('', 0, [], None)} for e in index]
 dump(root/'public/daten/suche.json', slim)
 from collections import Counter
+MAIN = ('kurzwaffen', 'langwaffen', 'flinten', 'ordonnanz', 'luft')  # as in src/lib/popular.js
 stats = dict(models=len(pages), entries=len(rows), brands=len({r['brand_or_maker'] for r in rows} - {''}), checked=sum(1 for r in rows if r['permit_certainty']),
-             cats=Counter(c for e in index for c in e['g']), calibers=[c for c, n in Counter(c for e in index for c in e['c']).most_common() if n >= 25 or c == '7.5×55 Swiss'],
+             cats=Counter(c for e in index for c in e['g']), types={m: Counter(c for e in index if m in e['g'] for c in e['g'] if c not in (*MAIN, 'jagdwaffen')) for m in MAIN},
+             calibers=[c for c, n in Counter(c for e in index for c in e['c']).most_common() if n >= 25 or c == '7.5×55 Swiss'],
              brandList=sorted((b for b, n in Counter(e['b'] for e in index).items() if b not in ('', 'SIG') and n >= 5), key=str.lower), permits=Counter(e['p'] for e in index))
 (root/'src/data/stats.json').write_text(json.dumps(stats, ensure_ascii=False, indent=1))
 print({k: v for k, v in stats.items() if k not in('brandList',)}, len(stats['brandList']))

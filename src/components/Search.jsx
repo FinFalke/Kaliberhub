@@ -4,7 +4,7 @@ import { translator } from '../lib/i18n.js';
 import { EMPTY, brandOf, find, prepare } from '../lib/search.js';
 import { Site, siteLinks, useSite } from '../lib/site.js';
 import { CaliberOptions, CategoryOptions, PermitOptions } from './Home.jsx';
-import { KINDS } from '../lib/popular.js';
+import { KINDS, PICTURE, TYPES } from '../lib/popular.js';
 import { Card } from './Shell.jsx';
 
 const STEP = 24;
@@ -27,15 +27,27 @@ export function SearchPanel({ initial = EMPTY, onChange }) {
     for (const e of hits) if (e.b) score[brandOf(e.b)] = (score[brandOf(e.b)] ?? 0) + 1 + e.o;
     return Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([b]) => b);
   }, [hits]);
+  const types = TYPES.filter((k) => stats.types[f.cat]?.[k]);
+  const kind = f.type || f.cat;
   const filtered = f.q || f.cat || f.cal || f.permit || f.brand;
 
   return (
     <>
-      <h1>{[f.brand, f.cat && t(f.cat)].filter(Boolean).join(' · ') || t('searchTitle')}</h1>
-      {f.cat && <p class="lead">{KINDS.includes(f.cat) && t(`about${f.cat}`)}</p>}
+      <h1>{[f.brand, kind && t(kind)].filter(Boolean).join(' · ') || t('searchTitle')}</h1>
+      {kind && <p class="lead">{KINDS.includes(kind) && t(`about${kind}`)}</p>}
+      {types.length > 0 && (
+        <div class="types" role="group" aria-label={t('kindsHead')}>
+          {types.map((k) => (
+            <button type="button" aria-pressed={f.type === k} onClick={() => change({ ...f, type: f.type === k ? '' : k })}>
+              <img src={links.asset(`symbol/${PICTURE[k]}.svg`)} alt="" />
+              <b>{t(k)}</b><small>{t('results', { n: t.number(stats.types[f.cat][k]) })}</small>
+            </button>
+          ))}
+        </div>
+      )}
       <form class="filters" role="search" onSubmit={(e) => e.preventDefault()}>
         <label class="big"><span>{t('search')}</span><input id="q" type="search" value={f.q} placeholder={t('placeholder')} autocomplete="off" onInput={(e) => change({ ...f, q: e.currentTarget.value })} /></label>
-        <label><span>{t('category')}</span><select id="cat" {...field('cat')}><CategoryOptions /></select></label>
+        <label><span>{t('category')}</span><select id="cat" value={f.cat} onChange={(e) => change({ ...f, cat: e.currentTarget.value, type: '' })}><CategoryOptions /></select></label>
         <label><span>{t('caliber')}</span><select id="cal" {...field('cal')}><CaliberOptions /></select></label>
         <label><span>{t('permit')}</span><select id="permit" {...field('permit')}><PermitOptions /></select></label>
         <label><span>{t('brand')}</span><select id="brand" {...field('brand')}><option value="">{t('all')}</option>{stats.brandList.concat(f.brand && !stats.brandList.includes(f.brand) ? f.brand : []).map((b) => <option value={b}>{b}</option>)}</select></label>

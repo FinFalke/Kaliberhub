@@ -5,6 +5,8 @@ export const MAIN = ['kurzwaffen', 'langwaffen', 'flinten', 'ordonnanz', 'luft']
 /** Finer gun types. Flinten, Ordonnanz and Druckluftwaffen are main categories already. */
 export const TYPES = ['pistolen', 'revolver', 'repetierer', 'halbautomaten', 'unterhebel', 'kombinierte', 'vorderlader', 'gewehre', 'seriefeuer'];
 export const KINDS = [...MAIN, ...TYPES];
+/** The drawing for each category and type, in public/symbol/. */
+export const PICTURE = { kurzwaffen: 'pistol', pistolen: 'pistol', revolver: 'revolver', repetierer: 'bolt-action-rifle', halbautomaten: 'semi-auto-rifle', flinten: 'semi-auto-shotgun', unterhebel: 'lever-action-rifle', vorderlader: 'muzzleloader', luft: 'air-rifle', gewehre: 'bolt-action-rifle', kombinierte: 'over-under-shotgun', seriefeuer: 'modern-rifle' };
 /** Ordered by how often the brand is searched in Switzerland. */
 const BRANDS = ['SIG Sauer', 'Glock', 'Beretta', 'Blaser', 'Heckler & Koch', 'Walther', 'CZ', 'Steyr', 'Mauser', 'Benelli', 'Tikka', 'Sako', 'Smith & Wesson', 'Ruger', 'Browning', 'Colt'];
 const LAW = {
