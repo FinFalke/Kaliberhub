@@ -2,7 +2,7 @@
 
 /** Set to true only when everything under "Online payment" in README.md is done. */
 export const PAYMENT_ON = false;
-/** TWINT payment links from the TWINT Business Portal, one per amount. The keys are '<plan>-month' and '<plan>-year' for pro, plus, rangeplus, bothpro and bothplus; the last three also need '-club' versions, such as 'rangeplus-month-club'. */
+/** TWINT payment links from the TWINT Business Portal, one per amount. The keys are '<plan>-month' and '<plan>-year' for pro, plus, rangeplus, bothpro and bothplus; rangeplus also needs 'rangeplus-month-club' and 'rangeplus-year-club'. */
 export const PAYLINKS = {};
 export const payLink = (id, interval, club) => PAYLINKS[`${id}-${interval}${club ? '-club' : ''}`];
 
@@ -11,7 +11,7 @@ export const PLANS = {
   dlDealers: [{ id: 'start', price: 0 }, { id: 'pro', price: 90 }, { id: 'plus', price: 190 }],
   dlRanges: [{ id: 'range', price: 0 }, { id: 'rangeplus', price: 90, club: 45 }],
   // Ranges that also sell guns: the dealer package plus the range package.
-  dlBoth: [{ id: 'both', price: 0 }, { id: 'bothpro', price: 180, club: 135 }, { id: 'bothplus', price: 280, club: 235 }],
+  dlBoth: [{ id: 'both', price: 0 }, { id: 'bothpro', price: 180 }, { id: 'bothplus', price: 280 }],
 };
 /** Discount in percent for a yearly subscription. */
 export const YEARLY = 10;

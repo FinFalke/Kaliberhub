@@ -113,7 +113,7 @@ const T = {
   unlimited: ['unbegrenzt', 'illimité', 'illimitato'],
   clubPrice: ['Vereine: CHF {n}', 'Sociétés : CHF {n}', 'Società: CHF {n}'],
   clubText: ['Vereine erhalten 50% Rabatt auf das Partner-Paket.', 'Les sociétés de tir bénéficient de 50% de rabais sur le forfait Partenaire.', 'Le società di tiro ricevono il 50% di sconto sul pacchetto Partner.'],
-  clubBoth: ['Kombi verbindet das Händler-Paket mit dem Partner-Paket für Schiessstände. Vereine erhalten auf den Schiessstand-Teil 50% Rabatt.', 'Combi réunit le forfait Armurier et le forfait Partenaire des stands de tir. Les sociétés de tir ont 50% de rabais sur la partie stand.', 'Combi unisce il pacchetto Armeria e il pacchetto Partner per i poligoni. Le società di tiro hanno il 50% di sconto sulla parte poligono.'],
+  bothText: ['Kombi verbindet das Händler-Paket mit dem Partner-Paket für Schiessstände.', 'Combi réunit le forfait Armurier et le forfait Partenaire des stands de tir.', 'Combi unisce il pacchetto Armeria e il pacchetto Partner per i poligoni.'],
   f_page: ['Eigene Seite mit Adresse, Öffnungszeiten, Kontakt und Karte', 'Page avec adresse, horaires, contact et carte', 'Pagina con indirizzo, orari, contatto e mappa'],
   f_guns: ['Ihre Waffen auf den Modellseiten', 'Vos armes sur les pages des modèles', 'Le vostre armi sulle pagine dei modelli'],
   f_reserve: ['Reservationen per E-Mail', 'Réservations par e-mail', 'Riservazioni via e-mail'],

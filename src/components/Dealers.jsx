@@ -107,7 +107,7 @@ function Prices({ group }) {
       <h2>{t('dlPrices')}</h2>
       <p class="lead">{t('dlPricesText')}</p>
       <PriceTable group={group} />
-      {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'clubBoth' : 'clubText')}</p>}
+      {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'bothText' : 'clubText')}</p>}
       <p><a href={links.page('booking')}>{t(PAYMENT_ON ? 'bkLink' : 'bkLinkOff')} →</a></p>
     </section>
   );
