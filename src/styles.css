@@ -187,6 +187,14 @@ td { font-family: var(--mono); font-weight: 500; }
 .credits li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
 
 .dealer section { margin-top: 52px; scroll-margin-top: 20px; }
+.dealer #wer { margin-top: 36px; }
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; }
+.groups button { display: flex; flex-direction: column; gap: 4px; text-align: left; background: #fff; border: 1px solid var(--edge); border-radius: 12px; padding: 16px 18px; color: var(--ink); cursor: pointer; }
+.groups b { font-size: 18px; line-height: 1.3; } .groups span { font-size: 14px; color: var(--soft); }
+.groups button:hover { border-color: var(--ink); }
+.groups [aria-selected=true] { background: var(--ink); border-color: var(--ink); color: #fff; } .groups [aria-selected=true] span { color: #C9C4B8; }
+.dealer [role=tabpanel] > .actions { margin-top: 24px; } .dealer [role=tabpanel] > section:first-child { margin-top: 36px; }
+@media (max-width: 860px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .groups button { padding: 13px 14px; } .groups b { font-size: 16px; } }
 .dealer h3 { margin: 22px 0 10px; font-size: 18px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .dealer .plain { text-decoration: none; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 10px; background: none; color: var(--ink); font-weight: 600; cursor: pointer; }
