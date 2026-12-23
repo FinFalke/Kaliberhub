@@ -133,6 +133,7 @@ input, select, button { font: inherit; color: inherit; }
 .types small { font-size: 13px; color: var(--quiet); }
 .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .brands { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 3px; margin: -3px; scroll-padding: 3px; }
+#hersteller { scroll-margin-top: 20px; }
 .brands::-webkit-scrollbar { display: none; }
 .brands a { flex: 0 0 max(170px, calc((100% - 5 * 14px) / 5.4)); scroll-snap-align: start; }
 .arrows { display: flex; gap: 8px; align-self: center; } .arrows button { width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; } .arrows button:disabled { opacity: .3; cursor: default; }

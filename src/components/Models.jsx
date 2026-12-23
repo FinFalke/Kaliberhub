@@ -38,7 +38,7 @@ export function Models({ data }) {
             {data.brands.map((b) => <SearchLink filters={{ brand: b.name }}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <><b>{b.name}</b><br /></>}{b.top.join(', ')}</small><small class="spec">{t('results', { n: t.number(b.count) })}</small></SearchLink>)}
           </div>
           <p class="quiet">{t('logoNote')}</p>
-          <details><summary>{t('brandsAll')}</summary><p class="az">{stats.brandList.map((b) => <SearchLink filters={{ brand: b }}>{b}</SearchLink>)}</p></details>
+          <details id="hersteller"><summary>{t('brandsAll')}</summary><p class="az">{stats.brandList.map((b) => <SearchLink filters={{ brand: b }}>{b}</SearchLink>)}</p></details>
         </section>
         {data.popular.map((p) => (
           <section>

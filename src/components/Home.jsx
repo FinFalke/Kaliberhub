@@ -65,7 +65,7 @@ export function Home({ popular, brands }) {
         </section>
 
         <section class="wrap block">
-          <div class="headrow"><h2>{t('brandsHead')}</h2><a href={links.page('models')}>{t('brandsAll')} →</a></div>
+          <div class="headrow"><h2>{t('brandsHead')}</h2><a href={links.brands()}>{t('brandsAll')} →</a></div>
           <div class="logos">{brands.map((b) => <SearchLink filters={{ brand: b.name }}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t('results', { n: t.number(b.count) })}</small></SearchLink>)}</div>
           <p class="quiet">{t('logoNote')}</p>
         </section>

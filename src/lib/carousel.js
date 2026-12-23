@@ -13,3 +13,11 @@ export function startCarousels() {
   });
   document.addEventListener('scroll', (e) => { if (e.target.matches?.('[data-carousel]')) update(e.target); }, true);
 }
+
+/** Opens the full list of makers for links to #hersteller. */
+export function openBrands() {
+  const list = location.hash === '#hersteller' && document.getElementById('hersteller');
+  if (!list) return;
+  list.open = true;
+  list.scrollIntoView();
+}

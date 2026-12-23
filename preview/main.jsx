@@ -13,7 +13,7 @@ import { Partner } from '../src/components/Partner.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
 import { Law, NotFound, Pending, SearchPage, Sources } from '../src/components/Texts.jsx';
 import { startBooking } from '../src/lib/booking.js';
-import { startCarousels } from '../src/lib/carousel.js';
+import { openBrands, startCarousels } from '../src/lib/carousel.js';
 import { startContact } from '../src/lib/contact.js';
 import { EXAMPLES } from '../src/lib/places.js';
 import { PARTNERS } from '../src/lib/partners.js';
@@ -27,7 +27,7 @@ const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 const KIND = { dealer: 'geschaeft', range: 'stand' };
-const links = { asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
+const links = { asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -53,8 +53,10 @@ function App() {
     const need = id ? `daten/modelle-${chunkOf(id)}.json` : hash === 'quellen' ? 'daten/fotos.json' : null;
     if (need && !data[need]) json(`./${need}`).then((d) => setData((old) => ({ ...old, [need]: d })));
     if (/^(geschaeft-|stand-|waffengeschaefte$|schiessstaende$)/.test(hash) && !data.places) Promise.all(['haendler', 'schiessstaende'].map((f) => json(`./daten/${f}.json`))).then((d) => setData((old) => ({ ...old, places: [...EXAMPLES, ...d.flat()] })));
-    if ((id || hash.startsWith('partner-') || ['', 'start', 'waffen', 'waffenrecht'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
+    if ((id || hash.startsWith('partner-') || ['', 'start', 'waffen', 'hersteller', 'waffenrecht'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
   }, [hash]);
+
+  useEffect(openBrands, [hash, data.index]);
 
   const t = translator(lang);
   document.documentElement.lang = `${lang}-CH`;
@@ -67,7 +69,7 @@ function App() {
     view = m ? <Model m={m} similar={similar} /> : list ? <NotFound /> : wait;
   } else if (hash === 'suche') view = <SearchPage><SearchPanel key={round} initial={filters} onChange={(f) => { filters = f; }} /></SearchPage>;
   else if (hash === 'waffenrecht') view = data.index ? <Law examples={lawExamples(data.index)} /> : wait;
-  else if (hash === 'waffen') view = data.index ? <Models data={overview(data.index)} /> : wait;
+  else if (hash === 'waffen' || hash === 'hersteller') view = data.index ? <Models data={overview(data.index)} /> : wait;
   else if (hash === 'waffengeschaefte' || hash === 'schiessstaende') view = data.places ? <Places kind={hash === 'schiessstaende' ? 'range' : 'dealer'} list={data.places} /> : wait;
   else if (/^(geschaeft|stand)-/.test(hash)) {
     const [, word, place] = hash.match(/^(geschaeft|stand)-(.*)$/);

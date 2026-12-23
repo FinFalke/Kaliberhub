@@ -10,6 +10,7 @@ export function siteLinks(lang) {
   return {
     asset: (path) => `/${path}`,
     page: (name) => root + (PAGES[name] ? `${PAGES[name]}/` : ''),
+    brands: () => `${root}waffen/#hersteller`,
     model: (id) => `${root}waffen/${id}/`,
     place: (kind, id) => `${root}${PAGES[kind === 'dealer' ? 'shops' : 'ranges']}/${id}/`,
     partner: (id, sub) => `${root}partner/${id}/${sub ? `${sub}/` : ''}`,
