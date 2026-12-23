@@ -1,4 +1,4 @@
-import { createContext } from 'preact';
+import { createContext, options } from 'preact';
 import { useContext } from 'preact/hooks';
 
 export const EMAIL = 'info@kaliberhub.ch';
@@ -21,3 +21,11 @@ export function siteLinks(lang) {
 export const Site = createContext(null);
 /** { t, links, langLinks } for the page being drawn */
 export const useSite = () => useContext(Site);
+
+// Links that leave the site open in a new window, wherever they are written.
+const before = options.vnode;
+options.vnode = (vnode) => {
+  const { type, props } = vnode;
+  if (type === 'a' && /^https?:/.test(props.href)) Object.assign(props, { target: '_blank', rel: `noopener ${props.rel ?? ''}`.trim() });
+  before?.(vnode);
+};
