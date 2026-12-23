@@ -243,7 +243,7 @@ const T = {
   acVat: ['[Angaben zur Mehrwertsteuer folgen]', '[Indications sur la TVA à venir]', '[Indicazioni sull’IVA a seguire]'],
   dlTitle: ['Für Händler, Schiessstände und Hersteller', 'Pour les armuriers, les stands de tir et les fabricants', 'Per armerie, poligoni e produttori'],
   dlWho: ['Wer sind Sie?', 'Qui êtes-vous ?', 'Chi siete?'],
-  dlLead: ['Zeigen Sie Ihre Waffen oder Ihren Schiessstand dort, wo Schützen, Jäger und Sammler nach einem Modell suchen. KaliberHub ist im Aufbau. Hier sehen Sie, was geplant ist und was es kosten soll.', 'Présentez vos armes ou votre stand là où tireurs, chasseurs et collectionneurs cherchent un modèle. KaliberHub est en construction. Voici ce qui est prévu et à quel prix.', 'Mostrate le vostre armi o il vostro poligono dove tiratori, cacciatori e collezionisti cercano un modello. KaliberHub è in costruzione. Ecco che cosa è previsto e a quale prezzo.'],
+  dlLead: ['Wir möchten mit Ihnen zusammenarbeiten. Zeigen Sie Ihre Waffen, Ihren Schiessstand oder Ihre Marke dort, wo Schützen, Jäger und Sammler nach einem Modell suchen.', 'Nous souhaitons travailler avec vous. Présentez vos armes, votre stand de tir ou votre marque là où tireurs, chasseurs et collectionneurs cherchent un modèle.', 'Vogliamo lavorare con voi. Mostrate le vostre armi, il vostro poligono o il vostro marchio dove tiratori, cacciatori e collezionisti cercano un modello.'],
   dlAsk: ['Anfrage senden', 'Envoyer une demande', 'Inviare una richiesta'],
   dlSeePrices: ['Preise ansehen', 'Voir les prix', 'Vedere i prezzi'],
   dlShow: ['So erscheinen Ihre Waffen', 'Comment vos armes apparaissent', 'Come appaiono le vostre armi'],
