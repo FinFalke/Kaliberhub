@@ -8,3 +8,7 @@ const { lang = 'de' } = Astro.params;
 const t = translator(lang);
 ---
 <Base lang={lang} path="waffen/" title={`${t('navModels')} | KaliberHub`} description={t('homeDesc')}><Page view="Models" lang={lang} path="waffen/" data={overview(index)} /></Base>
+<script>
+  import { startCarousels } from '../../../lib/carousel.js';
+  startCarousels();
+</script>

@@ -60,6 +60,8 @@ const T = {
   shopsText: ['Fachgeschäfte und Büchsenmacher, nach Kanton geordnet.', 'Magasins spécialisés et armuriers, classés par canton.', 'Negozi specializzati e armaioli, ordinati per Cantone.'],
   rangesTitle: ['Schiessstände in der Schweiz', 'Stands de tir en Suisse', 'Poligoni di tiro in Svizzera'],
   rangesText: ['Schiessanlagen und Indoor-Stände, nach Kanton geordnet.', 'Installations de tir et stands couverts, classés par canton.', 'Impianti di tiro e poligoni al coperto, ordinati per Cantone.'],
+  back: ['Zurück', 'Précédent', 'Indietro'],
+  next: ['Weiter', 'Suivant', 'Avanti'],
   canton: ['Kanton', 'Canton', 'Cantone'],
   noCanton: ['Ohne Angabe', 'Non indiqué', 'Non indicato'],
   placeSearch: ['Name oder Ort', 'Nom ou lieu', 'Nome o luogo'],

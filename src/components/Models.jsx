@@ -30,8 +30,11 @@ export function Models({ data }) {
           </div>
         </section>
         <section>
-          <h2>{t('brandsHead')}</h2>
-          <div class="brands">
+          <div class="headrow">
+            <h2>{t('brandsHead')}</h2>
+            <div class="arrows"><button type="button" data-move="-1" aria-label={t('back')} disabled>‹</button><button type="button" data-move="1" aria-label={t('next')}>›</button></div>
+          </div>
+          <div class="brands" data-carousel>
             {data.brands.map((b) => <SearchLink filters={{ brand: b.name }}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <><b>{b.name}</b><br /></>}{b.top.join(', ')}</small><small class="spec">{t('results', { n: t.number(b.count) })}</small></SearchLink>)}
           </div>
           <p class="quiet">{t('logoNote')}</p>

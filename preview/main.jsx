@@ -13,6 +13,7 @@ import { Partner } from '../src/components/Partner.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
 import { Law, NotFound, Pending, SearchPage, Sources } from '../src/components/Texts.jsx';
 import { startBooking } from '../src/lib/booking.js';
+import { startCarousels } from '../src/lib/carousel.js';
 import { startContact } from '../src/lib/contact.js';
 import { EXAMPLES } from '../src/lib/places.js';
 import { PARTNERS } from '../src/lib/partners.js';
@@ -88,5 +89,6 @@ function App() {
 }
 startContact(null);
 startPlaces();
+startCarousels();
 startBooking();
 render(<App />, document.getElementById('app'));
