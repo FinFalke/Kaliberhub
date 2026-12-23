@@ -1,4 +1,4 @@
-import { PAYMENT_ON, YEARLY, cost, paidPlans } from '../lib/plans.js';
+import { PAYMENT_ON, PLANS, YEARLY, cost, paidPlans } from '../lib/plans.js';
 import { useSite } from '../lib/site.js';
 import { Shell } from './Shell.jsx';
 
@@ -17,7 +17,7 @@ export function Booking() {
         <p class="lead">{t('bkLead')}</p>
         {!PAYMENT_ON && <p class="note demo">{t('bkOff')}</p>}
         <form class="box" data-booking={JSON.stringify(texts)}>
-          <fieldset><legend>{t('bkPlan')}</legend>{paidPlans.map(({ id, price }, i) => <label class="pick"><input type="radio" name="plan" value={id} checked={i === 0} /><b>{t(`plan_${id}`)}{GROUP[id] && ` (${t(GROUP[id])})`}</b><span>{t('perMonth', { n: price })}</span></label>)}</fieldset>
+          <fieldset><legend>{t('bkPlan')}</legend>{paidPlans.map(({ id, price }, i) => <label class="pick" data-for={Object.keys(PLANS).find((g) => PLANS[g].some((p) => p.id === id))}><input type="radio" name="plan" value={id} checked={i === 0} /><b>{t(`plan_${id}`)}{GROUP[id] && ` (${t(GROUP[id])})`}</b><span>{t('perMonth', { n: price })}</span></label>)}</fieldset>
           <label class="pick" data-club hidden><input type="checkbox" name="club" value="yes" /><b>{t('bkClub')}</b></label>
           <fieldset><legend>{t('bkHow')}</legend>{['month', 'year'].map((v) => <label class="pick"><input type="radio" name="interval" value={v} checked={v === 'month'} /><b>{v === 'month' ? t('bkMonth') : t('bkYear', { p: YEARLY })}</b></label>)}</fieldset>
           <fieldset class="who"><legend>{t('bkWho')}</legend>

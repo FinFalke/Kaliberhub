@@ -19,7 +19,6 @@ export function startContact(address) {
     const button = e.target.closest('[data-goto]');
     if (!button) return;
     const panel = button.closest('[role=tabpanel]');
-    if (button.dataset.plan) panel.querySelector('[name=plan]').value = button.dataset.plan;
     panel.querySelector(`[data-part=${button.dataset.goto}]`).scrollIntoView({ behavior: 'smooth' });
     if (button.dataset.goto === 'anfrage') panel.querySelector('[name=company]').focus({ preventScroll: true });
   });

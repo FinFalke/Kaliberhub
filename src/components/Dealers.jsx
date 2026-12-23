@@ -1,4 +1,4 @@
-import { PAYMENT_ON, PLANS, YEARLY } from '../lib/plans.js';
+import { PLANS, YEARLY } from '../lib/plans.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { Badge, Shell } from './Shell.jsx';
 
@@ -10,7 +10,7 @@ const FEATURES = {
 };
 
 function PriceTable({ group }) {
-  const { t } = useSite();
+  const { t, links } = useSite();
   return (
     <table class={`prices n${PLANS[group].length}`}>
       <thead>
@@ -23,7 +23,7 @@ function PriceTable({ group }) {
         {Object.entries(FEATURES[group]).map(([f, has]) => (
           <tr><th scope="row">{t(`f_${f}`)}</th>{has.map((v) => <td>{v ? <><Check /><span class={v === 1 ? 'sr' : ''}>{t(v === 1 ? 'included' : v)}</span></> : <><i aria-hidden="true">–</i><span class="sr">{t('notIncluded')}</span></>}</td>)}</tr>
         ))}
-        <tr><th scope="row" />{PLANS[group].map(({ id }) => <td><button type="button" class="plain" data-goto="anfrage" data-plan={id}>{t('dlChoose')}</button></td>)}</tr>
+        <tr><th scope="row" /><td colspan={PLANS[group].length}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></td></tr>
       </tbody>
     </table>
   );
@@ -36,7 +36,7 @@ const Field = ({ name, label, type = 'text', auto, required }) => <label><span>{
 /** Who the visitor is, with the parts each tab shows. The keys name the package group in PLANS; makers have no packages. */
 const GROUPS = { dlDealers: [Listing, Stock], dlRanges: [RangePage], dlBoth: [RangePage, Listing, Stock], dlMakers: [] };
 
-/** First asks who the visitor is, then shows the tab for that group. src/lib/contact.js makes the tabs, the forms and the plan buttons work. */
+/** First asks who the visitor is, then shows the tab for that group. src/lib/contact.js makes the tabs, the forms and the jump buttons work. */
 export function Dealers() {
   const { t } = useSite();
   return (
@@ -101,14 +101,13 @@ function RangePage() {
 }
 
 function Prices({ group }) {
-  const { t, links } = useSite();
+  const { t } = useSite();
   return (
     <section data-part="preise">
       <h2>{t('dlPrices')}</h2>
       <p class="lead">{t('dlPricesText')}</p>
       <PriceTable group={group} />
       {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'bothText' : 'clubText')}</p>}
-      <p><a href={links.page('booking')}>{t(PAYMENT_ON ? 'bkLink' : 'bkLinkOff')} →</a></p>
     </section>
   );
 }

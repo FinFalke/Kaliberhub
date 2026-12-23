@@ -13,6 +13,7 @@ export function siteLinks(lang) {
     model: (id) => `${root}waffen/${id}/`,
     place: (kind, id) => `${root}${PAGES[kind === 'dealer' ? 'shops' : 'ranges']}/${id}/`,
     partner: (id, sub) => `${root}partner/${id}/${sub ? `${sub}/` : ''}`,
+    booking: (group) => `${root}buchen/#${group}`,
     search: (filters) => `${root}suche/?${new URLSearchParams(filters)}`,
   };
 }
