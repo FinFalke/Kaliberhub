@@ -10,7 +10,7 @@ const FEATURES = {
 };
 
 function PriceTable({ group }) {
-  const { t, links } = useSite();
+  const { t } = useSite();
   return (
     <table class={`prices n${PLANS[group].length}`}>
       <thead>
@@ -23,7 +23,6 @@ function PriceTable({ group }) {
         {Object.entries(FEATURES[group]).map(([f, has]) => (
           <tr><th scope="row">{t(`f_${f}`)}</th>{has.map((v) => <td>{v ? <><Check /><span class={v === 1 ? 'sr' : ''}>{t(v === 1 ? 'included' : v)}</span></> : <><i aria-hidden="true">–</i><span class="sr">{t('notIncluded')}</span></>}</td>)}</tr>
         ))}
-        <tr><th scope="row" /><td colspan={PLANS[group].length}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></td></tr>
       </tbody>
     </table>
   );
@@ -101,12 +100,13 @@ function RangePage() {
 }
 
 function Prices({ group }) {
-  const { t } = useSite();
+  const { t, links } = useSite();
   return (
     <section data-part="preise">
       <h2>{t('dlPrices')}</h2>
       <p class="lead">{t('dlPricesText')}</p>
       <PriceTable group={group} />
+      <p class={`join n${PLANS[group].length}`}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></p>
       {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'bothText' : 'clubText')}</p>}
     </section>
   );
@@ -123,7 +123,6 @@ function Contact({ group }) {
         <Field name="company" label={t(maker ? 'cfMaker' : 'cfCompany')} auto="organization" required />
         <Field name="name" label={t('cfName')} auto="name" required />
         <Field name="email" label={t('cfEmail')} type="email" auto="email" required />
-        <Field name="phone" label={t('cfPhone')} type="tel" auto="tel" />
         <Field name="website" label={t('cfWebsite')} auto="url" />
         {!maker && (
           <label><span>{t('cfPlan')}</span>

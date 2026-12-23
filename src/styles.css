@@ -220,7 +220,7 @@ td { font-family: var(--mono); font-weight: 500; }
 .contact div.full { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; } .contact [role=status] { margin: 0; flex: 1 1 260px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.prices { table-layout: fixed; } .prices.n2 { max-width: 860px; }
+.prices { table-layout: fixed; } .prices.n2, .join.n2 { max-width: 860px; } .join { text-align: center; margin: 22px 0; }
 .prices th, .prices td { text-align: center; vertical-align: middle; font: 400 16px/1.4 'IBM Plex Sans', sans-serif; padding: 13px 12px; width: auto; }
 .prices tr > :first-child { text-align: left; width: 40%; color: var(--ink); padding-left: 20px; }
 .prices thead th { background: var(--light); vertical-align: top; padding-block: 18px; border-bottom: 1px solid var(--line); }

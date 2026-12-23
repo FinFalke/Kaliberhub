@@ -2,11 +2,11 @@ import { PAYMENT_ON, cost } from './plans.js';
 
 /** Runs the booking page: shows the price for the choice and sends the customer to the payment page. */
 export function startBooking() {
-  // Someone who comes from a price table sees only the packages of that table.
+  // Someone who comes from a price table sees only the packages of that table, with the largest one (the last) selected.
   const own = document.querySelectorAll(`[data-for="${CSS.escape(location.hash.slice(1))}"]`);
   if (own.length) {
     for (const label of document.querySelectorAll('[data-for]')) label.hidden = ![...own].includes(label);
-    own[0].querySelector('input').checked = true;
+    own[own.length - 1].querySelector('input').checked = true;
   }
   document.addEventListener('change', (e) => {
     const form = e.target.closest('[data-booking]');
@@ -19,7 +19,7 @@ export function startBooking() {
     if (!canClub) form.elements.club.checked = false;
     form.querySelector('[data-total]').textContent = texts[interval].replace('{n}', cost(plan, interval, form.elements.club.checked).toLocaleString('de-CH'));
   });
-  if (own.length) own[0].querySelector('input').dispatchEvent(new Event('change', { bubbles: true }));
+  if (own.length) own[own.length - 1].querySelector('input').dispatchEvent(new Event('change', { bubbles: true }));
   document.addEventListener('submit', async (e) => {
     const form = e.target;
     if (!form.matches('[data-booking]')) return;
