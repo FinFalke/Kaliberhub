@@ -1,9 +1,10 @@
 import { LANGS } from '../lib/i18n.js';
 import { readHours } from '../lib/places.js';
+import { partnerPages } from '../lib/partners.js';
 import { useSite } from '../lib/site.js';
 import { Card, Shell } from './Shell.jsx';
 
-const TABS = [['', 'paHome'], ['stand', 'paRange'], ['waffen', 'paGuns']];
+const LABEL = { '': 'paHome', stand: 'paRange', waffen: 'paGuns' };
 
 /** The three pages of a premium partner: '' (overview), 'stand' (the range) and 'waffen' (guns for sale). `guns` holds the search entries of the partner's guns. */
 export function Partner({ p, sub = '', guns = [] }) {
@@ -14,8 +15,8 @@ export function Partner({ p, sub = '', guns = [] }) {
   return (
     <Shell>
       <main class="partner">
-        <div class="wrap"><p class="note demo"><b>{t(p.example ? 'examplePage' : 'paDraft')}</b> {t(p.example ? 'paDemoText' : 'paDraftText')}</p></div>
-        <header class={`banner ${sub ? 'low' : ''} ${p.banner ? '' : 'empty'}`}>
+        {p.example && <div class="wrap"><p class="note demo"><b>{t('examplePage')}</b> {t('paDemoText')}</p></div>}
+        <header class={`banner ${sub ? 'low' : ''} ${p.banner ? 'photo' : 'empty'}`}>
           {p.banner ? <img src={links.asset(p.banner)} alt="" fetchpriority="high" /> : <span class="hint">{t('paBanner')}</span>}
           <div class="wrap">
             <em>{t('paPremium')}</em>
@@ -23,8 +24,8 @@ export function Partner({ p, sub = '', guns = [] }) {
             <p>{own(p.slogan)}</p>
           </div>
         </header>
-        <nav class="tabs" aria-label={name}><div class="wrap">{TABS.map(([key, label]) => <a href={links.partner(p.id, key)} aria-current={key === sub ? 'page' : undefined}>{t(label)}</a>)}</div></nav>
-        <div class="wrap block"><Body p={p} guns={guns} own={own} name={name} /></div>
+        <nav class="tabs" aria-label={name}><div class="wrap">{partnerPages(p).map((key) => <a href={links.partner(p.id, key)} aria-current={key === sub ? 'page' : undefined}>{t(LABEL[key])}</a>)}</div></nav>
+        <div class="wrap block"><Body p={p} guns={guns} own={own} name={name} />{p.photos && <p class="quiet">{t('paCredit', { n: name })}</p>}</div>
       </main>
     </Shell>
   );
@@ -54,8 +55,8 @@ function Overview({ p, own, name }) {
           <p class="actions">{Object.entries(p.socials).map(([label, url]) => (url ? <a class="ghost" href={url}>{label}</a> : <span class="ghost">{label}</span>))}</p>
         </section>
       </div>
-      <div class="ways">
-        {[['stand', 'paRange', 'paRangeText', p.rangePhoto], ['waffen', 'paGuns', 'paGunsText', p.gunsPhoto]].map(([key, title, text, photo]) => (
+      <div class={`ways ${p.guns ? '' : 'one'}`}>
+        {[['stand', 'paRange', 'paRangeText', p.rangePhoto], ['waffen', 'paGuns', 'paGunsText', p.gunsPhoto]].filter(([key]) => partnerPages(p).includes(key)).map(([key, title, text, photo]) => (
           <a class="card" href={links.partner(p.id, key)}>
             {photo ? <img src={links.asset(photo)} alt="" loading="lazy" /> : <span class="slot">{t('photoSlot')}</span>}
             <span class="body"><b>{t(title)} →</b><span>{t(text)}</span></span>
@@ -97,7 +98,6 @@ function Guns({ p, guns }) {
   const list = p.guns.map((g) => ({ ...g, e: guns.find((e) => e.i === g.id) })).filter((g) => g.e);
   return (
     <>
-      {!p.example && <p class="note">{t('paGunsDraft')}</p>}
       {['kurzwaffen', 'langwaffen'].map((group) => (
         <section>
           <h2>{t(group)}</h2>

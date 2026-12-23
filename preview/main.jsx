@@ -26,7 +26,7 @@ const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 const KIND = { dealer: 'geschaeft', range: 'stand' };
-const links = { asset: (p) => `./${p.replace('-klein', '')}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (_, sub) => `#partner${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
+const links = { asset: (p) => `./${p.replace('-klein', '')}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -52,9 +52,7 @@ function App() {
     const need = id ? `daten/modelle-${chunkOf(id)}.json` : hash === 'quellen' ? 'daten/fotos.json' : null;
     if (need && !data[need]) json(`./${need}`).then((d) => setData((old) => ({ ...old, [need]: d })));
     if (/^(geschaeft-|stand-|waffengeschaefte$|schiessstaende$)/.test(hash) && !data.places) Promise.all(['haendler', 'schiessstaende'].map((f) => json(`./daten/${f}.json`))).then((d) => setData((old) => ({ ...old, places: [...EXAMPLES, ...d.flat()] })));
-    // A draft for a real business, if there is one, takes the place of the invented example.
-    if (hash.startsWith('partner') && !data.partner) json('./partner/partner.json').catch(() => PARTNERS[0]).then((d) => setData((old) => ({ ...old, partner: d })));
-    if ((id || ['', 'start', 'waffen', 'waffenrecht', 'partner', 'partner-stand', 'partner-waffen'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
+    if ((id || hash.startsWith('partner-') || ['', 'start', 'waffen', 'waffenrecht'].includes(hash)) && !data.index) json('./daten/suche.json').then((d) => setData((old) => ({ ...old, index: d })));
   }, [hash]);
 
   const t = translator(lang);
@@ -75,7 +73,11 @@ function App() {
     const p = data.places?.find((x) => KIND[x.kind] === word && x.id === place);
     view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
   } else if (hash === 'haendler') view = <Dealers />;
-  else if (/^partner(-stand|-waffen)?$/.test(hash)) view = data.partner && data.index ? <Partner p={data.partner} sub={hash.slice(8)} guns={data.index} /> : wait;
+  else if (hash.startsWith('partner-')) {
+    const [, partner, sub = ''] = hash.match(/^partner-(.+?)(?:-(stand|waffen))?$/);
+    const p = PARTNERS.find((x) => x.id === partner);
+    view = !p ? <NotFound /> : data.index ? <Partner p={p} sub={sub} guns={data.index} /> : wait;
+  }
   else if (hash === 'konto') view = <Shell><main class="wrap searchpage account"><AccountPanel demo /></main></Shell>;
   else if (hash === 'buchen') view = <Booking />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;

@@ -1,5 +1,11 @@
-/** Premium partners. Texts are [German, French, Italian]. Only businesses that have agreed may be added here. */
+import swissShootingRange from '../data/partners/swiss-shooting-range.json';
+
+/**
+ * Premium partners. Texts are [German, French, Italian]. Only businesses that have agreed may be added here.
+ * Without `guns`, the page has no "Waffen kaufen" tab. `places` holds the ids of the partner's entries in the public lists.
+ */
 export const PARTNERS = [
+  swissShootingRange,
   {
     id: 'beispiel',
     example: true,
@@ -12,3 +18,8 @@ export const PARTNERS = [
     guns: [{ id: 'glock-17', price: 749, state: 'dlNew' }, { id: 'sig-p210', price: 2450, state: 'dlUsed' }, { id: 'sig-sauer-p320', price: 890, state: 'dlNew' }, { id: 'k31', price: 480, state: 'dlUsed' }, { id: 'blaser-r8', price: 2900, state: 'dlUsed' }, { id: 'tikka-t3x', price: 1290, state: 'dlNew' }],
   },
 ];
+
+/** The sub-pages a partner has. */
+export const partnerPages = (p) => ['', 'stand', ...(p.guns ? ['waffen'] : [])];
+/** The premium partner behind an entry of the public lists, if there is one. */
+export const partnerOf = (place) => PARTNERS.find((p) => p.places?.includes(place.id));

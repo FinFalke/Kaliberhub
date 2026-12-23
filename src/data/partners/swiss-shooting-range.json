@@ -1,0 +1,298 @@
+{
+ "id": "swiss-shooting-range",
+ "name": "Swiss Shooting Range",
+ "banner": "partner/swiss-shooting-range/banner.webp",
+ "poster": "partner/swiss-shooting-range/poster.jpg",
+ "video": "partner/swiss-shooting-range/video.mp4",
+ "rangePhoto": "partner/swiss-shooting-range/range.jpg",
+ "photos": [
+  "partner/swiss-shooting-range/photo1.jpg",
+  "partner/swiss-shooting-range/photo2.jpg",
+  "partner/swiss-shooting-range/photo3.jpg"
+ ],
+ "slogan": [
+  "Schiesssport erleben, lernen und trainieren",
+  "Découvrir, apprendre et pratiquer le tir sportif",
+  "Vivere, imparare e allenare il tiro sportivo"
+ ],
+ "socials": {
+  "Instagram": "https://www.instagram.com/swissshootingrange/",
+  "Facebook": "https://www.facebook.com/swissshootingrange",
+  "YouTube": "https://www.youtube.com/@swiss_shooting_range",
+  "WhatsApp": "https://wa.me/message/BY2FI7SUKLSHO1",
+  "Website": "https://www.swiss-shooting-range.ch/"
+ },
+ "hoursNote": [
+  "Über die Feiertage gelten andere Zeiten. Sie stehen auf der Website des Schiessstands.",
+  "Pendant les fêtes, les horaires sont différents. Ils figurent sur le site du stand.",
+  "Durante le feste valgono altri orari, indicati sul sito del poligono."
+ ],
+ "locations": [
+  {
+   "name": [
+    "Spreitenbach",
+    "Spreitenbach",
+    "Spreitenbach"
+   ],
+   "street": "Härdlistrasse 15",
+   "town": "8957 Spreitenbach",
+   "hours": "We-Th 14:00-21:00; Fr-Su 10:00-21:00",
+   "booking": "https://spreitenbach.swiss-shooting-range.ch/",
+   "facts": [
+    [
+     "12 Bahnen mit Zugscheibenanlage",
+     "12 lignes avec rameneurs de cibles",
+     "12 linee con portabersagli"
+    ],
+    [
+     "5, 10, 15 und 20 Meter",
+     "5, 10, 15 et 20 mètres",
+     "5, 10, 15 e 20 metri"
+    ],
+    [
+     "Dynamic Range mit über 120 m²",
+     "Dynamic Range de plus de 120 m²",
+     "Dynamic Range di oltre 120 m²"
+    ],
+    [
+     "Stufenloser Zugang, Gratisparkplätze",
+     "Accès sans marches, parking gratuit",
+     "Accesso senza gradini, parcheggio gratuito"
+    ]
+   ],
+   "prices": [
+    [
+     [
+      "Bahn, 1 Stunde, Mo bis Fr",
+      "Ligne, 1 heure, lu à ve",
+      "Linea, 1 ora, lu a ve"
+     ],
+     "CHF 60"
+    ],
+    [
+     [
+      "Bahn, 1 Stunde, Sa und So",
+      "Ligne, 1 heure, sa et di",
+      "Linea, 1 ora, sa e do"
+     ],
+     "CHF 70"
+    ],
+    [
+     [
+      "Zusätzliche Person, 1 Stunde",
+      "Personne supplémentaire, 1 heure",
+      "Persona in più, 1 ora"
+     ],
+     "CHF 20"
+    ],
+    [
+     [
+      "Betreuung, bis 4 Personen, 1 Stunde",
+      "Encadrement, jusqu’à 4 personnes, 1 heure",
+      "Assistenza, fino a 4 persone, 1 ora"
+     ],
+     "CHF 70"
+    ]
+   ]
+  },
+  {
+   "name": [
+    "Shoppi Tivoli",
+    "Shoppi Tivoli",
+    "Shoppi Tivoli"
+   ],
+   "street": "TivoliParking P5",
+   "town": "8957 Spreitenbach",
+   "hours": "Mo,Tu,Th,Fr 16:00-21:00; Sa 10:00-19:00",
+   "booking": "https://tivoli.swiss-shooting-range.ch/",
+   "facts": [
+    [
+     "4 Bahnen für Kurz- und Langwaffen",
+     "4 lignes pour armes de poing et d’épaule",
+     "4 linee per armi corte e lunghe"
+    ],
+    [
+     "Schiessstand seit 1976",
+     "Stand de tir depuis 1976",
+     "Poligono dal 1976"
+    ],
+    [
+     "Limmattalbahn bis Shoppi Tivoli",
+     "Limmattalbahn jusqu’à Shoppi Tivoli",
+     "Limmattalbahn fino a Shoppi Tivoli"
+    ]
+   ],
+   "prices": [
+    [
+     [
+      "Bahn, 30 Minuten",
+      "Ligne, 30 minutes",
+      "Linea, 30 minuti"
+     ],
+     "CHF 35"
+    ],
+    [
+     [
+      "Bahn, 1 Stunde",
+      "Ligne, 1 heure",
+      "Linea, 1 ora"
+     ],
+     "CHF 70"
+    ],
+    [
+     [
+      "Zusätzliche Person, 1 Stunde",
+      "Personne supplémentaire, 1 heure",
+      "Persona in più, 1 ora"
+     ],
+     "CHF 20"
+    ],
+    [
+     [
+      "Betreuung, bis 4 Personen, 1 Stunde",
+      "Encadrement, jusqu’à 4 personnes, 1 heure",
+      "Assistenza, fino a 4 persone, 1 ora"
+     ],
+     "CHF 70"
+    ]
+   ]
+  },
+  {
+   "name": [
+    "Oberentfelden",
+    "Oberentfelden",
+    "Oberentfelden"
+   ],
+   "street": "Kirchfeldweg 15",
+   "town": "5036 Oberentfelden",
+   "hours": "Mo,We,Fr 14:00-21:00; Sa-Su 10:00-21:00",
+   "booking": "https://shop.tac.eu.com/SwissShootingSpreitenbach/3/shop/",
+   "facts": [
+    [
+     "10 Bahnen, neu seit 2026",
+     "10 lignes, nouveau en 2026",
+     "10 linee, nuovo dal 2026"
+    ],
+    [
+     "5 Bahnen bis 14 m, 5 Bahnen bis 20 m",
+     "5 lignes jusqu’à 14 m, 5 jusqu’à 20 m",
+     "5 linee fino a 14 m, 5 fino a 20 m"
+    ],
+    [
+     "Barrierefrei, Gratisparkplätze",
+     "Accès sans obstacles, parking gratuit",
+     "Senza barriere, parcheggio gratuito"
+    ]
+   ],
+   "prices": [
+    [
+     [
+      "Bahn, 1 Stunde (15 m)",
+      "Ligne, 1 heure (15 m)",
+      "Linea, 1 ora (15 m)"
+     ],
+     "CHF 50"
+    ],
+    [
+     [
+      "Bahn, 1 Stunde (20 m)",
+      "Ligne, 1 heure (20 m)",
+      "Linea, 1 ora (20 m)"
+     ],
+     "CHF 55"
+    ],
+    [
+     [
+      "Zusätzliche Person, 1 Stunde",
+      "Personne supplémentaire, 1 heure",
+      "Persona in più, 1 ora"
+     ],
+     "CHF 20"
+    ],
+    [
+     [
+      "Betreuung, bis 4 Personen, 1 Stunde",
+      "Encadrement, jusqu’à 4 personnes, 1 heure",
+      "Assistenza, fino a 4 persone, 1 ora"
+     ],
+     "CHF 70"
+    ]
+   ]
+  }
+ ],
+ "about": [
+  [
+   "Swiss Shooting Range betreibt drei Indoor-Schiessanlagen im Aargau. Die Firma entstand 2015, der Standort Spreitenbach öffnete im Dezember 2019.",
+   "Swiss Shooting Range exploite trois stands de tir intérieurs en Argovie. L’entreprise est née en 2015, le site de Spreitenbach a ouvert en décembre 2019.",
+   "Swiss Shooting Range gestisce tre poligoni al coperto in Argovia. L’azienda è nata nel 2015, la sede di Spreitenbach ha aperto nel dicembre 2019."
+  ],
+  [
+   "Einsteiger schiessen mit Mietwaffen und Betreuung, Fortgeschrittene trainieren allein oder im Kurs.",
+   "Les débutants tirent avec des armes de location et un encadrement, les tireurs avancés s’entraînent seuls ou en cours.",
+   "I principianti sparano con armi a noleggio e assistenza, gli esperti si allenano da soli o nei corsi."
+  ]
+ ],
+ "offers": [
+  [
+   "Mietwaffen",
+   "Armes de location",
+   "Armi a noleggio"
+  ],
+  [
+   "Kurse vom Schnuppern bis Advanced",
+   "Cours, de l’initiation au niveau avancé",
+   "Corsi, dall’introduzione al livello avanzato"
+  ],
+  [
+   "Mitgliedschaft für 90, 180 oder 365 Tage",
+   "Abonnement de 90, 180 ou 365 jours",
+   "Abbonamento di 90, 180 o 365 giorni"
+  ],
+  [
+   "Team- und Firmenanlässe",
+   "Événements d’équipe et d’entreprise",
+   "Eventi per team e aziende"
+  ],
+  [
+   "Verkauf von Waffen, Munition und Zubehör",
+   "Vente d’armes, de munitions et d’accessoires",
+   "Vendita di armi, munizioni e accessori"
+  ]
+ ],
+ "bring": [
+  [
+   "Amtlicher Ausweis mit Foto, bei jedem Besuch",
+   "Pièce d’identité officielle avec photo, à chaque visite",
+   "Documento d’identità con foto, a ogni visita"
+  ],
+  [
+   "Mindestalter 18, darunter mit schriftlicher Erlaubnis der Eltern",
+   "18 ans minimum, sinon autorisation écrite des parents",
+   "Almeno 18 anni, altrimenti permesso scritto dei genitori"
+  ],
+  [
+   "Privathaftpflicht mit mindestens 5 Millionen Franken Deckung",
+   "Responsabilité civile privée d’au moins 5 millions de francs",
+   "Responsabilità civile privata di almeno 5 milioni di franchi"
+  ],
+  [
+   "Bis zum dritten Besuch: Strafregisterauszug oder Waffenerwerbsschein",
+   "Avant la troisième visite: extrait du casier judiciaire ou permis d’acquisition d’armes",
+   "Entro la terza visita: estratto del casellario o permesso d’acquisto di armi"
+  ],
+  [
+   "Für einzelne Nationalitäten gilt ein Verbot (Art. 12 Waffenverordnung)",
+   "Une interdiction vaut pour certaines nationalités (art. 12 de l’ordonnance sur les armes)",
+   "Per alcune nazionalità vale un divieto (art. 12 dell’ordinanza sulle armi)"
+  ],
+  [
+   "Geschlossene, flache Schuhe und hochgeschlossenes Oberteil",
+   "Chaussures fermées et plates, haut fermé",
+   "Scarpe chiuse e basse, maglia accollata"
+  ]
+ ],
+ "places": [
+  "swiss-shooting-range-spreitenbach",
+  "swiss-shooting-range-2-spreitenbach"
+ ]
+}

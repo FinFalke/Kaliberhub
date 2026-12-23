@@ -27,8 +27,8 @@ While payment is switched off the page works with invented customers and stores 
 Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 
 ## Premium partner pages
-`/partner/<id>/` with `stand/` and `waffen/`; the public site only has the invented example in `src/lib/partners.js`.
-A draft for a real business goes into `preview/partner-draft/` (ignored by git) and appears only in the private preview, until the business has agreed.
+`/partner/<id>/` with `stand/` and, if the partner sells guns here, `waffen/`. The partners are listed in `src/lib/partners.js`; their texts are in `src/data/partners/`, their pictures in `public/partner/<id>/`.
+Only add a business that has agreed. Swiss Shooting Range agreed in December 2026 and is the example linked from "Für Händler".
 
 Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/components/`.
 
