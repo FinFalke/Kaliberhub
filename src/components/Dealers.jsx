@@ -152,8 +152,8 @@ function Prices({ group }) {
       <h2>{t('dlPrices')}</h2>
       <p class="lead">{t('dlPricesText')}</p>
       <PriceTable group={group} />
-      <p class={`join n${PLANS[group].length}`}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></p>
       {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'bothText' : 'clubText')}</p>}
+      <p class={`join n${PLANS[group].length}`}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></p>
     </section>
   );
 }
