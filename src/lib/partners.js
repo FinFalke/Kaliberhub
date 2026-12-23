@@ -2,7 +2,7 @@ import swissShootingRange from '../data/partners/swiss-shooting-range.json';
 
 /**
  * Premium partners. Texts are [German, French, Italian]. Only businesses that have agreed may be added here.
- * Without `guns`, the page has no "Waffen kaufen" tab. `places` holds the ids of the partner's entries in the public lists.
+ * A page gets the tabs for `courses`, `guns` and `vouchers` only if the partner has them. `places` holds the ids of the partner's entries in the public lists.
  */
 export const PARTNERS = [
   swissShootingRange,
@@ -20,6 +20,6 @@ export const PARTNERS = [
 ];
 
 /** The sub-pages a partner has. */
-export const partnerPages = (p) => ['', 'stand', ...(p.guns ? ['waffen'] : [])];
+export const partnerPages = (p) => ['', 'stand', ...(p.courses ? ['kurse'] : []), ...(p.guns ? ['waffen'] : []), ...(p.vouchers ? ['gutscheine'] : [])];
 /** The premium partner behind an entry of the public lists, if there is one. */
 export const partnerOf = (place) => PARTNERS.find((p) => p.places?.includes(place.id));

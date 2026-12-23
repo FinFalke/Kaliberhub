@@ -74,7 +74,7 @@ function App() {
     view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
   } else if (hash === 'haendler') view = <Dealers />;
   else if (hash.startsWith('partner-')) {
-    const [, partner, sub = ''] = hash.match(/^partner-(.+?)(?:-(stand|waffen))?$/);
+    const [, partner, sub = ''] = hash.match(/^partner-(.+?)(?:-(stand|kurse|waffen|gutscheine))?$/);
     const p = PARTNERS.find((x) => x.id === partner);
     view = !p ? <NotFound /> : data.index ? <Partner p={p} sub={sub} guns={data.index} /> : wait;
   }

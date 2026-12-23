@@ -11,4 +11,4 @@ const t = translator(lang);
 const path = `partner/${p.id}/${sub ? `${sub}/` : ''}`;
 const guns = sub === 'waffen' ? index.filter((e) => p.guns.some((g) => g.id === e.i)) : [];
 ---
-<Base noindex={p.example} lang={lang} path={path} title={`${p.example ? t('exRange') : p.name}: ${t({ '': 'paPremium', stand: 'paRange', waffen: 'paGuns' }[sub])} | KaliberHub`} description={t(sub === 'waffen' ? 'paGunsText' : 'paRangeText')}><Page view="Partner" lang={lang} path={path} p={p} sub={sub} guns={guns} /></Base>
+<Base noindex={p.example} lang={lang} path={path} title={`${p.example ? t('exRange') : p.name}: ${t({ '': 'paPremium', stand: 'paRange', kurse: 'paCourses', waffen: 'paGuns', gutscheine: 'paVoucher' }[sub])} | KaliberHub`} description={t({ '': 'paRangeText', stand: 'paRangeText', kurse: 'paCoursesText', waffen: 'paGunsText', gutscheine: 'paVoucherCard' }[sub])}><Page view="Partner" lang={lang} path={path} p={p} sub={sub} guns={guns} /></Base>

@@ -4,14 +4,14 @@ import { partnerPages } from '../lib/partners.js';
 import { useSite } from '../lib/site.js';
 import { Card, Shell } from './Shell.jsx';
 
-const LABEL = { '': 'paHome', stand: 'paRange', waffen: 'paGuns' };
+const LABEL = { '': 'paHome', stand: 'paRange', kurse: 'paCourses', waffen: 'paGuns', gutscheine: 'paVoucher' };
 
 /** The three pages of a premium partner: '' (overview), 'stand' (the range) and 'waffen' (guns for sale). `guns` holds the search entries of the partner's guns. */
 export function Partner({ p, sub = '', guns = [] }) {
   const { t, links } = useSite();
   const own = (texts) => texts[LANGS.indexOf(t.lang)];
   const name = p.example ? t('exRange') : p.name;
-  const Body = { '': Overview, stand: Range, waffen: Guns }[sub];
+  const Body = { '': Overview, stand: Range, kurse: Courses, waffen: Guns, gutscheine: Vouchers }[sub];
   return (
     <Shell>
       <main class="partner">
@@ -55,8 +55,8 @@ function Overview({ p, own, name }) {
           <p class="actions">{Object.entries(p.socials).map(([label, url]) => (url ? <a class="ghost" href={url}>{label}</a> : <span class="ghost">{label}</span>))}</p>
         </section>
       </div>
-      <div class={`ways ${p.guns ? '' : 'one'}`}>
-        {[['stand', 'paRange', 'paRangeText', p.rangePhoto], ['waffen', 'paGuns', 'paGunsText', p.gunsPhoto]].filter(([key]) => partnerPages(p).includes(key)).map(([key, title, text, photo]) => (
+      <div class="ways">
+        {[['stand', 'paRange', 'paRangeText', p.rangePhoto], ['kurse', 'paCourses', 'paCoursesText', p.coursesPhoto], ['waffen', 'paGuns', 'paGunsText', p.gunsPhoto], ['gutscheine', 'paVoucher', 'paVoucherCard', p.vouchersPhoto]].filter(([key]) => partnerPages(p).includes(key)).map(([key, title, text, photo]) => (
           <a class="card" href={links.partner(p.id, key)}>
             {photo ? <img src={links.asset(photo)} alt="" loading="lazy" /> : <span class="slot">{t('photoSlot')}</span>}
             <span class="body"><b>{t(title)} →</b><span>{t(text)}</span></span>
@@ -90,6 +90,42 @@ function Range({ p, own }) {
         ))}
       </div>
     </>
+  );
+}
+
+function Courses({ p, own }) {
+  const { t } = useSite();
+  return (
+    <>
+      <h2>{t('paCourseHead')}</h2>
+      <p class="lead">{own(p.courses.intro)}</p>
+      <ol class="levels">{p.courses.levels.map((l) => <li class="box"><h3>{own(l.name)}</h3><p>{own(l.text)}</p></li>)}</ol>
+      <p class="actions">{p.courses.book.map(([place, url]) => <a class="dark" href={url}>{t('paCourseBook', { n: place })}</a>)}</p>
+      {p.events && (
+        <>
+          <h2 class="follow">{t('paTeam')}</h2>
+          <p class="lead">{own(p.events.text)}</p>
+          <p class="actions"><a class="dark" href={p.events.team}>{t('paTeamAsk')}</a><a class="ghost" href={p.events.dates}>{t('paDates')}</a></p>
+        </>
+      )}
+    </>
+  );
+}
+
+function Vouchers({ p, own, name }) {
+  const { t, links } = useSite();
+  return (
+    <div class="split">
+      <section>
+        <h2>{t('paVoucherHead')}</h2>
+        <p>{own(p.vouchers.text)}</p>
+        <p>{t('paVoucherText', { n: name })}</p>
+        <p class="actions"><a class="dark" href={p.vouchers.url}>{t('paVoucherBuy')}</a></p>
+        <h3 class="follow">{t('paVoucherNotes')}</h3>
+        <ul class="ticks">{p.vouchers.notes.map((x) => <li>{own(x)}</li>)}</ul>
+      </section>
+      {p.vouchersPhoto && <img class="photo" src={links.asset(p.vouchersPhoto)} alt="" />}
+    </div>
   );
 }
 

@@ -18,7 +18,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
   const { t, links, langLinks } = useSite();
   return (
     <>
-      <p class="strip">{t('preview')}</p>
+      <p class="strip"><a href={links.partner('swiss-shooting-range', 'gutscheine')}>{t('strip')}</a></p>
       <header class="top">
         <div class="wrap">
           <a class="brand" href={links.page('home')}><Logo /><span>KaliberHub</span></a>

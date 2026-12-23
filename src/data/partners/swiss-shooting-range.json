@@ -294,5 +294,108 @@
  "places": [
   "swiss-shooting-range-spreitenbach",
   "swiss-shooting-range-2-spreitenbach"
- ]
+ ],
+ "coursesPhoto": "partner/swiss-shooting-range/poster.jpg",
+ "vouchersPhoto": "partner/swiss-shooting-range/photo2.jpg",
+ "courses": {
+  "intro": [
+   "Kurse für Pistole, Sturmgewehr oder Karabiner und Flinte. Die Stufen bauen aufeinander auf, und am Schluss gibt es ein Zertifikat.",
+   "Cours pour pistolet, fusil d’assaut ou carabine et fusil de chasse. Les niveaux se suivent et un certificat est remis à la fin.",
+   "Corsi per pistola, fucile d’assalto o carabina e fucile a pallini. I livelli sono progressivi e alla fine si riceve un certificato."
+  ],
+  "levels": [
+   {
+    "name": [
+     "Schnupperkurs",
+     "Cours découverte",
+     "Corso di prova"
+    ],
+    "text": [
+     "Erste Schüsse mit Kurz- und Langwaffen, begleitet von Instruktorinnen und Instruktoren. Vorkenntnisse braucht es nicht.",
+     "Premiers tirs avec armes de poing et armes longues, encadrés par des instructeurs. Aucune connaissance préalable requise.",
+     "Primi tiri con armi corte e lunghe, seguiti da istruttori. Non servono conoscenze preliminari."
+    ]
+   },
+   {
+    "name": [
+     "Basic",
+     "Basic",
+     "Basic"
+    ],
+    "text": [
+     "Recht, Sicherheit, Handhabung der Waffe und die Grundsätze des Schiessens, von der Haltung bis zum Abzug.",
+     "Droit, sécurité, manipulation de l’arme et principes du tir, de la posture à la détente.",
+     "Diritto, sicurezza, maneggio dell’arma e principi del tiro, dalla postura allo scatto."
+    ]
+   },
+   {
+    "name": [
+     "Intermediate",
+     "Intermediate",
+     "Intermediate"
+    ],
+    "text": [
+     "Arbeiten mit Holster oder Trageriemen, verschiedene Distanzen und Stellungen, Schiessen mit der schwachen Hand.",
+     "Travail avec holster ou bretelle, différentes distances et positions, tir avec la main faible.",
+     "Lavoro con fondina o cinghia, diverse distanze e posizioni, tiro con la mano debole."
+    ]
+   },
+   {
+    "name": [
+     "Advanced",
+     "Advanced",
+     "Advanced"
+    ],
+    "text": [
+     "Einstieg ins dynamische Schiessen: in Bewegung, aus unbequemen Stellungen und mit Störungsbehebung.",
+     "Introduction au tir dynamique : en mouvement, dans des positions inconfortables et avec résolution d’incidents.",
+     "Introduzione al tiro dinamico: in movimento, da posizioni scomode e con risoluzione degli inceppamenti."
+    ]
+   }
+  ],
+  "book": [
+   [
+    "Spreitenbach",
+    "https://spreitenbach.swiss-shooting-range.ch/courses/category/"
+   ],
+   [
+    "Shoppi Tivoli",
+    "https://tivoli.swiss-shooting-range.ch/courses/category/"
+   ]
+  ]
+ },
+ "events": {
+  "text": [
+   "Für Firmen, Teams, Vereine, Polterabende und Geburtstage. Nach Anmeldung und Ausweiskontrolle gibt es eine Sicherheitsinstruktion und Schutzausrüstung. Danach probiert die Gruppe verschiedene Waffen unter Betreuung aus.",
+   "Pour entreprises, équipes, sociétés, enterrements de vie de célibataire et anniversaires. Après l’inscription et le contrôle d’identité, le groupe reçoit une instruction de sécurité et un équipement de protection, puis essaie différentes armes sous surveillance.",
+   "Per aziende, team, società, addii al celibato e compleanni. Dopo la registrazione e il controllo dei documenti, il gruppo riceve un’istruzione di sicurezza e l’equipaggiamento di protezione, poi prova diverse armi con assistenza."
+  ],
+  "team": "https://www.swiss-shooting-range.ch/teamevent/",
+  "dates": "https://www.swiss-shooting-range.ch/events/"
+ },
+ "vouchers": {
+  "text": [
+   "Ein Geschenk für Sport- und Freizeitschützen und für alle, die das Schiessen einmal ausprobieren möchten.",
+   "Un cadeau pour les tireurs sportifs et de loisir, et pour tous ceux qui veulent essayer le tir.",
+   "Un regalo per tiratori sportivi e amatoriali e per chi vuole provare il tiro."
+  ],
+  "notes": [
+   [
+    "Zum Einlösen einen amtlichen Ausweis mit Foto mitbringen",
+    "Apporter une pièce d’identité officielle avec photo",
+    "Portare un documento d’identità ufficiale con foto"
+   ],
+   [
+    "Mindestalter 18, darunter mit schriftlicher Erlaubnis der Eltern",
+    "18 ans minimum, sinon autorisation écrite des parents",
+    "Almeno 18 anni, altrimenti permesso scritto dei genitori"
+   ],
+   [
+    "Ohne Erfahrung ist eine Aufsichtsperson Pflicht",
+    "Sans expérience, un accompagnateur est obligatoire",
+    "Senza esperienza è obbligatorio un accompagnatore"
+   ]
+  ],
+  "url": "https://spreitenbach.swiss-shooting-range.ch/vouchers/category/"
+ }
 }
