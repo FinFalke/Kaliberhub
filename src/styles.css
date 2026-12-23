@@ -320,9 +320,9 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
 
 /* Premium partner */
 .partner > .wrap > .note { margin: 20px 0; }
-.banner { position: relative; display: flex; align-items: flex-end; min-height: clamp(300px, 42vw, 540px); background: var(--ink); color: #fff; overflow: hidden; } .banner.low { min-height: 220px; }
+.banner { position: relative; display: flex; align-items: flex-end; min-height: clamp(240px, 27vw, 440px); background: var(--ink); color: #fff; overflow: hidden; } .banner.low { min-height: 220px; }
 .banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(18, 21, 20, .82)); }
-.banner .wrap { position: relative; z-index: 1; width: 100%; padding-block: 32px; } .banner h1 { font-size: clamp(32px, 5.5vw, 60px); margin: 12px 0 8px; } .banner p { margin: 0; font-size: 18px; max-width: 60ch; }
+.banner .wrap { position: relative; z-index: 1; width: 100%; padding-block: 32px; } .banner h1 { font-size: clamp(32px, 4.3vw, 52px); margin: 12px 0 8px; } .banner p { margin: 0; font-size: 18px; max-width: 60ch; }
 .banner em { background: var(--brass); color: #14100A; font: 600 14px var(--mono); padding: 5px 10px; border-radius: 5px; } .banner.empty { background: #55594F; } .banner .hint { position: absolute; top: 24px; right: 20px; font-size: 14px; }
 .tabs { background: #fff; border-bottom: 1px solid var(--line); } .tabs .wrap { display: flex; flex-wrap: wrap; gap: 0 28px; } .tabs a { padding: 16px 0 13px; border-bottom: 3px solid transparent; color: var(--ink); font-weight: 600; text-decoration: none; } .tabs [aria-current] { border-color: var(--brass); }
 .partner h3 { margin: 0 0 6px; font-size: 18px; } .partner h4 { margin: 16px 0 4px; } .partner table { width: 100%; border-collapse: collapse; margin-bottom: 10px; } .partner th { font-weight: 400; text-align: left; padding: 5px 12px 5px 0; } .partner td { text-align: right; padding: 5px 0; font-weight: 600; white-space: nowrap; }
@@ -334,9 +334,12 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
 .who label { display: block; margin-bottom: 12px; } .who span { display: block; font-size: 14px; margin-bottom: 4px; } .who input { width: 100%; height: 46px; border: 1px solid var(--edge); border-radius: 8px; padding: 0 12px; background: #fff; } .terms { padding-left: 20px; font-size: 15px; } .terms li { margin-bottom: 6px; } .booking form h2 { margin-top: 20px; }
 .partner table { background: none; border: 0; border-radius: 0; } .partner table th { width: auto; padding-left: 0; } .partner table td { padding-right: 0; width: 1%; } .banner.low::after { background: rgba(18, 21, 20, .58); } .pick b { flex: 1 1 150px; }
 
-.banner.photo { min-height: clamp(340px, 46vw, 620px); } .banner.photo > img { object-position: 72% 22%; } .banner.photo.low { min-height: 220px; } .banner.photo.low > img { object-position: 0 8%; } .block > .quiet:last-child { margin-top: 28px; }
+.banner.photo > img { object-position: 72% 42%; } .banner.photo.low > img { object-position: 0 8%; } .block > .quiet:last-child { margin-top: 28px; }
+@media (min-width: 1700px) { .banner.photo:not(.low) > img { object-position: 72% 36%; } }
+@media (max-width: 900px) {
+  .banner.photo:not(.low) { display: block; min-height: 0; } .banner.photo:not(.low) > img { position: static; height: auto; aspect-ratio: 5 / 2; object-position: 50% 62%; display: block; } .banner.photo:not(.low)::after { display: none; } .banner.photo:not(.low) .wrap { padding-block: 18px 24px; }
+}
 @media (max-width: 700px) {
-  .banner.photo:not(.low) { display: block; min-height: 0; } .banner.photo:not(.low) > img { position: static; height: auto; aspect-ratio: 3 / 2; display: block; } .banner.photo:not(.low)::after { display: none; } .banner.photo:not(.low) .wrap { padding-block: 18px 24px; }
   .banner.photo.low > img { height: 200%; }
 }
 .levels { list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; } .levels p { margin: 0; } .partner .split .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
