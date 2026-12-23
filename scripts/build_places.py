@@ -21,7 +21,7 @@ for kind, file in (('dealer', 'dealers.csv'), ('range', 'ranges.csv')):
         seen.add(r['id'])
         canton = r['canton'].upper()
         if canton and canton not in CANTONS: print('skipped, not a Swiss canton:', r['id'], canton); continue
-        p = dict(id=r['id'], kind=kind, name=r['name'], street=r['street'], zip=r['zip'], city=r['city'], canton=canton, lat=r['lat'], lon=r['lon'], website=web(r['website']), email=r.get('email', ''),
+        p = dict(id=r['id'], kind=kind, name=r['name'], street=r['street'], zip=r['zip'], city=r['city'], canton=canton, lat=r['lat'], lon=r['lon'], website=web(r['website']), phone=r['phone'], email=r.get('email', ''),
                  hours=r['opening_hours'], source=r['source'], sourceUrl=web(r['source_url']), date=r['source_date'], licence=r['licence'], dist=[int(float(d)) for d in split(r.get('distances_m'))],
                  disc=split(r.get('disciplines')), indoor=r.get('indoor', '').lower(), operator=r.get('operator', ''), services=split(r.get('services')))
         if r.get('name_generated') == 'yes': p['placeOnly'] = True
