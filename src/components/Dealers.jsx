@@ -7,9 +7,9 @@ import { Badge, Shell } from './Shell.jsx';
 
 /** What each package includes, in the order of PLANS; a text key shows its text next to the check. */
 const FEATURES = {
-  dlDealers: { page: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], media: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], setup: [0, 0, 1] },
-  dlBoth: { bpage: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], rlink: [1, 1, 1], media: [0, 1, 1], rguests: [0, 1, 1], rask: [0, 1, 1], rtop: [0, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], setup: [0, 0, 1] },
-  dlRanges: { rpage: [1, 1], rlink: [1, 1], rmedia: [0, 1], rguests: [0, 1], rask: [0, 1], rtop: [0, 1] },
+  dlDealers: { page: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], media: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], fair: [0, 0, 1], setup: [0, 0, 1] },
+  dlBoth: { bpage: [1, 1, 1], guns: ['upTo5', 'unlimited', 'unlimited'], reserve: [1, 1, 1], rlink: [1, 1, 1], media: [0, 1, 1], rguests: [0, 1, 1], rask: [0, 1, 1], rtop: [0, 1, 1], events: [0, 1, 1], access: [0, 1, 1], sync: [0, 1, 1], data: [0, 1, 1], top: [0, 0, 1], home: [0, 0, 1], fair: [0, 0, 1], setup: [0, 0, 1] },
+  dlRanges: { rpage: [1, 1], rlink: [1, 1], rmedia: [0, 1], rguests: [0, 1], rask: [0, 1], rtop: [0, 1], events: [0, 1] },
 };
 
 function PriceTable({ group }) {
@@ -39,9 +39,9 @@ const Field = ({ name, label, type = 'text', auto, required }) => <label><span>{
 const GROUPS = { dlDealers: [Listing, Stock], dlRanges: [], dlBoth: [Listing, Stock], dlMakers: [] };
 /** What the largest package of each group brings; the texts are pm… and pm…Text in i18n.js. Keep this in line with FEATURES. */
 const PREMIUM = {
-  dlDealers: ['Page', 'Offers', 'Home', 'Sync', 'Data', 'Setup'],
-  dlRanges: ['Page', 'Top', 'Courses', 'Ask'],
-  dlBoth: ['Page', 'Top', 'Offers', 'Home', 'Courses', 'Sync', 'Data', 'Setup'],
+  dlDealers: ['Page', 'Offers', 'Home', 'Fair', 'Sync', 'Data', 'Setup'],
+  dlRanges: ['Page', 'Top', 'Events', 'Courses', 'Ask'],
+  dlBoth: ['Page', 'Top', 'Offers', 'Home', 'Events', 'Fair', 'Courses', 'Sync', 'Data', 'Setup'],
 };
 /** The partner we feature as the example of a premium page. */
 const FEATURED = PARTNERS.find((p) => p.id === 'swiss-shooting-range');
