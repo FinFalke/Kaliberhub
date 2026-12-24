@@ -13,6 +13,7 @@ export function siteLinks(lang) {
     page: (name) => root + (PAGES[name] ? `${PAGES[name]}/` : ''),
     product: (cat, id) => `${root}zubehoer/${cat}/${id}/`,
     productBrand: (name) => `${root}zubehoer/marke/${makerId(name)}/`,
+    fair: (id) => `${root}anlaesse/${id}/`,
     article: (id) => `${root}blog/${id}/`,
     topic: (id) => `${root}blog/thema/${id}/`,
     maker: (name) => `${root}hersteller/${makerId(name)}/`,

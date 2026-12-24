@@ -38,7 +38,7 @@ Never add laser or night-vision sights or silencers: brokering them is banned (W
 Dry-fire training: laser cartridges and laser pistols stay out until a weapons office confirms their status, and so do training pistols that look like a real gun. Shops with `pays: false` have no commission programme we know of, so their links are not marked as ads.
 
 ## Events
-`/anlaesse/`: the calendar in `src/lib/events.js`, free for every event. Past events disappear by themselves. Sold placement (`ad`, `code`) is prepared but not in use.
+`/anlaesse/`: the calendar in `src/lib/events.js`, free for every event. Past events disappear by themselves. Pages about a fair are in `FAIRS` there; add an exhibitor only after it has agreed. Sold placement (`ad`, `code`) is prepared but not in use.
 
 ## Premium partner pages
 `/partner/<id>/` with `stand/` and, if the partner has them, `kurse/`, `waffen/` and `gutscheine/`. The partners are listed in `src/lib/partners.js`; their texts are in `src/data/partners/`, their pictures in `public/partner/<id>/`.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EVENTS, dates, months } from '../src/lib/events.js';
+import { EVENTS, FAIRS, dates, months } from '../src/lib/events.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 
 test('every event has a date, a place, a type and a source', () => {
@@ -12,6 +12,14 @@ test('every event has a date, a place, a type and a source', () => {
     if (e.periods) assert.deepEqual([e.periods[0][0], e.periods.at(-1)[1]], [e.start, e.end], e.id);
     for (const l of LANGS) translator(l)(`evType_${e.type}`);
   }
+});
+test('every fair page is complete and its events exist', () => {
+  for (const f of FAIRS) {
+    assert.deepEqual([f.days[0][0], f.days.at(-1)[0]], [f.start, f.end], f.id);
+    for (const [id, , text] of f.halls) assert.ok(EVENTS.find((e) => e.id === id && e.fair === f.id) && text.length === LANGS.length, id);
+    for (const x of f.exhibitors) assert.ok(x.name && x.hall && x.stand && x.place, x.name);
+  }
+  for (const e of EVENTS) if (e.fair) assert.ok(FAIRS.some((f) => f.id === e.fair), e.id);
 });
 test('events are grouped by month and disappear after their last day', () => {
   const list = [{ start: '2027-03-19', end: '2027-03-21' }, { start: '2027-02-02', end: '2027-02-02' }];

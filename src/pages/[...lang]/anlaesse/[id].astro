@@ -1,0 +1,13 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../lib/data.js';
+import { FAIRS } from '../../../lib/events.js';
+import { LANGS } from '../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => FAIRS.map((fair) => ({ params: { ...params, id: fair.id }, props: { fair } })));
+const { lang = 'de' } = Astro.params;
+const { fair } = Astro.props;
+const i = LANGS.indexOf(lang);
+const path = `anlaesse/${fair.id}/`;
+---
+<Base lang={lang} path={path} title={`${fair.name[i]} | KaliberHub`} description={fair.lead[i]}><Page view="Events" lang={lang} path={path} fair={fair} /></Base>
