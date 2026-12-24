@@ -1,6 +1,6 @@
 import { brandOf } from '../lib/search.js';
 import { useSite } from '../lib/site.js';
-import { BrandLink, Badge, Card, SearchLink, Shell } from './Shell.jsx';
+import { BrandLink, Badge, Card, Legal, SearchLink, Shell } from './Shell.jsx';
 
 const unit = (v, u) => (/^[\d.,/ –-]+$/.test(v) ? `${v} ${u}` : v);
 const weight = (v) => (/^0?\.\d+$/.test(v) ? `${Math.round(v * 1000)} g` : unit(v, 'kg'));
@@ -61,7 +61,7 @@ export function Model({ m, similar }) {
             <div class={`pic ${ph ? 'clean' : ''}`}>
               {ph ? <img src={links.asset(`fotos/${ph.file}.webp`)} alt={m.name} /> : m.symbol && <img src={links.asset(`symbol/${m.symbol}.svg`)} alt="" />}
             </div>
-            <figcaption>{ph ? <>{ph.note && `${t(`note${ph.note}`)} `}<PhotoCredit p={ph} /></> : t('symbolNote')}</figcaption>
+            <figcaption>{ph ? ph.note && t(`note${ph.note}`) : t('symbolNote')}</figcaption>
           </figure>
           <div>
             <h1>{m.name}</h1>
@@ -70,7 +70,6 @@ export function Model({ m, similar }) {
             <h2>{t('data')}</h2>
             <table><tbody>{data.map(([k, v]) => <tr><th scope="row">{t(k)}</th><td>{v}</td></tr>)}</tbody></table>
             {data.length < 5 && <p class="quiet">{t('dataMissing')}</p>}
-            <p class="quiet">{t('dataFrom')}: {m.sources.map((s, i) => <>{i > 0 && ', '}{s.startsWith('http') ? <a href={s}>{host(s)}</a> : s.startsWith('GunsNPrices') ? <><a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</> : s.startsWith('Wikidata') && m.wikidata ? <><a href={`https://www.wikidata.org/wiki/${m.wikidata}`}>Wikidata</a> (CC0)</> : s.startsWith('Wikipedia') && m.wikipedia ? <a href={m.wikipedia}>Wikipedia</a> : s}</>)}</p>
           </div>
         </div>
         <section id="angebote" class="offers">
@@ -90,6 +89,10 @@ export function Model({ m, similar }) {
             <div class="grid">{similar.map((e) => <Card e={e} />)}</div>
           </section>
         )}
+        <Legal>
+          <p>{t('dataFrom')}: {m.sources.map((s, i) => <>{i > 0 && ', '}{s.startsWith('http') ? <a href={s}>{host(s)}</a> : s.startsWith('GunsNPrices') ? <><a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</> : s.startsWith('Wikidata') && m.wikidata ? <><a href={`https://www.wikidata.org/wiki/${m.wikidata}`}>Wikidata</a> (CC0)</> : s.startsWith('Wikipedia') && m.wikipedia ? <a href={m.wikipedia}>Wikipedia</a> : s}</>)}</p>
+          {ph && <p><PhotoCredit p={ph} /></p>}
+        </Legal>
       </main>
     </Shell>
   );

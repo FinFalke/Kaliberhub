@@ -1,7 +1,7 @@
 import { CREDITS, canton, readHours } from '../lib/places.js';
 import { partnerOf } from '../lib/partners.js';
 import { EMAIL, useSite } from '../lib/site.js';
-import { Shell } from './Shell.jsx';
+import { Legal, Shell } from './Shell.jsx';
 
 const mail = (subject) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
@@ -29,7 +29,6 @@ export function Places({ kind, list }) {
               <label class="big"><span>{t('placeSearch')}</span><input type="search" name="q" autocomplete="off" /></label>
               <label><span>{t('canton')}</span><select name="canton"><option value="">{t('all')}</option>{groups.map(([c]) => <option value={c || '-'}>{canton(c, t.lang) ?? t('noCanton')}</option>)}</select></label>
             </form>
-            <p class="quiet">{t('placeCount', { n: t.number(real.length) })}. {t('publicText')} {t('source')}: <Credit source={kind === 'range' ? 'OpenStreetMap Overture' : 'Overture'} />.{kind === 'range' && <> {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</>}</p>
             <p data-none hidden>{t('placeNone')}</p>
             {groups.map(([c, own]) => (
               <section data-canton={c || '-'}>
@@ -43,6 +42,7 @@ export function Places({ kind, list }) {
                 </ul>
               </section>
             ))}
+            <Legal><p>{t('placeCount', { n: t.number(real.length) })}. {t('publicText')} {t('source')}: <Credit source={kind === 'range' ? 'OpenStreetMap Overture' : 'Overture'} />.{kind === 'range' && <> {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</>}</p></Legal>
           </>
         )}
       </main>
@@ -74,14 +74,13 @@ export function Place({ p }) {
     <Shell>
       <main class="wrap model place">
         <nav class="crumbs" aria-label={t('path')}><a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page(PAGE[p.kind])}>{t(shop ? 'navShops' : 'navRanges')}</a><i>/</i><span>{name}</span></nav>
-        <p class={`note ${p.example ? 'demo' : ''}`}><b>{t(p.example ? 'examplePage' : 'publicEntry')}</b> {t(p.example ? 'exampleText' : 'publicText')} {p.placeOnly && t('onlyPlace')}</p>
+        {p.example && <p class="note demo"><b>{t('examplePage')}</b> {t('exampleText')}</p>}
         <h1>{name}</h1>
         <div class="split">
           <section>
             <h2>{t('contactHead')}</h2>
             <table><tbody>{rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
             {p.lat && <p><a href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}`}>{t('openMap')} →</a></p>}
-            {p.source && <p class="quiet">{t('source')}: <Credit source={p.source} />, {t('asOf')} {p.date.split('-').reverse().map(Number).join('.')}</p>}
           </section>
           <section>
             {p.example ? (
@@ -105,6 +104,7 @@ export function Place({ p }) {
             <div class="box sample"><ul>{[['Glock 17', 'glock-17', 'dlNew', 749], ['Blaser R8', 'blaser-r8', 'dlUsed', '2’900'], ['Karabiner 31', 'k31', 'dlUsed', 480]].map(([gun, id, state, price]) => <li><span><b><a href={links.model(id)}>{gun}</a></b><small>{t(state)}</small></span><strong>CHF {price}</strong><i>{t('dlReserve')}</i></li>)}</ul></div>
           </section>
         )}
+        {!p.example && <Legal><p>{t('publicEntry')}. {t('publicText')} {p.placeOnly && t('onlyPlace')}{p.source && <> {t('source')}: <Credit source={p.source} />, {t('asOf')} {p.date.split('-').reverse().map(Number).join('.')}.</>}</p></Legal>}
       </main>
     </Shell>
   );

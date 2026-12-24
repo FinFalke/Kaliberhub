@@ -2,7 +2,7 @@ import LOGOS from '../data/logos.json';
 import stats from '../data/stats.json';
 import { MAIN, categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
-import { BrandLogo, Card, SearchIcon, SearchLink, Shell } from './Shell.jsx';
+import { BrandLogo, Card, Legal, SearchIcon, SearchLink, Shell } from './Shell.jsx';
 
 /** Overview of all gun models: categories, then brands, then popular guns. `data` comes from overview(). */
 export function Models({ data }) {
@@ -35,7 +35,6 @@ export function Models({ data }) {
           <div class="brands" data-carousel>
             {data.brands.map((b) => <a href={links.maker(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <><b>{b.name}</b><br /></>}{b.top.join(', ')}</small><small class="spec">{t('results', { n: t.number(b.count) })}</small></a>)}
           </div>
-          <p class="quiet">{t('logoNote')}</p>
           <details id="hersteller"><summary>{t('brandsAll')}</summary><p class="az">{stats.brandList.map((b) => <a href={links.maker(b)}>{b}</a>)}</p></details>
         </section>
         {data.popular.map((p) => (
@@ -45,6 +44,7 @@ export function Models({ data }) {
           </section>
         ))}
         <p class="center"><a class="dark" href={links.page('search')}>{t('showAll', { n: t.number(stats.models) })}</a></p>
+        <Legal><p>{t('logoNote')}</p></Legal>
       </main>
     </Shell>
   );

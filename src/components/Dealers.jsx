@@ -36,7 +36,7 @@ const OFFERS = [['dlYou', 'Zürich', 'dlNew', 749], ['dlOther', 'Bern', 'dlNew',
 const Field = ({ name, label, type = 'text', auto, required }) => <label><span>{label}</span><input name={name} type={type} autocomplete={auto} required={required} maxlength="200" /></label>;
 
 /** Who the visitor is, with the parts each tab shows after the premium benefits. The keys name the package group in PLANS; makers have no packages. */
-const GROUPS = { dlDealers: [Listing, Stock], dlRanges: [InCanton], dlBoth: [InCanton, Listing, Stock], dlMakers: [] };
+const GROUPS = { dlDealers: [Listing, Stock], dlRanges: [], dlBoth: [Listing, Stock], dlMakers: [] };
 /** What the largest package of each group brings; the texts are pm… and pm…Text in i18n.js. Keep this in line with FEATURES. */
 const PREMIUM = {
   dlDealers: ['Page', 'Offers', 'Home', 'Sync', 'Data', 'Setup'],
@@ -129,20 +129,6 @@ function PagePreview({ own }) {
       </div>
       <p class="chipline">{['Instagram', 'Facebook', 'YouTube'].map((x) => <span>{x}</span>)}</p>
     </div>
-  );
-}
-
-function InCanton() {
-  const { t } = useSite();
-  return (
-    <section class="split">
-      <div><h2>{t('dlRange')}</h2><p>{t('dlRangeText')}</p></div>
-      <div class="box sample">
-        <p class="spec">{t('dlExample')}</p>
-        <div class="stand"><b>{t('dlRangeName')}</b><em>{t('dlPartner')}</em></div>
-        <ul class="facts">{t('dlRangeOthers').split('|').map((x) => <li>{x}</li>)}</ul>
-      </div>
-    </section>
   );
 }
 

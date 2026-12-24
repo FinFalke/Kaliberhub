@@ -5,7 +5,7 @@ import { PERMITS } from '../lib/i18n.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { MAIN, TYPES, categoryPhoto } from '../lib/popular.js';
 import { AccessoryTiles } from './Accessories.jsx';
-import { Badge, BrandLogo, Card, SearchIcon, SearchLink, Shell } from './Shell.jsx';
+import { Badge, BrandLogo, Card, Legal, SearchIcon, SearchLink, Shell } from './Shell.jsx';
 
 export function CategoryOptions() {
   const { t } = useSite();
@@ -66,7 +66,6 @@ export function Home({ popular, brands }) {
         <section class="wrap block">
           <div class="headrow"><h2>{t('brandsHead')}</h2><a href={links.brands()}>{t('brandsAll')} →</a></div>
           <div class="logos">{brands.map((b) => <a href={links.maker(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t('results', { n: t.number(b.count) })}</small></a>)}</div>
-          <p class="quiet">{t('logoNote')}</p>
         </section>
 
         <section class="band">
@@ -106,6 +105,7 @@ export function Home({ popular, brands }) {
             <p><a class="cta" href={links.page('dealers')}>{t('dealersCta')}</a><span class="mail">{EMAIL}</span></p>
           </div>
         </section>
+        <div class="wrap"><Legal><p>{t('logoNote')}</p></Legal></div>
       </main>
     </Shell>
   );

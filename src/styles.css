@@ -380,3 +380,4 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
 .maker details { margin: 20px 0 8px; } .maker summary { font-weight: 600; cursor: pointer; } .maker details p { max-width: 75ch; } .maker dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 14px 0; } .maker dt { color: var(--soft); } .maker dd { margin: 0; }
 @media (max-width: 700px) { .maker dl { grid-template-columns: 1fr; gap: 2px; } .maker dd { margin-bottom: 8px; } }
 .maker section { margin-top: 36px; }
+.legal { margin-top: 56px; padding: 18px 0 8px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 13px; line-height: 1.55; } .legal p { margin: 0 0 6px; max-width: 90ch; }
