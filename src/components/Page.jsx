@@ -4,6 +4,7 @@ import { Accessories } from './Accessories.jsx';
 import { Blog } from './Blog.jsx';
 import { Booking } from './Booking.jsx';
 import { Dealers } from './Dealers.jsx';
+import { Events } from './Events.jsx';
 import { Home } from './Home.jsx';
 import { Maker } from './Maker.jsx';
 import { Model } from './Model.jsx';
@@ -12,7 +13,7 @@ import { Partner } from './Partner.jsx';
 import { Place, Places } from './Places.jsx';
 import { Imprint, Law, NotFound, Privacy, Sources } from './Texts.jsx';
 
-const VIEWS = { Accessories, Blog, Booking, Partner, Places, Place, Dealers, Home, Models, Maker, Model, Law, Sources, Imprint, Privacy, NotFound };
+const VIEWS = { Accessories, Blog, Booking, Partner, Places, Place, Dealers, Events, Home, Models, Maker, Model, Law, Sources, Imprint, Privacy, NotFound };
 
 /** Draws one page of the website; `path` is its address without the language. */
 export default function Page({ view, lang, path, ...props }) {

@@ -402,3 +402,9 @@ article > .pic { aspect-ratio: auto; border: 1px solid var(--line); border-radiu
 
 .topics { margin: 20px 0 24px; } .topics small { color: var(--quiet); } .topics [aria-current] small { color: #fff; } .topics span { font-size: 14px; color: var(--quiet); border: 1px dashed var(--edge); border-radius: 999px; padding: 9px 15px; } .topics small { font-size: 13px; }
 .posts small em { font: 600 12px var(--mono); color: var(--brasstext); margin-right: 8px; }
+
+/* Events */
+.events section { margin-top: 32px; } .events h2 { font-size: 20px; margin: 0 0 12px; } .events ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.events li { display: grid; grid-template-columns: 210px 1fr auto; gap: 6px 24px; align-items: baseline; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; } .events li[hidden] { display: none; } .events li p { margin: 0; } .events h3 { font-size: 18px; margin: 0 0 4px; }
+.events .when { font: 600 14px/1.5 var(--mono); } .events .ad { margin-left: 8px; border: 1px solid var(--edge); border-radius: 4px; padding: 1px 6px; font-size: 12px; } .events .featured { border: 2px solid var(--brass); margin-top: 24px; }
+@media (max-width: 720px) { .events li { grid-template-columns: minmax(0, 1fr); padding: 16px; } }

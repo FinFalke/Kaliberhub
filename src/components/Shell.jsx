@@ -20,7 +20,7 @@ export function SearchLink({ filters, children, ...rest }) {
 const NAMES = { de: 'Deutsch', fr: 'Français', it: 'Italiano', en: 'English' };
 /** In the header where there is room, otherwise in the menu; MORE is always in the menu. */
 const MAIN = [['models', 'navModels'], ['accessories', 'navAcc'], ['shops', 'navShops'], ['ranges', 'navRanges']];
-const MORE = [['blog', 'navBlog'], ['law', 'navLaw'], ['dealers', 'navDealers']];
+const MORE = [['events', 'navEvents'], ['blog', 'navBlog'], ['law', 'navLaw'], ['dealers', 'navDealers']];
 
 export function Shell({ children, wideHeaderSearch = true }) {
   const { t, links, langLinks } = useSite();
@@ -61,6 +61,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
             <a href={links.page('accessories')}>{t('navAcc')}</a>
             <a href={links.page('shops')}>{t('navShops')}</a>
             <a href={links.page('ranges')}>{t('navRanges')}</a>
+            <a href={links.page('events')}>{t('navEvents')}</a>
           </nav>
           <nav aria-label={t('footKnow')}><b>{t('footKnow')}</b>
             <a href={links.page('blog')}>{t('navBlog')}</a>

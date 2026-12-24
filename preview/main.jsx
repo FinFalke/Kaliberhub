@@ -6,6 +6,7 @@ import { AccountPanel } from '../src/components/Account.jsx';
 import { Blog } from '../src/components/Blog.jsx';
 import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
+import { Events } from '../src/components/Events.jsx';
 import { Home } from '../src/components/Home.jsx';
 import { Models } from '../src/components/Models.jsx';
 import { Maker } from '../src/components/Maker.jsx';
@@ -85,6 +86,7 @@ function App() {
   } else if (hash.startsWith('produkt-')) view = <Accessories product={PRODUCTS.find((p) => productId(p) === hash.slice(8))} />;
   else if (hash.startsWith('zubehoer-marke-')) view = <Accessories brand={productBrands.find((b) => makerId(b.name) === hash.slice(15))} />;
   else if (/^zubehoer(-|$)/.test(hash)) view = <Accessories cat={hash.slice(9)} />;
+  else if (hash === 'anlaesse') view = <Events />;
   else if (hash === 'blog') view = <Blog />;
   else if (hash.startsWith('blog-thema-')) view = <Blog topic={hash.slice(11)} />;
   else if (hash.startsWith('blog-')) { const article = ARTICLES.find((a) => a.id === hash.slice(5)); view = article ? <Blog article={article} /> : <NotFound />; }

@@ -1,0 +1,14 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = langPaths;
+const { lang = 'de' } = Astro.params;
+const t = translator(lang);
+---
+<Base lang={lang} path="anlaesse/" title={`${t('evTitle')} | KaliberHub`} description={t('evLead')}><Page view="Events" lang={lang} path="anlaesse/" /></Base>
+<script>
+  import { startEvents } from '../../../lib/events-ui.js';
+  startEvents();
+</script>
