@@ -86,7 +86,9 @@ export function Sources({ photos }) {
       <ul class="credits">{photos.map((p) => <li><a href={links.model(p.id)}><b>{p.name}</b></a><span><PhotoCredit p={p.photo} /></span></li>)}</ul>
       <h3>{t('srcCategories')}</h3>
       <p>{t('srcCut')}</p>
-      <ul class="credits">{Object.entries(CATEGORY_PHOTOS).map(([kind, p]) => <li><b>{t(TYPES.includes(kind) ? kind : `acc_${kind}`)}</b><span>{p.author}, <a href={p.source}>Wikimedia Commons</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>)}</ul>
+      <ul class="credits">{Object.entries(CATEGORY_PHOTOS).map(([kind, p]) => <li><b>{t(TYPES.includes(kind) ? kind : `acc_${kind}`)}</b><span>{p.author}, <a href={p.source}>{p.site ?? 'Wikimedia Commons'}</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>)}</ul>
+      <h3>{t('srcProducts')}</h3>
+      <p>{t('srcProductsText')} Amazon.com, <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <h2>{t('srcPlaces')}</h2>
       <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
       <h2>{t('srcLogos')}</h2>

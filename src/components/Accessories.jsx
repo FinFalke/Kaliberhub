@@ -1,10 +1,9 @@
-import { CATEGORIES, PRICES_READ, PRODUCTS, SHOPS, SYMBOL, productBrands, productId, productsOf, shopLink } from '../lib/accessories.js';
+import { CATEGORIES, PRICES_READ, PRODUCTS, SHOPS, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
 import { LANGS } from '../lib/i18n.js';
 import { categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
 import { Shell } from './Shell.jsx';
 
-const picture = (cat) => categoryPhoto(cat, `zubehoer/${SYMBOL[cat]}.svg`);
 const LEAFLET = 'https://kapo.tg.ch/public/upload/assets/149177/2301neu%20Waffenzubehoer.pdf?fp=1';
 const chf = (n) => (Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`);
 
@@ -25,7 +24,7 @@ function Product({ p }) {
 /** Tiles of all accessory categories; also on the homepage. */
 export function AccessoryTiles() {
   const { t, links } = useSite();
-  return <div class="kinds">{CATEGORIES.map((c) => <a href={links.accessories(c)}><img class="photo" src={links.asset(picture(c))} alt="" loading="lazy" /><span><b>{t(`acc_${c}`)}</b><small class="spec">{t('accCount', { n: productsOf(c).length })}</small></span></a>)}</div>;
+  return <div class="kinds">{CATEGORIES.map((c) => <a href={links.accessories(c)}><img class="photo" src={links.asset(categoryPhoto(c))} alt="" loading="lazy" /><span><b>{t(`acc_${c}`)}</b><small class="spec">{t('accCount', { n: productsOf(c).length })}</small></span></a>)}</div>;
 }
 
 const Notes = () => {
@@ -41,7 +40,7 @@ const Crumbs = ({ cat, end }) => {
 /** The page of one product, with the button to the shop that sells it. */
 function ProductPage({ p }) {
   const { t, links } = useSite();
-  const image = categoryPhoto(p.symbol === SYMBOL[p.cat] ? p.cat : p.symbol, `zubehoer/${p.symbol}.svg`);
+  const image = productPhoto(p);
   const others = productsOf(p.cat).filter((o) => o !== p).slice(0, 4);
   const shop = SHOPS[p.shop].name;
   return (
@@ -49,7 +48,7 @@ function ProductPage({ p }) {
       <main class="wrap searchpage acc">
         <Crumbs cat={p.cat} end={p.name} />
         <div class="split productpage">
-          <figure><span class={`pic ${image.endsWith('.svg') ? '' : 'clean'}`}><img src={links.asset(image)} alt="" /></span><figcaption class="quiet">{t('accSymbol')}</figcaption></figure>
+          {image && <figure><span class="pic clean"><img src={links.asset(image)} alt="" /></span><figcaption class="quiet">{t('accSymbol')}</figcaption></figure>}
           <section>
             {p.brand && <p class="kicker"><a href={links.productBrand(p.brand)}>{p.brand}</a></p>}
             <h1 lang={t.lang === 'de' ? undefined : 'de'}>{p.name}</h1>
@@ -102,7 +101,7 @@ export function Accessories({ cat, brand, product }) {
     <Shell>
       <main class="wrap searchpage acc">
         <Crumbs end={t(`acc_${cat}`)} />
-        <div class="acchead"><div><h1>{t(`acc_${cat}`)}</h1><p class="lead">{t(`accText_${cat}`)}</p></div><img src={links.asset(picture(cat))} alt="" /></div>
+        <div class="acchead"><div><h1>{t(`acc_${cat}`)}</h1><p class="lead">{t(`accText_${cat}`)}</p></div><img src={links.asset(categoryPhoto(cat))} alt="" /></div>
         {cat === 'visiere' && <p class="note">{t('accLaser')} <a href={LEAFLET}>{t('accLeaflet')}</a></p>}
         <nav class="chips" aria-label={t('navAcc')}>{CATEGORIES.map((c) => <a href={links.accessories(c)} aria-current={c === cat ? 'page' : undefined}>{t(`acc_${c}`)}</a>)}</nav>
         <div class="grid">{productsOf(cat).map((p) => <Product p={p} />)}</div>

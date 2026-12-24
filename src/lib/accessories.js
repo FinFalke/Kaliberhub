@@ -3,10 +3,9 @@ import { makerId } from './popular.js';
 /**
  * Accessories: links to the products of other shops, for which we can get a commission.
  * Leave out laser and night-vision sights and silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
- * No shop pictures or logos before the shop's programme has accepted us; until then we draw our own symbols.
+ * No shop pictures or logos before the shop's programme has accepted us; until then the pages show free photos of similar things.
  */
 export const CATEGORIES = ['gehoerschutz', 'visiere', 'waffenpflege', 'taschen', 'holster', 'feldstecher', 'kleidung', 'schutzbrillen'];
-export const SYMBOL = { gehoerschutz: 'gehoerschutz', visiere: 'rotpunkt', waffenpflege: 'putzset', taschen: 'futteral', holster: 'holster', feldstecher: 'feldstecher', kleidung: 'jacke', schutzbrillen: 'brille' };
 
 /**
  * `prefix` is the start of our commission link; the product's address is added at its end. While it is empty the links work, but pay nothing.
@@ -26,10 +25,10 @@ export const shopLink = (p, shops = SHOPS) => {
 /** The day the prices were read in the shops. */
 export const PRICES_READ = '24.12.2026';
 
-const item = (cat) => ([shop, symbol, brand, name, price, path, ...fact]) => ({ cat, shop, symbol, brand, name, price, path, fact });
+const item = (cat) => ([shop, type, brand, name, price, path, ...fact]) => ({ cat, shop, type, brand, name, price, path, fact });
 const list = (cat, rows) => rows.map(item(cat));
 
-/** [shop, symbol, brand, name in the shop, price in CHF or null, address in the shop, fact in German, French, Italian, English] */
+/** [shop, type, brand, name in the shop, price in CHF or null, address in the shop, fact in German, French, Italian, English] */
 export const PRODUCTS = [
   ...list('gehoerschutz', [
     ['army', 'gehoerschutz', 'ProSafe', 'Gehörschutz 31dB', 19, 'gehoerschutz-31db/', 'Passiv, Dämmung 31 dB, flache Bauform', 'Passif, atténuation 31 dB, forme plate', 'Passiva, attenuazione 31 dB, forma piatta', 'Passive, 31 dB reduction, slim design'],
@@ -105,3 +104,52 @@ export const productsOf = (cat) => PRODUCTS.filter((p) => p.cat === cat);
 /** The end of a product's address, e.g. 3m-peltor-sporttac. */
 export const productId = (p) => makerId(`${p.brand ?? ''} ${p.name}`);
 export const productBrands = [...Map.groupBy(PRODUCTS.filter((p) => p.brand), (p) => p.brand)].map(([name, list]) => ({ name, list })).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+/**
+ * The photo on each product's page, in public/: a similar thing, or a gun that carries one. No photo appears on two products of one category.
+ * Products that are missing here have no picture, because there is no free photo of such a thing.
+ * zubehoer/: scripts/build_product_photos.py; kategorien/ and fotos/ are credited one by one on the sources page.
+ */
+const PHOTO = {
+  'prosafe-gehorschutz-31db': 'zubehoer/kapsel-schwarz',
+  '3m-peltor-bull-s-eye-i': 'zubehoer/kapsel-faltbar',
+  'mil-tec-aktiv-gehorschutz-combat': 'kategorien/gehoerschutz',
+  '3m-peltor-sporttac': 'zubehoer/kapsel-rot',
+  'armyshop-kindergehorschutz': 'zubehoer/kapsel-kinder',
+  'isotunes-defy-slim-passive': 'zubehoer/kapsel-gelb',
+  'isotunes-defy-slim-basic': 'zubehoer/kapsel-blau',
+  'isotunes-sport-advance': 'zubehoer/stoepsel',
+  'micro-rotpunktvisier-aro-core-rd2': 'fotos/cz-scorpion-evo-3',
+  'reflex-rotpunktvisier-hs407c-x3-rd-solar': 'fotos/glock-45',
+  'mts-mini-rotpunktvisier-solar': 'fotos/heckler-and-koch-hk416',
+  'mini-shot-m-spec-rotpunktvisier-fms-m1': 'fotos/sig-556',
+  'aimpoint-acro-c-2-rotpunktvisier-3-5-moa': 'kategorien/visiere',
+  'aimpoint-micro-h-2-rotpunktvisier-2-moa': 'fotos/sig-sg-552',
+  '1-6x24-jagd-zielfernrohr-presidio-hdr-sfp-30mm': 'fotos/tikka-t3x',
+  'bridgehead-tactical-waffenpflege-und-ol': 'kategorien/waffenpflege',
+  'real-avid-waffen-werkzeug-set': 'zubehoer/werkzeug',
+  'bridgehead-tactical-pistolenetui-sentinel': 'zubehoer/etui',
+  'bridgehead-tactical-waffentasche-operator-essential': 'zubehoer/tasche-grau',
+  'bridgehead-tactical-waffentasche-operator-extended': 'zubehoer/tasche-schwarz',
+  'plano-promax-single-scoped-rifle-case': 'zubehoer/koffer',
+  'mauser-futteral-trail': 'zubehoer/futteral-schraeg',
+  'blaser-pkw-futteral': 'zubehoer/futteral-lang',
+  'ata-gear-ranger-pistolen-holster-kydex': 'kategorien/holster',
+  'cytac-two-point-tragriemen-quick-adjust': 'fotos/steyr-aug',
+  'lindnerhof-taktik-two-point-gewehrriemen-gs113': 'fotos/steyr-ssg-69',
+  'feldstecher-8x21': 'zubehoer/feldstecher-kompakt',
+  'feldstecher-10x50-weitwinkel': 'zubehoer/feldstecher-breit',
+  'feldstecher-8x30-armee-wasserdicht': 'kategorien/feldstecher',
+  'bushnell-r5-8x42': 'zubehoer/feldstecher-gruen',
+  'bushnell-r5-10x42': 'zubehoer/feldstecher-schwarz',
+  'falzarego-u-tex-jagdjacke': 'kategorien/kleidung',
+  'fleecejacke-midlayer-iron-shell': 'zubehoer/fleecejacke',
+  'salomon-quest-4d-gtx-forces-2': 'zubehoer/stiefel-leicht',
+  'kampfstiefel-19-ch-leicht': 'zubehoer/stiefel-schwarz',
+  'deerhunter-eagle-winterjacke': 'zubehoer/jacke-schwarz',
+  'revision-sawfly-basic-einsatzbrille': 'zubehoer/brille-klar',
+  'einsatzbrille-mil-spec-ballistic': 'zubehoer/brille-dunkel',
+  'einsatzbrille-tactical-ballistic-edition': 'kategorien/schutzbrillen',
+  'revision-sawfly-max-legacy-einsatzbrille': 'zubehoer/brille-sport',
+};
+export const productPhoto = (p) => PHOTO[productId(p)] && `${PHOTO[productId(p)]}.webp`;
+export const PHOTO_IDS = Object.keys(PHOTO);

@@ -35,10 +35,11 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
  },
  "taschen": {
-  "author": "Joe Goldberg",
-  "source": "https://commons.wikimedia.org/wiki/File:Izhmash_7-4_Biathlon_Rifle_in_Gun_Case.jpg",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+  "author": "Amazon.com",
+  "source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "site": "Amazon Berkeley Objects",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
  },
  "holster": {
   "author": "Hustvedt",

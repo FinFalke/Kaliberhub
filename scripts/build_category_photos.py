@@ -1,6 +1,6 @@
 """Makes the category photos in public/kategorien: each one cut out, on pure white, trimmed.
 Usage: python3 scripts/build_category_photos.py <folder with the downloaded Wikimedia Commons pictures> [categories]
-Needs: pip install "rembg[cpu]". Credits are in src/data/category-photos.json. Look at every picture afterwards."""
+Needs: pip install "rembg[cpu]". 'taschen' comes from build_product_photos.py. Credits are in src/data/category-photos.json. Look at every picture afterwards."""
 import sys
 from pathlib import Path
 import numpy as np
@@ -20,9 +20,6 @@ PHOTOS = {
         [(560, 783), (590, 768), (600, 800), (440, 960), (400, 960)]]),
     'visiere': ('dot2.jpg', True, None, None, []),
     'waffenpflege': ('clean2.jpg', True, None, None, []),
-    'taschen': ('case1.jpg', False, None,
-        [(68, 108), (78, 95), (140, 92), (140, 69), (190, 67), (193, 92), (420, 90), (420, 65), (469, 65), (472, 88), (520, 88), (590, 82), (690, 84), (725, 95), (788, 96), (788, 67), (838, 67), (840, 96), (1062, 101), (1062, 80), (1110, 80), (1118, 104), (1175, 108), (1187, 122), (1201, 300), (1188, 330), (1201, 350), (1217, 530), (1205, 550), (1150, 556), (855, 562), (745, 566), (690, 574), (590, 573), (530, 560), (400, 557), (160, 553), (50, 546), (36, 530), (44, 340), (68, 320), (56, 300)],
-        [[(556, 112), (572, 107), (612, 105), (585, 128), (572, 134), (560, 128)], [(668, 110), (690, 112), (700, 122), (697, 135), (683, 137), (650, 112)], [(541, 540), (556, 522), (575, 521), (700, 520), (708, 535), (700, 550), (555, 553)]]),
     'holster': ('holster1.jpg', False, None, None, []),
     'feldstecher': ('bino3.jpg', False, None, None, []),
     'kleidung': ('jacket3.jpg', False, None, None, []),

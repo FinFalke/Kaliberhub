@@ -1,24 +1,29 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { CATEGORIES, PRODUCTS, SHOPS, SYMBOL, productId, productsOf, shopLink } from '../src/lib/accessories.js';
+import { CATEGORIES, PRODUCTS, PHOTO_IDS, SHOPS, productId, productPhoto, productsOf, shopLink } from '../src/lib/accessories.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 
-test('every product is complete and has a symbol', () => {
+test('every product is complete', () => {
   for (const p of PRODUCTS) {
     assert.ok(SHOPS[p.shop] && CATEGORIES.includes(p.cat), p.name);
     assert.ok(p.price === null || p.price > 0, p.name);
     assert.equal(p.fact.filter(Boolean).length, LANGS.length, p.name);
-    assert.ok(existsSync(`public/zubehoer/${p.symbol}.svg`), p.symbol);
   }
   assert.equal(new Set(PRODUCTS.map((p) => p.shop + p.path)).size, PRODUCTS.length);
   assert.equal(new Set(PRODUCTS.map(productId)).size, PRODUCTS.length);
 });
-test('every category has products, a symbol and its texts', () => {
+test('every category has products, a photo and its texts', () => {
   for (const c of CATEGORIES) {
-    assert.ok(productsOf(c).length && existsSync(`public/zubehoer/${SYMBOL[c]}.svg`), c);
+    assert.ok(productsOf(c).length && existsSync(`public/kategorien/${c}.webp`), c);
     for (const l of LANGS) { translator(l)(`acc_${c}`); translator(l)(`accText_${c}`); }
   }
+});
+test('photos exist and none is used for two products', () => {
+  const photos = PRODUCTS.map(productPhoto).filter(Boolean);
+  assert.equal(photos.length, PHOTO_IDS.length);
+  assert.equal(new Set(photos).size, photos.length);
+  for (const f of photos) assert.ok(existsSync(`public/${f}`), f);
 });
 test('banned sights and silencers are left out', () => {
   for (const p of PRODUCTS) assert.doesNotMatch(p.name, /laser(?!distanz)|nachtsicht|schalld/i);
