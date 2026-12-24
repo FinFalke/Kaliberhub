@@ -1,6 +1,7 @@
 ---
 import '../styles.css';
 import { LANGS } from '../lib/i18n.js';
+import { LIVE } from '../lib/launch.js';
 // noindex: pages with too little content for search engines, also after the launch
 const { lang, path, title, description, noindex } = Astro.props;
 const url = (l) => new URL((l === 'de' ? '/' : `/${l}/`) + path, Astro.site).href;
@@ -12,9 +13,7 @@ const url = (l) => new URL((l === 'de' ? '/' : `/${l}/`) + path, Astro.site).hre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<!-- Keeps the unfinished site out of search engines. Remove it, and the header in vercel.json, at the launch. -->
-<meta name="robots" content="noindex">
-{noindex && <meta name="robots" content="noindex">}
+{(noindex || !LIVE) && <meta name="robots" content="noindex">}
 <link rel="canonical" href={url(lang)}>
 {LANGS.map((l) => <link rel="alternate" hreflang={`${l}-CH`} href={url(l)} />)}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">

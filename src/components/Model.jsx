@@ -58,7 +58,7 @@ export function Model({ m, similar }) {
         </nav>
         <div class="split">
           <figure>
-            <div class={`pic ${ph ? (ph.clean ? 'clean' : 'full') : ''}`}>
+            <div class={`pic ${ph ? 'clean' : ''}`}>
               {ph ? <img src={links.asset(`fotos/${ph.file}.webp`)} alt={m.name} /> : m.symbol && <img src={links.asset(`symbol/${m.symbol}.svg`)} alt="" />}
             </div>
             <figcaption>{ph ? <>{ph.note && `${t(`note${ph.note}`)} `}<PhotoCredit p={ph} /></> : t('symbolNote')}</figcaption>

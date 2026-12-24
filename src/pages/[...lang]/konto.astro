@@ -3,7 +3,10 @@ import AccountIsland, { AccountFrame } from '../../components/Account.jsx';
 import Base from '../../layouts/Base.astro';
 import { langPaths } from '../../lib/data.js';
 import { translator } from '../../lib/i18n.js';
-export const getStaticPaths = langPaths;
+import { LIVE } from '../../lib/launch.js';
+import { PAYMENT_ON } from '../../lib/plans.js';
+// Without online payment this page only shows how it will work, so the live site leaves it out.
+export const getStaticPaths = () => (PAYMENT_ON || !LIVE ? langPaths() : []);
 const { lang = 'de' } = Astro.params;
 const t = translator(lang);
 ---

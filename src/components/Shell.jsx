@@ -1,5 +1,7 @@
 import LOGOS from '../data/logos.json';
 import { LANGS } from '../lib/i18n.js';
+import { LIVE } from '../lib/launch.js';
+import { PAYMENT_ON } from '../lib/plans.js';
 import { EMAIL, useSite } from '../lib/site.js';
 
 const Logo = () => (
@@ -44,13 +46,24 @@ export function Shell({ children, wideHeaderSearch = true }) {
       {children}
       <footer class="foot">
         <div class="wrap">
-          <strong>KaliberHub</strong>
-          <a href={links.page('law')}>{t('lawMore')}</a>
-          <a href={links.page('sources')}>{t('footSources')}</a>
-          <a href={links.page('account')}>{t('acTitle')}</a>
-          <a href={links.page('imprint')}>{t('footImprint')}</a>
-          <a href={links.page('privacy')}>{t('footPrivacy')}</a>
-          <p>{t('footLine')} {t('footData')} <a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+          <div class="who"><a class="brand" href={links.page('home')}><Logo /><span>KaliberHub</span></a><p>{t('footLine')}</p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+          <nav aria-label={t('footFind')}><b>{t('footFind')}</b>
+            <a href={links.page('models')}>{t('navModels')}</a>
+            <a href={links.page('accessories')}>{t('navAcc')}</a>
+            <a href={links.page('shops')}>{t('navShops')}</a>
+            <a href={links.page('ranges')}>{t('navRanges')}</a>
+          </nav>
+          <nav aria-label={t('footKnow')}><b>{t('footKnow')}</b>
+            <a href={links.page('law')}>{t('lawMore')}</a>
+            <a href={links.page('sources')}>{t('footSources')}</a>
+          </nav>
+          <nav aria-label={t('footAbout')}><b>{t('footAbout')}</b>
+            <a href={links.page('dealers')}>{t('navDealers')}</a>
+            {(PAYMENT_ON || !LIVE) && <a href={links.page('account')}>{t('acTitle')}</a>}
+            <a href={links.page('imprint')}>{t('footImprint')}</a>
+            <a href={links.page('privacy')}>{t('footPrivacy')}</a>
+          </nav>
+          <p class="data">{t('footData')} <a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
         </div>
       </footer>
     </>
@@ -77,10 +90,10 @@ export function Card({ e, extra }) {
   const { t, links } = useSite();
   const cal = e.c ?? [];
   const spec = [cal.slice(0, 2).map(t.caliber).join(', ') + (cal.length > 2 ? ' …' : ''), /^[\d.]+$/.test(e.l ?? '') && `${e.l} mm`, t.type(e.t)].filter(Boolean).join(' · ');
-  const [file, clean] = e.f || [];
+  const [file] = e.f || [];
   return (
     <a class="card" href={links.model(e.i)}>
-      <span class={`pic ${file ? (clean ? 'clean' : 'full') : ''}`}>
+      <span class={`pic ${file ? 'clean' : ''}`}>
         {file ? <img src={links.asset(`fotos/${file}-klein.webp`)} alt={e.n} loading="lazy" /> : e.s && <img src={links.asset(`symbol/${e.s}.svg`)} alt="" loading="lazy" />}
       </span>
       <span class="body">

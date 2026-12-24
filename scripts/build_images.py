@@ -14,5 +14,4 @@ for row in csv.DictReader(open(root/'sources/photo-credits.csv', encoding='utf-8
 hero = Image.open(src/'uploads/hearth/b9ff3081-bb8f-4508-a2b1-a6d0a950503d').convert('RGB')
 w, h = hero.size
 hero = hero.crop((0, 96, w, h))  # only the strip of wood at the top is cut off
-hero.save(root/'public/vitrine.webp', quality=82)
-hero.resize((1000, round(1000*hero.height/w)), Image.LANCZOS).save(root/'public/vitrine-klein.webp', quality=78)
+hero.save(src/'pictures/vitrine-ki.png')  # scripts/build_hero.py puts the real rifles into it

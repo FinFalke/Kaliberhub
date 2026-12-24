@@ -7,4 +7,4 @@ export const getStaticPaths = langPaths;
 const { lang = 'de' } = Astro.params;
 const t = translator(lang);
 ---
-<Base lang={lang} path="impressum/" title={`${t('footImprint')} | KaliberHub`} description={t('homeDesc')}><Page view="Pending" lang={lang} path="impressum/" kind="footImprint" /></Base>
+<Base lang={lang} path="impressum/" title={`${t('footImprint')} | KaliberHub`} description={t('homeDesc')}><Page view="Imprint" lang={lang} path="impressum/" /></Base>

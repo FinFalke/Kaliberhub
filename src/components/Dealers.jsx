@@ -1,6 +1,7 @@
+import { LIVE } from '../lib/launch.js';
 import { PARTNERS } from '../lib/partners.js';
 import { readHours } from '../lib/places.js';
-import { PLANS, YEARLY } from '../lib/plans.js';
+import { PAYMENT_ON, PLANS, YEARLY } from '../lib/plans.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { Badge, Shell } from './Shell.jsx';
 
@@ -153,7 +154,7 @@ function Prices({ group }) {
       <p class="lead">{t('dlPricesText')}</p>
       <PriceTable group={group} />
       {group !== 'dlDealers' && <p>{t(group === 'dlBoth' ? 'bothText' : 'clubText')}</p>}
-      <p class={`join n${PLANS[group].length}`}><a class="dark" href={links.booking(group)}>{t('dlJoin')}</a></p>
+      <p class={`join n${PLANS[group].length}`}>{PAYMENT_ON || !LIVE ? <a class="dark" href={links.booking(group)}>{t('dlJoin')}</a> : <button type="button" class="dark" data-goto="anfrage">{t('dlJoin')}</button>}</p>
     </section>
   );
 }

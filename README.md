@@ -44,10 +44,25 @@ Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/comp
 - `sources/search-volumes.csv` and `sources/volume-notes.csv` are bought search data. They are ignored by git and must never be committed; `npm run data` needs them, the website build does not.
   Leave the `volume_*` columns out of `sources/permits.csv` too.
 
-## Before the launch on kaliberhub.ch
-- Remove the `noindex` tag in `src/layouts/Base.astro` and the header in `vercel.json`; add a sitemap
-- Set up and test the contact form's mailbox; confirm the dealer prices
-- Accessories: enter the commission links and check all prices
-- Fill in Impressum and Datenschutz
-- Fix the K31 and Stgw 57 in the AI picture (`public/vitrine.webp`)
-- The headline promises all Swiss dealers: check it against the dealers connected by then
+## Pictures
+`build_images.py` makes the web sizes, `cut_photos.py` puts every gun on the same white background, `build_hero.py` puts real photos of the K31, Stgw 57 and Stgw 90 into the AI display case.
+Run them in this order. The display case is under CC BY-SA 3.0 because two of its photos are.
+
+## Launch on kaliberhub.ch
+`src/lib/launch.js` holds the switch `LIVE` and the site's owner. While `LIVE` is false every page carries `noindex`. When it is true, the build writes `sitemap.xml` and `robots.txt` and, as long as online payment is off, leaves out `/buchen/` and `/konto/`.
+kaliberhub.vercel.app always stays hidden from search engines (header in `vercel.json`).
+
+Before the launch:
+- Fill in `OWNER`; the build of the live site fails without it. Have Impressum and Datenschutz (`src/lib/legal.js`) read once by the owner
+- Vercel: change to the Pro plan, the free plan is for non-commercial use only
+- Contact form: `SMTP_USER` and `SMTP_PASS` in Vercel, then send a test
+- Confirm the dealer prices; check the accessory prices and enter the commission links
+- Ask the weapons office whether KaliberHub needs a licence, at the latest before the first dealer's guns appear
+
+The move (needs Stefan's OK):
+1. Vercel > project > Settings > Domains: add `kaliberhub.ch` and `www.kaliberhub.ch`, and let `www` redirect to `kaliberhub.ch`. Vercel shows the exact records for this project.
+2. Infomaniak > DNS zone of kaliberhub.ch: add the A record for the bare domain and the CNAME for `www` with those values. Change nothing else: MX, the TXT records (SPF, DMARC, `google._domainkey`, `google-site-verification`) carry the email.
+3. When https://kaliberhub.ch opens, set `LIVE` to true and publish. Check that the homepage has no `noindex` and that `/sitemap.xml` opens; send a test through the contact form and a test email to info@kaliberhub.ch.
+4. Google Search Console: add kaliberhub.ch and submit `https://kaliberhub.ch/sitemap.xml`.
+
+When online payment is switched on: add the order data, the database (Neon), TWINT and the login cookie to the privacy page.

@@ -6,11 +6,12 @@ import { Shell } from './Shell.jsx';
 const LEAFLET = 'https://kapo.tg.ch/public/upload/assets/149177/2301neu%20Waffenzubehoer.pdf?fp=1';
 const chf = (n) => (Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`);
 
-function Product({ p }) {
+/** `plain`: without the symbol, which would be the same for every product of a category. */
+function Product({ p, plain }) {
   const { t, links } = useSite();
   return (
-    <a class="card product" href={shopLink(p)} rel="sponsored">
-      <span class="pic"><img src={links.asset(`zubehoer/${p.symbol}.svg`)} alt="" loading="lazy" /></span>
+    <a class={`card product ${plain ? 'noimage' : ''}`} href={shopLink(p)} rel="sponsored">
+      {!plain && <span class="pic"><img src={links.asset(`zubehoer/${p.symbol}.svg`)} alt="" loading="lazy" /></span>}
       <span class="body">
         <small class="ad">{t('accAd')}</small>
         <b lang={t.lang === 'de' ? undefined : 'de'}>{p.brand && `${p.brand} `}{p.name}</b>
@@ -50,11 +51,10 @@ export function Accessories({ cat }) {
     <Shell>
       <main class="wrap searchpage acc">
         <nav class="crumbs" aria-label={t('path')}><a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page('accessories')}>{t('navAcc')}</a><i>/</i><span>{t(`acc_${cat}`)}</span></nav>
-        <h1>{t(`acc_${cat}`)}</h1>
-        <p class="lead">{t(`accText_${cat}`)}</p>
+        <div class="acchead"><div><h1>{t(`acc_${cat}`)}</h1><p class="lead">{t(`accText_${cat}`)}</p></div><img src={links.asset(`zubehoer/${SYMBOL[cat]}.svg`)} alt="" /></div>
         {cat === 'visiere' && <p class="note">{t('accLaser')} <a href={LEAFLET}>{t('accLeaflet')}</a></p>}
         <nav class="chips" aria-label={t('navAcc')}>{CATEGORIES.map((c) => <a href={links.accessories(c)} aria-current={c === cat ? 'page' : undefined}>{t(`acc_${c}`)}</a>)}</nav>
-        <div class="grid">{productsOf(cat).map((p) => <Product p={p} />)}</div>
+        <div class="grid">{productsOf(cat).map((p) => <Product p={p} plain />)}</div>
         <Notes />
       </main>
     </Shell>

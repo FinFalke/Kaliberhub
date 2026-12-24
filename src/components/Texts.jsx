@@ -1,4 +1,7 @@
 import LOGOS from '../data/logos.json';
+import { LANGS } from '../lib/i18n.js';
+import { LIVE, ownerKnown, ownerLines } from '../lib/launch.js';
+import { IMPRINT, LEGAL_DATE, PRIVACY } from '../lib/legal.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { PhotoCredit } from './Model.jsx';
 import { Credit } from './Places.jsx';
@@ -33,7 +36,7 @@ export function Law({ examples }) {
               <p><SearchLink filters={{ permit: p }}>{t('allWith')} →</SearchLink></p>
             </div>
             <div class="samples">
-              {examples[p].map((e) => <a href={links.model(e.i)}><span class={`pic ${e.f ? (e.f[1] ? 'clean' : 'full') : ''}`}><img src={links.asset(e.f ? `fotos/${e.f[0]}-klein.webp` : `symbol/${e.s}.svg`)} alt="" loading="lazy" /></span>{e.n}</a>)}
+              {examples[p].map((e) => <a href={links.model(e.i)}><span class={`pic ${e.f ? 'clean' : ''}`}><img src={links.asset(e.f ? `fotos/${e.f[0]}-klein.webp` : `symbol/${e.s}.svg`)} alt="" loading="lazy" /></span>{e.n}</a>)}
             </div>
           </section>
         ))}
@@ -59,6 +62,15 @@ export function Law({ examples }) {
   );
 }
 
+/** The photos in the display case on the homepage (scripts/build_hero.py). */
+const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
+const CC3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'];
+const CASE_PHOTOS = [
+  ['K31', 'XDukez', `${COMMONS}Schmidt_Rubin_K31.jpg`, 'Copyrighted free use'],
+  ['Stgw 57', 'Bouterolle', `${COMMONS}F_ass_57.JPG`, ...CC3],
+  ['Stgw 90', 'stw, Rama', `${COMMONS}Stgw_90.jpg`, ...CC3],
+];
+
 /** `photos`: [{ id, name, photo }] */
 export function Sources({ photos }) {
   const { t, links } = useSite();
@@ -68,7 +80,7 @@ export function Sources({ photos }) {
       <p>{t('srcGnp')} <a href="https://gunsnprices.com">GunsNPrices</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) {t('srcGnpEnd')}</p>
       <p>{t('srcOther')}</p>
       <h2>{t('srcPhotos')}</h2>
-      <p>{t('srcPhotosText')} {t('srcOwn')}</p>
+      <p>{t('srcPhotosText')} {t('srcOwn')} {CASE_PHOTOS.map(([gun, author, url, licence, licenceUrl], i) => <>{i > 0 && ', '}{gun}: <a href={url}>{author}</a> ({licenceUrl ? <a href={licenceUrl}>{licence}</a> : licence})</>)}.</p>
       <ul class="credits">{photos.map((p) => <li><a href={links.model(p.id)}><b>{p.name}</b></a><span><PhotoCredit p={p.photo} /></span></li>)}</ul>
       <h2>{t('srcPlaces')}</h2>
       <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</p>
@@ -79,9 +91,34 @@ export function Sources({ photos }) {
   );
 }
 
-export function Pending({ kind }) {
+const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
+
+/** A legal page: who runs the site, then the sections from src/lib/legal.js. */
+function Legal({ title, head, sections }) {
   const { t } = useSite();
-  return <Page title={t(kind)}><p>{t('soon')}</p><p>{t('contact')}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></Page>;
+  const k = LANGS.indexOf(t.lang);
+  return (
+    <Page title={title}>
+      {!LIVE && <p class="note demo">{t('legalDraft')}</p>}
+      <h2>{head}</h2>
+      <p>{(ownerKnown ? ownerLines : [t('ownerSoon')]).map((line) => <>{line}<br /></>)}<Mail /></p>
+      {sections.map((s) => (
+        <>
+          <h2>{s.head[k]}</h2>
+          {s.text[k].split('|').map((p) => <p>{p.split('{email}').map((part, i) => <>{i > 0 && <Mail />}{part}</>)}</p>)}
+        </>
+      ))}
+      <p class="quiet">{t('asOf')}: {LEGAL_DATE.split('-').reverse().map(Number).join('.')}</p>
+    </Page>
+  );
+}
+export function Imprint() {
+  const { t } = useSite();
+  return <Legal title={t('footImprint')} head={t('legalOwner')} sections={IMPRINT} />;
+}
+export function Privacy() {
+  const { t } = useSite();
+  return <Legal title={t('footPrivacy')} head={t('legalController')} sections={PRIVACY} />;
 }
 export function NotFound() {
   const { t, links } = useSite();

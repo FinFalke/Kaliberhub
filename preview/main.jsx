@@ -12,7 +12,7 @@ import { Shell } from '../src/components/Shell.jsx';
 import { SearchPanel } from '../src/components/Search.jsx';
 import { Partner } from '../src/components/Partner.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
-import { Law, NotFound, Pending, SearchPage, Sources } from '../src/components/Texts.jsx';
+import { Imprint, Law, NotFound, Privacy, SearchPage, Sources } from '../src/components/Texts.jsx';
 import { startBooking } from '../src/lib/booking.js';
 import { openBrands, startCarousels } from '../src/lib/carousel.js';
 import { startContact } from '../src/lib/contact.js';
@@ -86,7 +86,7 @@ function App() {
   else if (hash === 'konto') view = <Shell><main class="wrap searchpage account"><AccountPanel demo /></main></Shell>;
   else if (hash === 'buchen') view = <Booking />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;
-  else if (hash === 'impressum' || hash === 'datenschutz') view = <Pending kind={hash === 'impressum' ? 'footImprint' : 'footPrivacy'} />;
+  else if (hash === 'impressum' || hash === 'datenschutz') view = hash === 'impressum' ? <Imprint /> : <Privacy />;
   else if (!hash || hash === 'start' || hash === 'kategorien') view = data.index ? <Home popular={popularModels(data.index)} brands={popularBrands(data.index)} /> : wait;
   else view = <NotFound />;
   return <Site.Provider value={{ t, links, langLinks: Object.fromEntries(LANGS.map((l) => [l, `#${hash || 'start'}`])) }}>{view}</Site.Provider>;

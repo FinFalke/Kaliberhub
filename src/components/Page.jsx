@@ -8,9 +8,9 @@ import { Model } from './Model.jsx';
 import { Models } from './Models.jsx';
 import { Partner } from './Partner.jsx';
 import { Place, Places } from './Places.jsx';
-import { Law, NotFound, Pending, Sources } from './Texts.jsx';
+import { Imprint, Law, NotFound, Privacy, Sources } from './Texts.jsx';
 
-const VIEWS = { Accessories, Booking, Partner, Places, Place, Dealers, Home, Models, Model, Law, Sources, Pending, NotFound };
+const VIEWS = { Accessories, Booking, Partner, Places, Place, Dealers, Home, Models, Model, Law, Sources, Imprint, Privacy, NotFound };
 
 /** Draws one page of the website; `path` is its address without the language. */
 export default function Page({ view, lang, path, ...props }) {

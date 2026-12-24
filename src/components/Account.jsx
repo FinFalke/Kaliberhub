@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { demoAccount, realAccount } from '../lib/account-api.js';
 import { translator } from '../lib/i18n.js';
+import { ownerKnown, ownerLines } from '../lib/launch.js';
 import { PAYMENT_ON, payLink } from '../lib/plans.js';
 import { addDays, paidUntil, state } from '../lib/subscription.js';
 import { Site, siteLinks, useSite } from '../lib/site.js';
@@ -120,7 +121,7 @@ function Invoice({ bill, back }) {
     <>
       <p class="actions noprint"><button type="button" class="ghost" onClick={back}>← {t('acBack')}</button><button type="button" class="dark" onClick={() => print()}>{t('acPrint')}</button></p>
       <article class="invoice">
-        <header><b>KaliberHub</b><span>{t('acIssuer')}</span></header>
+        <header><b>KaliberHub</b><span>{ownerKnown ? ownerLines.join(', ') : t('acIssuer')}</span></header>
         <p class="to">{bill.company}<br />{bill.address}</p>
         <h1>{t('acInvoice')} {number(bill)}</h1>
         <p>{t('acDate')}: {day(bill.issued)}</p>
