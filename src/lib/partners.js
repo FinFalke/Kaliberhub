@@ -2,7 +2,7 @@ import swissShootingRange from '../data/partners/swiss-shooting-range.json';
 
 /**
  * Premium partners. Texts are [German, French, Italian]. Only businesses that have agreed may be added here.
- * A page gets the tabs for `courses`, `guns` and `vouchers` only if the partner has them. `places` holds the ids of the partner's entries in the public lists.
+ * A page gets the tabs for `courses`, `guns` and `vouchers` only if the partner has them. `places` holds the ids of the partner's entries in the public lists; they link straight to the partner's page and have no page of their own (vercel.json redirects the old addresses).
  */
 export const PARTNERS = [
   swissShootingRange,

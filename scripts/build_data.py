@@ -84,15 +84,11 @@ def category(r):
     return c + [kind(r)] * bool(kind(r))
 
 def symbol(r):
-    t, a = r['type'], r['action']
-    if t == 'revolver': return 'revolver'
-    if t in ('pistol', 'less-lethal') or a == 'air pistol': return 'pistol'
-    if t in ('launcher', 'recoilless rifle'): return 'launcher-40mm'
-    if t == 'shotgun': return 'over-under-shotgun' if a in ('over-under', 'side-by-side', 'single-shot', 'break-action', 'double-barrel', 'triple-barrel') else 'semi-auto-shotgun'
-    if t == 'combination gun' or a in ('double rifle', 'triple-barrel', 'drilling'): return 'over-under-shotgun'
-    if t in ('assault rifle', 'machine gun', 'submachine gun', 'pistol-calibre carbine') or 'select-fire' in a: return 'modern-rifle'
-    if t == 'rifle' and a == 'semi-automatic': return 'semi-auto-rifle'
-    return 'bolt-action-rifle' if t else ''
+    """The simple icon in public/symbol/ for guns without a photo."""
+    c = category(r)
+    for group, icon in (('luft', 'druckluft'), ('kurzwaffen', 'kurzwaffe'), ('flinten', 'flinte')):
+        if group in c: return icon
+    return 'kurzwaffe' if r['type'] == 'less-lethal' else 'langwaffe' if r['type'] else ''
 
 def magazine(s):
     words = {'single': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}

@@ -1,0 +1,18 @@
+---
+import { makerLead } from '../../../components/Maker.jsx';
+import Page from '../../../components/Page.jsx';
+import stats from '../../../data/stats.json';
+import Base from '../../../layouts/Base.astro';
+import { index, langPaths, makerId, makerOf } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+import { MAKERS } from '../../../lib/makers.js';
+export const getStaticPaths = () => {
+  const makers = stats.brandList.map((name) => makerOf(index, name));
+  return langPaths().flatMap(({ params }) => makers.map((maker) => ({ params: { ...params, id: makerId(maker.name) }, props: { maker } })));
+};
+const { lang = 'de' } = Astro.params;
+const { maker } = Astro.props;
+const t = translator(lang);
+const path = `hersteller/${makerId(maker.name)}/`;
+---
+<Base noindex={maker.list.length < 5 && !MAKERS[maker.name]} lang={lang} path={path} title={`${t('mkTitle', { b: maker.name })} | KaliberHub`} description={makerLead(t, maker)}><Page view="Maker" lang={lang} path={path} maker={maker} /></Base>

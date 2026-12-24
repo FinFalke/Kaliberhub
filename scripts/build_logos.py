@@ -8,7 +8,9 @@ FILES = {'Beretta': ('beretta.svg', 'Beretta logo.svg'), 'Blaser': ('blaser.svg'
          'Sako': ('sako.png', 'Sako.png'), 'Browning': ('browning.png', 'Browning text logo.png'), 'Colt': ('colt.png', 'Colt logo.png'),
          'Merkel': ('merkel.svg', 'Merkel Logo.svg'), 'Winchester': ('winchester.svg', 'Winchester-logo.svg'), 'FN': ('fn.png', 'FN Logo.png'), 'Glock': ('glock.svg', 'Glock Logo 2017.svg'),
          'Remington': ('remington.svg', 'Remington logo.svg'), 'Savage': ('savage-arms.svg', 'Savage Arms logo.svg'), 'Springfield Armory': ('springfield-armory.svg', 'Springfield Armory.svg'),
-         'Franchi': ('franchi.svg', 'Logo Franchi.svg'), 'Anschütz': ('anschuetz.svg', 'Anschuetz Logo 2016.svg')}
+         'Franchi': ('franchi.svg', 'Logo Franchi.svg'), 'Anschütz': ('anschuetz.svg', 'Anschuetz Logo 2016.svg'),
+         # Sent by Stefan on 24 December 2026, not from Wikimedia; no source to credit.
+         'SIG Sauer': ('sig-sauer.png', None), 'Tikka': ('tikka.png', None), 'CZ': ('cz.png', None)}
 # The licence of these asks for the author's name and a link to the licence.
 CREDIT = {'FN': dict(author='FN-Digital', licenceUrl='https://creativecommons.org/licenses/by-sa/4.0/')}
 info = {m['t'][5:]: m for m in json.loads((src/'m.json').read_text())}
@@ -25,6 +27,7 @@ for brand, (file, title) in FILES.items():
         im = Image.open(src/file).convert('RGBA'); bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); im = bg.convert('RGB')
         box = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).convert('L').point(lambda v: 255 if v > 20 else 0).getbbox()
         im = im.crop(box); im.thumbnail((400, 240), Image.LANCZOS); im.save(root/'public/marken'/name, quality=90)
+    if not title: out[brand] = dict(file=name); continue
     out[brand] = dict(file=name, source=m.get('page') or 'https://commons.wikimedia.org/wiki/File:' + title.replace(' ', '_'), licence=m.get('lic', 'Public domain'), **CREDIT.get(brand, {}))
 (root/'src/data/logos.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(len(out), 'logos')

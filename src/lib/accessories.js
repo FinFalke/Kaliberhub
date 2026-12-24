@@ -1,3 +1,5 @@
+import { makerId } from './popular.js';
+
 /**
  * Accessories: links to the products of other shops, for which we can get a commission.
  * Leave out laser and night-vision sights and silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
@@ -100,3 +102,6 @@ export const PRODUCTS = [
   ]),
 ];
 export const productsOf = (cat) => PRODUCTS.filter((p) => p.cat === cat);
+/** The end of a product's address, e.g. 3m-peltor-sporttac. */
+export const productId = (p) => makerId(`${p.brand ?? ''} ${p.name}`);
+export const productBrands = [...Map.groupBy(PRODUCTS.filter((p) => p.brand), (p) => p.brand)].map(([name, list]) => ({ name, list })).sort((a, b) => a.name.localeCompare(b.name, 'de'));

@@ -1,5 +1,6 @@
 import { createContext, options } from 'preact';
 import { useContext } from 'preact/hooks';
+import { makerId } from './popular.js';
 
 export const EMAIL = 'info@kaliberhub.ch';
 export const PAGES = { home: '', models: 'waffen', search: 'suche', accessories: 'zubehoer', law: 'waffenrecht', dealers: 'haendler', booking: 'buchen', account: 'konto', shops: 'waffengeschaefte', ranges: 'schiessstaende', sources: 'quellen', imprint: 'impressum', privacy: 'datenschutz' };
@@ -10,6 +11,9 @@ export function siteLinks(lang) {
   return {
     asset: (path) => `/${path}`,
     page: (name) => root + (PAGES[name] ? `${PAGES[name]}/` : ''),
+    product: (cat, id) => `${root}zubehoer/${cat}/${id}/`,
+    productBrand: (name) => `${root}zubehoer/marke/${makerId(name)}/`,
+    maker: (name) => `${root}hersteller/${makerId(name)}/`,
     brands: () => `${root}waffen/#hersteller`,
     model: (id) => `${root}waffen/${id}/`,
     place: (kind, id) => `${root}${PAGES[kind === 'dealer' ? 'shops' : 'ranges']}/${id}/`,

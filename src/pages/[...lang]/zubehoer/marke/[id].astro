@@ -1,0 +1,14 @@
+---
+import Page from '../../../../components/Page.jsx';
+import Base from '../../../../layouts/Base.astro';
+import { productBrands } from '../../../../lib/accessories.js';
+import { langPaths, makerId } from '../../../../lib/data.js';
+import { translator } from '../../../../lib/i18n.js';
+// Few products each, so hidden from search engines for now
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => productBrands.map((brand) => ({ params: { ...params, id: makerId(brand.name) }, props: { brand } })));
+const { lang = 'de' } = Astro.params;
+const { brand } = Astro.props;
+const t = translator(lang);
+const path = `zubehoer/marke/${makerId(brand.name)}/`;
+---
+<Base noindex lang={lang} path={path} title={`${brand.name} | KaliberHub`} description={t('accBrandLead', { b: brand.name })}><Page view="Accessories" lang={lang} path={path} brand={brand} /></Base>

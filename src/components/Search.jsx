@@ -4,7 +4,7 @@ import { translator } from '../lib/i18n.js';
 import { EMPTY, brandOf, find, prepare } from '../lib/search.js';
 import { Site, siteLinks, useSite } from '../lib/site.js';
 import { CaliberOptions, CategoryOptions, PermitOptions } from './Home.jsx';
-import { KINDS, PICTURE, TYPES } from '../lib/popular.js';
+import { KINDS, TYPES, categoryPhoto } from '../lib/popular.js';
 import { Card } from './Shell.jsx';
 
 const STEP = 24;
@@ -39,7 +39,7 @@ export function SearchPanel({ initial = EMPTY, onChange }) {
         <div class="types" role="group" aria-label={t('kindsHead')}>
           {types.map((k) => (
             <button type="button" aria-pressed={f.type === k} onClick={() => change({ ...f, type: f.type === k ? '' : k })}>
-              <img src={links.asset(`symbol/${PICTURE[k]}.svg`)} alt="" />
+              <img src={links.asset(categoryPhoto(k))} alt="" />
               <b>{t(k)}</b><small>{t('results', { n: t.number(stats.types[f.cat][k]) })}</small>
             </button>
           ))}

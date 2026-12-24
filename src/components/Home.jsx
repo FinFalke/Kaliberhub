@@ -3,11 +3,9 @@ import placeStats from '../data/place-stats.json';
 import stats from '../data/stats.json';
 import { PERMITS } from '../lib/i18n.js';
 import { EMAIL, useSite } from '../lib/site.js';
-import { MAIN, TYPES } from '../lib/popular.js';
+import { MAIN, TYPES, categoryPhoto } from '../lib/popular.js';
 import { AccessoryTiles } from './Accessories.jsx';
 import { Badge, BrandLogo, Card, SearchIcon, SearchLink, Shell } from './Shell.jsx';
-
-const TILES = [['kurzwaffen', 'symbol/pistol.svg'], ['langwaffen', 'fotos/schmidt-rubin-k31-klein.webp'], ['flinten', 'symbol/semi-auto-shotgun.svg'], ['ordonnanz', 'fotos/sig-sg-550-stgw-90-klein.webp'], ['luft', 'symbol/air-rifle.svg']];
 
 export function CategoryOptions() {
   const { t } = useSite();
@@ -55,9 +53,9 @@ export function Home({ popular, brands }) {
         <section class="wrap block" id="kategorien">
           <h2>{t('cats')}</h2>
           <div class="cats">
-            {TILES.map(([cat, pic]) => (
+            {MAIN.map((cat) => (
               <SearchLink filters={{ cat }} class="card">
-                <span class={`pic ${pic.startsWith('fotos') ? 'clean' : ''}`}><img src={links.asset(pic)} alt="" /></span>
+                <span class="pic clean"><img src={links.asset(categoryPhoto(cat))} alt="" /></span>
                 <span class="tile"><b>{t(cat)}</b><span>{t.number(stats.cats[cat])}</span></span>
               </SearchLink>
             ))}
@@ -67,7 +65,7 @@ export function Home({ popular, brands }) {
 
         <section class="wrap block">
           <div class="headrow"><h2>{t('brandsHead')}</h2><a href={links.brands()}>{t('brandsAll')} →</a></div>
-          <div class="logos">{brands.map((b) => <SearchLink filters={{ brand: b.name }}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t('results', { n: t.number(b.count) })}</small></SearchLink>)}</div>
+          <div class="logos">{brands.map((b) => <a href={links.maker(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t('results', { n: t.number(b.count) })}</small></a>)}</div>
           <p class="quiet">{t('logoNote')}</p>
         </section>
 

@@ -1,6 +1,10 @@
 {
   "framework": "astro",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/:lang(fr|it)/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/:lang/partner/swiss-shooting-range/", "permanent": false },
+    { "source": "/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/partner/swiss-shooting-range/", "permanent": false }
+  ],
   "crons": [{ "path": "/api/erinnern/", "schedule": "0 7 * * *" }],
   "headers": [{ "source": "/(.*)", "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }

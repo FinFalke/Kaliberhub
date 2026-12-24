@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { CATEGORIES, PRODUCTS, SHOPS, SYMBOL, productsOf, shopLink } from '../src/lib/accessories.js';
+import { CATEGORIES, PRODUCTS, SHOPS, SYMBOL, productId, productsOf, shopLink } from '../src/lib/accessories.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 
 test('every product is complete and has a symbol', () => {
@@ -12,6 +12,7 @@ test('every product is complete and has a symbol', () => {
     assert.ok(existsSync(`public/zubehoer/${p.symbol}.svg`), p.symbol);
   }
   assert.equal(new Set(PRODUCTS.map((p) => p.shop + p.path)).size, PRODUCTS.length);
+  assert.equal(new Set(PRODUCTS.map(productId)).size, PRODUCTS.length);
 });
 test('every category has products, a symbol and its texts', () => {
   for (const c of CATEGORIES) {

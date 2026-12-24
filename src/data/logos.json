@@ -95,5 +95,14 @@
   "file": "anschuetz.svg",
   "source": "https://commons.wikimedia.org/wiki/File:Anschuetz_Logo_2016.svg",
   "licence": "Public domain"
+ },
+ "SIG Sauer": {
+  "file": "sig-sauer.webp"
+ },
+ "Tikka": {
+  "file": "tikka.webp"
+ },
+ "CZ": {
+  "file": "cz.webp"
  }
 }

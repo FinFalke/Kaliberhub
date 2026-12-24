@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { LANGS } from './i18n.js';
 import { EXAMPLES } from './places.js';
-export { lawExamples, overview, popularBrands, popularModels } from './popular.js';
+export { lawExamples, makerId, makerOf, overview, popularBrands, popularModels } from './popular.js';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 export const models = read('src/data/models.json');

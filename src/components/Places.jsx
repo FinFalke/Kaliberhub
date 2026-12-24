@@ -22,7 +22,6 @@ export function Places({ kind, list }) {
       <main class="wrap searchpage places">
         <h1>{t(`${word}Title`)}</h1>
         <p class="lead">{t(`${word}Text`)}</p>
-        <p class="actions"><a class="ghost" href={links.place(kind, 'beispiel')}>{t('seeExample')}</a><a class="ghost" href={links.page('dealers')}>{t('claimCta')}</a></p>
         {real.length === 0 && <p>{t('placesSoon')}</p>}
         {real.length > 0 && (
           <>
@@ -38,7 +37,7 @@ export function Places({ kind, list }) {
                 <ul class="placelist">
                   {own.toSorted((a, b) => !!partnerOf(b) - !!partnerOf(a)).map((p) => (
                     <li data-text={`${p.name} ${p.zip} ${p.city}`.toLowerCase()}>
-                      <a href={links.place(kind, p.id)}><b>{p.name}{partnerOf(p) && <em>{t('dlPartner')}</em>}</b><span>{[p.zip, p.city].filter(Boolean).join(' ')}{p.dist.length > 0 && ` · ${p.dist.join(', ')} m`}</span></a>
+                      <a href={partnerOf(p) ? links.partner(partnerOf(p).id) : links.place(kind, p.id)}><b>{p.name}{partnerOf(p) && <em>{t('dlPartner')}</em>}</b><span>{[p.zip, p.city].filter(Boolean).join(' ')}{p.dist.length > 0 && ` · ${p.dist.join(', ')} m`}</span></a>
                     </li>
                   ))}
                 </ul>
@@ -55,7 +54,6 @@ export function Places({ kind, list }) {
 export function Place({ p }) {
   const { t, links } = useSite();
   const shop = p.kind === 'dealer';
-  const partner = partnerOf(p);
   const name = p.example ? t(shop ? 'exShop' : 'exRange') : p.name;
   const street = p.example ? t('exStreet') : p.street;
   const town = p.example ? `0000 ${t('exCity')}` : [p.zip, p.city].filter(Boolean).join(' ');
@@ -76,7 +74,7 @@ export function Place({ p }) {
     <Shell>
       <main class="wrap model place">
         <nav class="crumbs" aria-label={t('path')}><a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page(PAGE[p.kind])}>{t(shop ? 'navShops' : 'navRanges')}</a><i>/</i><span>{name}</span></nav>
-        {!partner && <p class={`note ${p.example ? 'demo' : ''}`}><b>{t(p.example ? 'examplePage' : 'publicEntry')}</b> {t(p.example ? 'exampleText' : 'publicText')} {p.placeOnly && t('onlyPlace')}</p>}
+        <p class={`note ${p.example ? 'demo' : ''}`}><b>{t(p.example ? 'examplePage' : 'publicEntry')}</b> {t(p.example ? 'exampleText' : 'publicText')} {p.placeOnly && t('onlyPlace')}</p>
         <h1>{name}</h1>
         <div class="split">
           <section>
@@ -94,8 +92,6 @@ export function Place({ p }) {
                 <div class="slots"><div class="slot">{t('photoSlot')}</div><div class="slot">{t('photoSlot')}</div></div>
                 <p class="quiet">{t('videoNote')}</p>
               </>
-            ) : partner ? (
-              <div class="box"><h2>{t('paPremium')}</h2><p>{t('paVisit')}</p><p class="actions"><a class="dark" href={links.partner(partner.id)}>{t('paSeeExample')}</a></p></div>
             ) : p.video ? (
               <><button type="button" class="slot wide" data-video={p.video}><span class="play" />{t('videoPlay')}</button><p class="quiet">{t('videoNote')}</p></>
             ) : (

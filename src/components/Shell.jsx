@@ -1,4 +1,5 @@
 import LOGOS from '../data/logos.json';
+import stats from '../data/stats.json';
 import { LANGS } from '../lib/i18n.js';
 import { LIVE } from '../lib/launch.js';
 import { PAYMENT_ON } from '../lib/plans.js';
@@ -71,6 +72,12 @@ export function Shell({ children, wideHeaderSearch = true }) {
 }
 
 export const SearchIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>;
+
+/** Leads to the maker's page; small makers have none and lead to the search. */
+export function BrandLink({ name, children }) {
+  const { links } = useSite();
+  return stats.brandList.includes(name) ? <a href={links.maker(name)}>{children}</a> : <SearchLink filters={{ brand: name }}>{children}</SearchLink>;
+}
 
 /** The maker's logo, or its name where we have no logo we may use. */
 export function BrandLogo({ name }) {

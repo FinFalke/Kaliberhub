@@ -1,0 +1,67 @@
+{
+ "unterhebel": {
+  "author": "Hmaag",
+  "source": "https://commons.wikimedia.org/wiki/File:Henry_Winchester_Musket_noBG.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "kombinierte": {
+  "author": "Mycopnuk",
+  "source": "https://commons.wikimedia.org/wiki/File:Sauer.M30.Luftwaffe.Drilling.jpg",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "vorderlader": {
+  "author": "The Smithsonian Institution",
+  "source": "https://commons.wikimedia.org/wiki/File:Springfield_Model_1861_Rifle_Musket_transparent.png",
+  "licence": "Public domain"
+ },
+ "gehoerschutz": {
+  "author": "Santeri Viinamäki",
+  "source": "https://commons.wikimedia.org/wiki/File:Orange_safety_earmuffs.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "visiere": {
+  "author": "Andreas Klehr",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_Dot_Sight_%22Docter_Sight_3%22.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "waffenpflege": {
+  "author": "Winfried Mueller",
+  "source": "https://commons.wikimedia.org/wiki/File:2005-28-01-ballistol.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "taschen": {
+  "author": "Joe Goldberg",
+  "source": "https://commons.wikimedia.org/wiki/File:Izhmash_7-4_Biathlon_Rifle_in_Gun_Case.jpg",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "holster": {
+  "author": "Hustvedt",
+  "source": "https://commons.wikimedia.org/wiki/File:Taurus_Galco_Holster.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "feldstecher": {
+  "author": "Isiwal",
+  "source": "https://commons.wikimedia.org/wiki/File:Binocular_Eschenbach_Derby_Compact_8x40_Ww.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "kleidung": {
+  "author": "Spuggie",
+  "source": "https://commons.wikimedia.org/wiki/File:Snorkel_parka.jpg",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5/"
+ },
+ "schutzbrillen": {
+  "author": "Angelsharum",
+  "source": "https://commons.wikimedia.org/wiki/File:Safety_Glasses.jpg",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ }
+}

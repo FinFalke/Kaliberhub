@@ -1,6 +1,6 @@
 import { brandOf } from '../lib/search.js';
 import { useSite } from '../lib/site.js';
-import { Badge, Card, SearchLink, Shell } from './Shell.jsx';
+import { BrandLink, Badge, Card, SearchLink, Shell } from './Shell.jsx';
 
 const unit = (v, u) => (/^[\d.,/ –-]+$/.test(v) ? `${v} ${u}` : v);
 const weight = (v) => (/^0?\.\d+$/.test(v) ? `${Math.round(v * 1000)} g` : unit(v, 'kg'));
@@ -53,7 +53,7 @@ export function Model({ m, similar }) {
         <nav class="crumbs" aria-label={t('path')}>
           <a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page('models')}>{t('navModels')}</a>
           {cat && <><i>/</i><SearchLink filters={{ cat }}>{t(cat)}</SearchLink></>}
-          {m.brand && <><i>/</i><SearchLink filters={{ brand: brandOf(m.brand) }}>{m.brand}</SearchLink></>}
+          {m.brand && <><i>/</i><BrandLink name={brandOf(m.brand)}>{m.brand}</BrandLink></>}
           <i>/</i><span>{m.name}</span>
         </nav>
         <div class="split">
@@ -86,7 +86,7 @@ export function Model({ m, similar }) {
         )}
         {similar.length > 0 && (
           <section>
-            <div class="headrow"><h2>{t('similar', { b: m.brand })}</h2><SearchLink filters={{ brand: brandOf(m.brand) }}>{t('allOf', { b: m.brand })} →</SearchLink></div>
+            <div class="headrow"><h2>{t('similar', { b: m.brand })}</h2><BrandLink name={brandOf(m.brand)}>{t('allOf', { b: m.brand })} →</BrandLink></div>
             <div class="grid">{similar.map((e) => <Card e={e} />)}</div>
           </section>
         )}

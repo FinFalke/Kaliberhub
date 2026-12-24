@@ -1,7 +1,9 @@
+import CATEGORY_PHOTOS from '../data/category-photos.json';
 import LOGOS from '../data/logos.json';
 import { LANGS } from '../lib/i18n.js';
 import { LIVE, ownerKnown, ownerLines } from '../lib/launch.js';
 import { IMPRINT, LEGAL_DATE, PRIVACY } from '../lib/legal.js';
+import { TYPES } from '../lib/popular.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { PhotoCredit } from './Model.jsx';
 import { Credit } from './Places.jsx';
@@ -82,11 +84,14 @@ export function Sources({ photos }) {
       <h2>{t('srcPhotos')}</h2>
       <p>{t('srcPhotosText')} {t('srcOwn')} {CASE_PHOTOS.map(([gun, author, url, licence, licenceUrl], i) => <>{i > 0 && ', '}{gun}: <a href={url}>{author}</a> ({licenceUrl ? <a href={licenceUrl}>{licence}</a> : licence})</>)}.</p>
       <ul class="credits">{photos.map((p) => <li><a href={links.model(p.id)}><b>{p.name}</b></a><span><PhotoCredit p={p.photo} /></span></li>)}</ul>
+      <h3>{t('srcCategories')}</h3>
+      <p>{t('srcCut')}</p>
+      <ul class="credits">{Object.entries(CATEGORY_PHOTOS).map(([kind, p]) => <li><b>{t(TYPES.includes(kind) ? kind : `acc_${kind}`)}</b><span>{p.author}, <a href={p.source}>Wikimedia Commons</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>)}</ul>
       <h2>{t('srcPlaces')}</h2>
       <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
-      <ul class="credits">{Object.entries(LOGOS).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
+      <ul class="credits">{Object.entries(LOGOS).filter(([, l]) => l.source).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
     </Page>
   );
 }

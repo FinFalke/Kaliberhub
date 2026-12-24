@@ -1,10 +1,8 @@
 import LOGOS from '../data/logos.json';
 import stats from '../data/stats.json';
-import { MAIN, PICTURE } from '../lib/popular.js';
+import { MAIN, categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
 import { BrandLogo, Card, SearchIcon, SearchLink, Shell } from './Shell.jsx';
-
-const PHOTO = { langwaffen: 'schmidt-rubin-k31', ordonnanz: 'sig-sg-550-stgw-90' };
 
 /** Overview of all gun models: categories, then brands, then popular guns. `data` comes from overview(). */
 export function Models({ data }) {
@@ -23,7 +21,7 @@ export function Models({ data }) {
           <div class="kinds five">
             {MAIN.map((k) => (
               <SearchLink filters={{ cat: k }}>
-                <img class={PHOTO[k] && 'photo'} src={links.asset(PHOTO[k] ? `fotos/${PHOTO[k]}-klein.webp` : `symbol/${PICTURE[k]}.svg`)} alt="" />
+                <img class="photo" src={links.asset(categoryPhoto(k))} alt="" />
                 <span><b>{t(k)}</b><small>{t(`about${k}`)}</small><small class="spec">{t('results', { n: t.number(stats.cats[k]) })}</small></span>
               </SearchLink>
             ))}
@@ -35,10 +33,10 @@ export function Models({ data }) {
             <div class="arrows"><button type="button" data-move="-1" aria-label={t('back')} disabled>‹</button><button type="button" data-move="1" aria-label={t('next')}>›</button></div>
           </div>
           <div class="brands" data-carousel>
-            {data.brands.map((b) => <SearchLink filters={{ brand: b.name }}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <><b>{b.name}</b><br /></>}{b.top.join(', ')}</small><small class="spec">{t('results', { n: t.number(b.count) })}</small></SearchLink>)}
+            {data.brands.map((b) => <a href={links.maker(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <><b>{b.name}</b><br /></>}{b.top.join(', ')}</small><small class="spec">{t('results', { n: t.number(b.count) })}</small></a>)}
           </div>
           <p class="quiet">{t('logoNote')}</p>
-          <details id="hersteller"><summary>{t('brandsAll')}</summary><p class="az">{stats.brandList.map((b) => <SearchLink filters={{ brand: b }}>{b}</SearchLink>)}</p></details>
+          <details id="hersteller"><summary>{t('brandsAll')}</summary><p class="az">{stats.brandList.map((b) => <a href={links.maker(b)}>{b}</a>)}</p></details>
         </section>
         {data.popular.map((p) => (
           <section>

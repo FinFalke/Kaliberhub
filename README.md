@@ -15,6 +15,9 @@ The dealer page's form is sent by `api/kontakt.js` (a Vercel function) to info@k
 
 Prices and packages are in `src/lib/plans.js`, what each package includes in `src/components/Dealers.jsx`.
 
+## Makers
+`/hersteller/<name>/`: one page for each of the makers in `stats.json`. The texts to unfold are in `src/lib/makers.js`; makers without a text show facts from the catalogue. Pages with fewer than 5 guns and no text stay hidden from search engines.
+
 ## Online payment (switched off)
 `/buchen/`: dealers and ranges choose a package, accept the terms and pay with a TWINT payment link. `api/abo.js` mails each order to info@kaliberhub.ch.
 A payment link charges once. For each renewal we have to send a new link; automatic TWINT charges need a payment provider (TWINT terms 3.3.5).
@@ -27,7 +30,7 @@ While payment is switched off the page works with invented customers and stores 
 Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 
 ## Accessories with commission links
-`/zubehoer/` and one page per category. Shops, products and prices are in `src/lib/accessories.js`; the symbols in `public/zubehoer/` are our own drawings.
+`/zubehoer/`, one page per category, per product (`/zubehoer/<category>/<product>/`, its button opens the shop) and per brand (`/zubehoer/marke/<brand>/`). Shops, products and prices are in `src/lib/accessories.js`; the symbols in `public/zubehoer/` are our own drawings. Category photos are in `public/kategorien/` (`scripts/build_category_photos.py`, credits in `src/data/category-photos.json`).
 When a shop's programme has accepted us, put our commission link into its `prefix` there: all its links change at once. Until then the links work but pay nothing.
 Prices are typed in by hand: check them and `PRICES_READ` together, or replace the list with the shop's product feed once we are accepted. Shop pictures may be used only from that feed.
 Never add laser or night-vision sights or silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
