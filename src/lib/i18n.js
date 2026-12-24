@@ -249,6 +249,8 @@ const T = {
   f_rask: ['Anfragen direkt an Sie', 'Demandes directement chez vous', 'Richieste direttamente a voi', 'Enquiries sent straight to you'],
   f_rtop: ['Zuoberst in Ihrem Kanton, als Partner gekennzeichnet', 'En tête de votre canton, signalé comme partenaire', 'Primi nel vostro Cantone, indicati come partner', 'At the top of your canton, marked as a partner'],
   yearPrice: ['{p}% reduziert mit Jahresabo', '{p}% de moins avec un forfait annuel', '{p}% in meno con il piano annuale', '{p}% off with a yearly subscription'],
+  ownSite: ['Website des Betriebs', 'site de l’exploitant', 'sito del gestore', 'the business’s website'],
+  ownSites: ['Websites der Betriebe', 'sites des exploitants', 'siti dei gestori', 'websites of the businesses'],
   onlyPlace: ['Wir kennen bisher nur den Standort. Der Name ist eine Bezeichnung von uns.', 'Nous ne connaissons pour l’instant que l’emplacement. Le nom est une désignation de notre part.', 'Per ora conosciamo solo la posizione. Il nome è una nostra denominazione.', 'So far we only know the location. The name is our own description.'],
   byAppointment: ['Nur nach Vereinbarung.', 'Uniquement sur rendez-vous.', 'Solo su appuntamento.', 'By appointment only.'],
   noteNoAddress: ['Nur nach Vereinbarung, Adresse auf Anfrage.', 'Uniquement sur rendez-vous, adresse sur demande.', 'Solo su appuntamento, indirizzo su richiesta.', 'By appointment only, address on request.'],

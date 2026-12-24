@@ -6,7 +6,7 @@ import { IMPRINT, LEGAL_DATE, PRIVACY } from '../lib/legal.js';
 import { TYPES } from '../lib/popular.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { PhotoCredit } from './Model.jsx';
-import { Credit } from './Places.jsx';
+import { Credit, SOURCES } from './Places.jsx';
 import { Badge, SearchLink, Shell } from './Shell.jsx';
 
 const Page = ({ title, children }) => <Shell><main class="wrap text"><h1>{title}</h1>{children}</main></Shell>;
@@ -90,7 +90,7 @@ export function Sources({ photos }) {
       <h3>{t('srcProducts')}</h3>
       <p>{t('srcProductsText')} Amazon.com, <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <h2>{t('srcPlaces')}</h2>
-      <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
+      <p>{t('navShops')}: <Credit source={SOURCES.dealer} />. {t('navRanges')}: <Credit source={SOURCES.range} />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
       <ul class="credits">{Object.entries(LOGOS).filter(([, l]) => l.source).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>

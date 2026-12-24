@@ -6,10 +6,15 @@ import { Legal, Shell } from './Shell.jsx';
 
 const mail = (subject) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
-/** Names the public sources that `source` mentions, with the links their licences ask for. */
-export function Credit({ source }) {
-  return <>{CREDITS.filter((c) => source.includes(c.match)).map((c, i) => <>{i > 0 && ', '}<a href={c.url}>{c.name}</a> (<a href={c.licenceUrl}>{c.licence}</a>)</>)}</>;
+/** Names the sources that `source` mentions, with the links their licences ask for; `site` is the business's own website. */
+export function Credit({ source, site }) {
+  const { t } = useSite();
+  const own = source.includes('own website') && (site ? <a href={site} rel="nofollow">{t('ownSite')}</a> : t('ownSites'));
+  const all = CREDITS.filter((c) => source.includes(c.match)).map((c) => <><a href={c.url}>{c.name}</a>{c.licence && <> (<a href={c.licenceUrl}>{c.licence}</a>)</>}</>);
+  return <>{[own, ...all].filter(Boolean).map((c, i) => <>{i > 0 && ', '}{c}</>)}</>;
 }
+/** The sources of the two lists, see the column `source` in their files. */
+export const SOURCES = { dealer: 'own website, Overture, swisstopo', range: 'own website, OpenStreetMap, Overture, swisstopo' };
 const OFFERS = ['dynamic', 'cinema', 'courses'];
 const PAGE = { dealer: 'shops', range: 'ranges' };
 
@@ -63,7 +68,7 @@ export function Places({ kind, list }) {
                 </ul>
               </section>
             ))}
-            <Legal><p>{t('placeCount', { n: t.number(real.length) })}. {t('publicText')} {t('source')}: <Credit source={kind === 'range' ? 'OpenStreetMap Overture' : 'Overture'} />.{kind === 'range' && <> {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</>}</p></Legal>
+            <Legal><p>{t('placeCount', { n: t.number(real.length) })}. {t('publicText')} {t('source')}: <Credit source={SOURCES[kind]} />.{kind === 'range' && <> {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</>}</p></Legal>
           </>
         )}
       </main>
@@ -126,7 +131,7 @@ export function Place({ p }) {
             <div class="box sample"><ul>{[['Glock 17', 'glock-17', 'dlNew', 749], ['Blaser R8', 'blaser-r8', 'dlUsed', '2’900'], ['Karabiner 31', 'k31', 'dlUsed', 480]].map(([gun, id, state, price]) => <li><span><b><a href={links.model(id)}>{gun}</a></b><small>{t(state)}</small></span><strong>CHF {price}</strong><i>{t('dlReserve')}</i></li>)}</ul></div>
           </section>
         )}
-        {!p.example && <Legal><p>{t('publicEntry')}. {t('publicText')} {p.placeOnly && t('onlyPlace')}{p.source && <> {t('source')}: <Credit source={p.source} />, {t('asOf')} {p.date.split('-').reverse().map(Number).join('.')}.</>}</p></Legal>}
+        {!p.example && <Legal><p>{t('publicEntry')}. {t('publicText')} {p.placeOnly && t('onlyPlace')}{p.source && <> {t('source')}: <Credit source={p.source} site={p.website} />, {t('asOf')} {p.date.split('-').reverse().map(Number).join('.')}.</>}</p></Legal>}
       </main>
     </Shell>
   );

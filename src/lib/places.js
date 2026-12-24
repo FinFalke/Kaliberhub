@@ -11,6 +11,7 @@ export const canton = (code, lang) => NAMES[lang].split('|')[CODES.indexOf(code)
 export const CREDITS = [
   { match: 'OpenStreetMap', name: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL', licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/' },
   { match: 'Overture', name: 'Overture Maps Foundation', url: 'https://overturemaps.org', licence: 'CDLA-Permissive-2.0', licenceUrl: 'https://cdla.dev/permissive-2-0/' },
+  { match: 'swisstopo', name: '© swisstopo', url: 'https://www.swisstopo.admin.ch/' },
 ];
 
 /** Invented entries that show what a full page looks like; their texts are in i18n.js. */
