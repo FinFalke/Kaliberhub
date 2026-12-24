@@ -129,6 +129,29 @@ for members in fam.values():
         cals = page['cal'] + sorted({c for k in kids for c in specs(k)['cal']} - set(page['cal']))
         index.append(dict(i=page['id'], n=page['name'], b=page['brand'], t=page['type'], a=page['action'], c=cals, l=page['barrel'], p=page['permit']['badge'] if page['permit'] else '',
              d=1 if page['permit'] and page['permit']['depends'] else 0, g=page['cats'], s=page['symbol'], f=[ph['file'], 1 if ph['clean'] else 0] if ph else 0, x=' '.join(dict.fromkeys(extra)), v=len(kids), o=pop(r)))
+# Models of one series that the catalogue lists as separate models, such as Beretta 92, 92FS and 92X: each page links to the others.
+SERIES = {'beretta-92': 'beretta-90two beretta-93r beretta-96a1 beretta-98fs m9-pistol beretta-m9a1 beretta-m9a3 beretta-m9a4 beretta-m9-22'.split(), 'walther-pp': ['walther-ppk', 'walther-ppk-s']}
+def extends(n, base):
+    """92 > 92FS and TP9 > TP9 Elite, but not PP > PPQ or P2 > P22."""
+    return n.startswith(base) and re.match(r'[^0-9]' if base[-1].isdigit() else r'[ \-/.+]', n[len(base):])
+bypage = {p['id']: p for p in pages}
+group = {}
+for brand in {p['brand'] for p in pages} - {''}:
+    mine = sorted((p for p in pages if p['brand'] == brand), key=lambda p: len(p['name']))
+    roots = []
+    for p in mine:
+        root_of = next((b for b in roots if extends(p['name'], b['name'])), None)
+        if root_of: group.setdefault(root_of['id'], []).append(p['id'])
+        elif re.sub(r'(?i)^' + re.escape(brand), '', p['name']).strip(): roots.append(p)
+for head, more in SERIES.items():
+    assert {head, *more} <= set(bypage), (head, more)
+    group[head] = list(dict.fromkeys(group.get(head, []) + more))
+for head, more in group.items():
+    ids = [head] + sorted(more, key=lambda i: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', '0' + bypage[i]['name'])])
+    for i in ids:
+        page = bypage[i]; shown = {i} | {s for s, _ in page['siblings']}
+        page['series'] = [[o, bypage[o]['name'], [v['name'] for v in bypage[o]['variants']]] for o in ids if o not in shown]
+print('series:', len(group), 'largest:', sorted(((len(v), k) for k, v in group.items()), reverse=True)[:6])
 index.sort(key=lambda e: (-e['o'], not e['f'], e['n'].lower()))
 assert len({p['id'] for p in pages}) == len(pages)
 def dump(f, rows):

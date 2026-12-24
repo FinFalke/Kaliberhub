@@ -72,7 +72,7 @@ function App() {
   if (id) {
     const list = data[`daten/modelle-${chunkOf(id)}.json`];
     const m = list?.find((x) => x.id === id);
-    const similar = m?.brand && data.index ? data.index.filter((e) => e.b === m.brand && e.i !== id && !m.siblings.some(([s]) => s === e.i)).slice(0, 4) : [];
+    const similar = m?.brand && data.index ? data.index.filter((e) => e.b === m.brand && e.i !== id && ![...m.siblings, ...(m.series ?? [])].some(([s]) => s === e.i)).slice(0, 4) : [];
     view = m ? <Model m={m} similar={similar} /> : list ? <NotFound /> : wait;
   } else if (hash === 'suche') view = <SearchPage><SearchPanel key={round} initial={filters} onChange={(f) => { filters = f; }} /></SearchPage>;
   else if (hash === 'waffenrecht') view = data.index ? <Law examples={lawExamples(data.index)} /> : wait;

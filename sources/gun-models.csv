@@ -9185,3 +9185,7 @@ sig-sauer-1911,SIG Sauer,SIG Sauer 1911,1911,model,pistol,,.22 LR | .45 ACP | 9x
 colt-gold-cup,Colt,Colt Gold Cup,Gold Cup,model,pistol,,.45 ACP | .38 Super +P | .38 Super | 9x19mm Parabellum | .22 LR,,,,,,,,no,yes,,,2,,,,GunsNPrices (CC BY 4.0),,,,,,,,,,
 heckler-and-koch-mp5k,Heckler & Koch,Heckler & Koch MP5K,MP5K,model,submachine gun,select-fire / automatic,9x19mm Parabellum,Germany,1976,2.0,115,325,,,yes,unknown,,,8,,,,Wikipedia (facts),,,,,,,,,,
 heckler-and-koch-mr556,Heckler & Koch,Heckler & Koch MR556,MR556,model,rifle,semi-automatic,5.56x45mm NATO,,,,419,,,,no,yes,,,4,,,,https://hk-usa.com/wp-content/uploads/2026/05/MR556A1-Operators-Manual-5.12.2026-FINAL.pdf,,,,,,,,,,
+beretta-92s,Beretta,Beretta 92S,92,variant,pistol,,9x19mm Parabellum,,1978,,,,,,no,unknown,0,,,,https://en.wikipedia.org/wiki/Beretta_92,,Wikipedia,,,,,,,,,,
+beretta-92f,Beretta,Beretta 92F (92SB-F),92,variant,pistol,,9x19mm Parabellum,,1984,,,,,,no,unknown,0,,,,https://en.wikipedia.org/wiki/Beretta_92,,Wikipedia,,,,,,,,,,
+beretta-92sb-compact,Beretta,Beretta 92SB Compact,92SB,variant,pistol,,9x19mm Parabellum,,1981,,,,,,no,unknown,0,,,,https://en.wikipedia.org/wiki/Beretta_92,,Wikipedia,,,,,,,,,,
+beretta-92fs-centurion,Beretta,Beretta 92FS Centurion,92FS,variant,pistol,,9x19mm Parabellum,,,,,,,,no,unknown,0,,,,https://en.wikipedia.org/wiki/Beretta_92,,Wikipedia,,,,,,,,,,

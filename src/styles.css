@@ -186,9 +186,9 @@ th, td { text-align: left; vertical-align: top; padding: 11px 16px; border-botto
 tr:last-child > * { border-bottom: 0; }
 th { width: 38%; font-weight: 400; color: var(--quiet); }
 td { font-family: var(--mono); font-weight: 500; }
-.variants { list-style: none; margin: 0; padding: 0 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; max-height: 520px; overflow-y: auto; }
+.variants { list-style: none; margin: 0; padding: 0 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); column-gap: 32px; overflow: hidden; }
 .variants li { padding: 11px 0; border-bottom: 1px solid var(--stone); display: flex; flex-direction: column; }
-.variants li:last-child { border: 0; }
+.variants li { margin-bottom: -1px; border-top: 1px solid var(--stone); border-bottom: 0; }
 .variants b { font-size: 15px; }
 .text > *:not(h1, .credits) { max-width: 74ch; }
 .text h1 { margin-bottom: 18px; } .text h2 { font-size: 20px; margin: 34px 0 10px; }

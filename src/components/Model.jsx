@@ -76,11 +76,14 @@ export function Model({ m, similar }) {
           <h2>{t('offers')}</h2>
           <div class="box">{m.permit?.badge === 'Ausnahmebewilligung' ? <p>{t('offersBanned')}</p> : !m.permit && (m.action.includes('select-fire') || m.type === 'machine gun') ? <p>{t('offersInfo')}</p> : <><p><b>{t('offersNone')}</b></p><p>{t('offersText')}</p></>}</div>
         </section>
-        {m.variants.length > 0 && (
+        {(m.variants.length > 0 || m.series?.length > 0) && (
           <section>
             <h2>{t('variants')}</h2>
             <p class="quiet">{t('variantsText')}</p>
-            <ul class="variants">{m.variants.map((v) => <li><b>{v.name}</b><span class="spec">{[v.cal.map(t.caliber).join(', '), v.barrel && unit(v.barrel, 'mm'), v.weight && weight(v.weight)].filter(Boolean).join(' · ')}</span></li>)}</ul>
+            <ul class="variants">
+              {m.variants.map((v) => <li><b>{v.name}</b><span class="spec">{[v.cal.map(t.caliber).join(', '), v.barrel && unit(v.barrel, 'mm'), v.weight && weight(v.weight)].filter(Boolean).join(' · ')}</span></li>)}
+              {m.series?.map(([id, name, kinds]) => <li><a href={links.model(id)}><b>{name}</b></a>{kinds.length > 0 && <span class="spec">{kinds.map((k) => k.replace(`${name} `, '').replace(`${m.brand} `, '')).join(', ')}</span>}</li>)}
+            </ul>
           </section>
         )}
         {similar.length > 0 && (
