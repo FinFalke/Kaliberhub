@@ -25,9 +25,9 @@ export const EVENTS = [
 ];
 
 const utc = (day) => new Date(`${day}T00:00:00Z`);
-const locale = (lang) => ({ en: 'en-GB', it: 'it' })[lang] ?? `${lang}-CH`; // it-CH writes 05 instead of 5
+const locale = (lang) => (lang === 'en' ? 'en-GB' : `${lang}-CH`);
 /** E.g. 19.–21. März 2027 */
-export const dates = (start, end, lang, withYear = true) => new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'long', year: withYear ? 'numeric' : undefined, timeZone: 'UTC' }).formatRange(utc(start), utc(end));
+export const dates = (start, end, lang, withYear = true) => new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'long', year: withYear ? 'numeric' : undefined, timeZone: 'UTC' }).formatRange(utc(start), utc(end)).replace(/\b0(?=\d)/g, ''); // Italian ranges come as 05–06
 /** [['März 2027', events], …], without the events that are over on `today` */
 export function months(events, lang, today) {
   const name = new Intl.DateTimeFormat(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' });

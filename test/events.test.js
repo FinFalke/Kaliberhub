@@ -19,4 +19,5 @@ test('events are grouped by month and disappear after their last day', () => {
   assert.equal(months(list, 'de', '2027-03-21').length, 1);
   assert.equal(months(list, 'de', '2027-03-22').length, 0);
   assert.match(dates('2027-03-19', '2027-03-21', 'de'), /^19\.\W+21\. März 2027$/);
+  assert.match(dates('2027-02-05', '2027-02-06', 'it'), /^5\W+6 febbraio 2027$/);
 });
