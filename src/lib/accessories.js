@@ -1,0 +1,102 @@
+/**
+ * Accessories: links to the products of other shops, for which we can get a commission.
+ * Leave out laser and night-vision sights and silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
+ * No shop pictures or logos before the shop's programme has accepted us; until then we draw our own symbols.
+ */
+export const CATEGORIES = ['gehoerschutz', 'visiere', 'waffenpflege', 'taschen', 'holster', 'feldstecher', 'kleidung', 'schutzbrillen'];
+export const SYMBOL = { gehoerschutz: 'gehoerschutz', visiere: 'rotpunkt', waffenpflege: 'putzset', taschen: 'futteral', holster: 'holster', feldstecher: 'feldstecher', kleidung: 'jacke', schutzbrillen: 'brille' };
+
+/**
+ * `prefix` is the start of our commission link; the product's address is added at its end. While it is empty the links work, but pay nothing.
+ * Awin: https://www.awin1.com/cread.php?awinmid=126125&awinaffid=<our publisher number>&ued=
+ * Adtraction: copy the deep link of the programme from our account, up to and including "url=".
+ * Order: best commission first (Army Shop 10-15%, Hauptner about 4.5%; read December 2026). The lists below follow it.
+ */
+export const SHOPS = {
+  army: { name: 'Army Shop', site: 'https://army-shop.ch/', prefix: '' },
+  hauptner: { name: 'Hauptner Jagd', site: 'https://hauptner-jagd.ch/', prefix: '' },
+};
+export const shopLink = (p, shops = SHOPS) => {
+  const url = shops[p.shop].site + p.path;
+  return shops[p.shop].prefix ? shops[p.shop].prefix + encodeURIComponent(url) : url;
+};
+
+/** The day the prices were read in the shops. */
+export const PRICES_READ = '24.12.2026';
+
+const item = (cat) => ([shop, symbol, brand, name, price, path, ...fact]) => ({ cat, shop, symbol, brand, name, price, path, fact });
+const list = (cat, rows) => rows.map(item(cat));
+
+/** [shop, symbol, brand, name in the shop, price in CHF or null, address in the shop, fact in German, French, Italian] */
+export const PRODUCTS = [
+  ...list('gehoerschutz', [
+    ['army', 'gehoerschutz', 'ProSafe', 'Gehörschutz 31dB', 19, 'gehoerschutz-31db/', 'Passiv, Dämmung 31 dB, flache Bauform', 'Passif, atténuation 31 dB, forme plate', 'Passiva, attenuazione 31 dB, forma piatta'],
+    ['army', 'gehoerschutz', '3M Peltor', 'Bull’s Eye I', 35, 'gehoerschutz-bull-s-eye-l/', 'Passiv, Dämmung 28 dB, faltbar', 'Passif, atténuation 28 dB, pliable', 'Passiva, attenuazione 28 dB, pieghevole'],
+    ['army', 'gehoerschutz', 'Mil-Tec', 'Aktiv Gehörschutz Combat', 75, 'aktiv-gehoerschutz-combat/', 'Aktiv, SNR 25 dB, 235 g', 'Actif, SNR 25 dB, 235 g', 'Attiva, SNR 25 dB, 235 g'],
+    ['army', 'gehoerschutz', '3M Peltor', 'SportTac', 229, 'aktiver-gehoerschutz-sporttac/', 'Aktiv, Dämmung 26 dB, bis 600 Stunden Laufzeit', 'Actif, atténuation 26 dB, jusqu’à 600 heures d’autonomie', 'Attiva, attenuazione 26 dB, fino a 600 ore di autonomia'],
+    ['army', 'gehoerschutz', 'Armyshop', 'Kindergehörschutz', 15, 'kindergehoerschutz/', 'Für Kinder, Dämmung 27 dB', 'Pour enfants, atténuation 27 dB', 'Per bambini, attenuazione 27 dB'],
+    ['hauptner', 'gehoerschutz', 'ISOtunes', 'Defy Slim Passive', 29.95, 'gehoerschutz-defy-slim-passive/A877266002', 'Passiv, SNR 28 dB', 'Passif, SNR 28 dB', 'Passiva, SNR 28 dB'],
+    ['hauptner', 'gehoerschutz', 'ISOtunes', 'Defy Slim Basic', 87.9, 'gehoerschutz-defy-slim-basic/A86320501', 'Aktiv, SNR 27 dB, 289 g', 'Actif, SNR 27 dB, 289 g', 'Attiva, SNR 27 dB, 289 g'],
+    ['hauptner', 'stoepsel', 'ISOtunes', 'Sport ADVANCE', 169.95, 'sport-advance-gehoerschutz/A85072901', 'Aktiv, im Ohr getragen, mit Bluetooth', 'Actif, intra-auriculaire, avec Bluetooth', 'Attiva, auricolare, con Bluetooth'],
+  ]),
+  ...list('visiere', [
+    ['army', 'rotpunkt', null, 'Micro Rotpunktvisier ARO CORE RD2', 229, 'micro-rotpunktvisier-aro-core-rd2/', 'Rotpunktvisier', 'Viseur point rouge', 'Punto rosso'],
+    ['army', 'rotpunkt', null, 'Reflex Rotpunktvisier HS407C-X3 RD Solar', 319, 'reflex-rotpunktvisier-hs407c-x3-rd-solar/', 'Offenes Reflexvisier mit Solarzelle', 'Viseur réflexe ouvert avec cellule solaire', 'Mirino reflex aperto con cella solare'],
+    ['army', 'rotpunkt', null, 'MTS-Mini Rotpunktvisier Solar', 329, 'mts-mini-rotpunktvisier-solar/', 'Rotpunktvisier mit Solarzelle', 'Viseur point rouge avec cellule solaire', 'Punto rosso con cella solare'],
+    ['army', 'rotpunkt', null, 'Mini Shot M-Spec Rotpunktvisier FMS M1', 379, 'mini-shot-m-spec-rotpunktvisier-fms-m1/', 'Rotpunktvisier', 'Viseur point rouge', 'Punto rosso'],
+    ['army', 'rotpunkt', 'Aimpoint', 'Acro C-2 Rotpunktvisier 3.5 MOA', 499, 'acro-c-2-rotpunktvisier-3.5-moa/', 'Geschlossenes Rotpunktvisier, Punkt 3,5 MOA', 'Viseur point rouge fermé, point de 3,5 MOA', 'Punto rosso chiuso, punto da 3,5 MOA'],
+    ['army', 'rotpunkt', 'Aimpoint', 'Micro H-2 Rotpunktvisier 2 MOA', 659, 'micro-h-2-rotpunktvisier-2-moa/', 'Rotpunktvisier, Punkt 2 MOA', 'Viseur point rouge, point de 2 MOA', 'Punto rosso, punto da 2 MOA'],
+    ['army', 'zielfernrohr', null, '1-6x24 Jagd Zielfernrohr Presidio HDR SFP 30mm', 489, '1-6x24-jagd-zielfernrohr-presidio-hdr-sfp-30mm/', 'Vergrösserung 1- bis 6-fach, Rohr 30 mm', 'Grossissement 1 à 6 fois, tube 30 mm', 'Ingrandimento da 1 a 6 volte, tubo 30 mm'],
+  ]),
+  ...list('waffenpflege', [
+    ['army', 'spray', 'Bridgehead Tactical', 'Waffenpflege und -Öl', 12, 'waffenpflege-und-oel/', 'Reinigt, schmiert und schützt vor Rost, 200 ml', 'Nettoie, lubrifie et protège de la rouille, 200 ml', 'Pulisce, lubrifica e protegge dalla ruggine, 200 ml'],
+    ['army', 'putzset', 'Real Avid', 'AR15 Reinigungsset 5.56mm / .223', 59, 'ar15-reinigungsset-5.56mm-.223/', 'Reinigungsset für AR-15, im Etui', 'Kit de nettoyage pour AR-15, en étui', 'Kit di pulizia per AR-15, in custodia'],
+    ['army', 'werkzeug', 'Real Avid', 'Waffen Werkzeug Set', 69, 'waffen-werkzeug-set/', 'Hammer mit 4 Köpfen und 10 Durchschläge, im Koffer', 'Marteau à 4 têtes et 10 chasse-goupilles, en coffret', 'Martello con 4 teste e 10 cacciaspine, in valigetta'],
+    ['hauptner', 'putzset', 'EUROHUNT', 'Cleaning Kit Büchse', 23.45, 'cleaning-kit-buechse/A82573001', 'Putzstock und Bürsten für Kaliber .22 und .30', 'Baguette et brosses pour calibres .22 et .30', 'Bacchetta e scovoli per calibri .22 e .30'],
+    ['hauptner', 'laufreiniger', 'Hoppe’s', 'BoreSnake Büchse 7.5mm, .308, .30-06, .303', 26.9, 'boresnake-laufreiniger-buechse-7.5mm-.308-.30-06-.303/A81657801', 'Reinigungsschnur für Gewehrläufe, waschbar', 'Cordon de nettoyage pour canons de fusil, lavable', 'Cordone di pulizia per canne di fucile, lavabile'],
+    ['hauptner', 'laufreiniger', 'Hoppe’s', 'BoreSnake Pistole & Revolver 9mm, .380, .38, .357', 29.05, 'boresnake-laufreiniger-pistole-revolver-9mm-.380-.38-.357/A81657501', 'Reinigungsschnur für Pistolen und Revolver, waschbar', 'Cordon de nettoyage pour pistolets et revolvers, lavable', 'Cordone di pulizia per pistole e revolver, lavabile'],
+    ['hauptner', 'spray', 'Brunox', 'Waffenpflegespray', 24.25, 'waffenpflegespray/A86670901', 'Reinigt, schmiert und schützt vor Rost, ohne Silikon', 'Nettoie, lubrifie et protège de la rouille, sans silicone', 'Pulisce, lubrifica e protegge dalla ruggine, senza silicone'],
+    ['hauptner', 'spray', 'EUROHUNT', 'Schaftöl Dunkelbraun', 12.85, 'schaftoel-dunkelbraun/A81771601', 'Pflegt Holzschäfte, matter Glanz', 'Entretient les crosses en bois, finition mate', 'Cura i calci in legno, finitura opaca'],
+  ]),
+  ...list('taschen', [
+    ['army', 'etui', 'Bridgehead Tactical', 'Pistolenetui Sentinel', 19, 'pistolenetui-sentinel/', 'Für eine Pistole, 32 × 18 cm, mit Schloss abschliessbar', 'Pour un pistolet, 32 × 18 cm, verrouillable par cadenas', 'Per una pistola, 32 × 18 cm, chiudibile con lucchetto'],
+    ['army', 'tasche', 'Bridgehead Tactical', 'Waffentasche Operator Essential', 79, 'waffentasche-operator-essential/', 'Tasche fürs Schiesstraining, 38 × 22 × 27 cm', 'Sac pour l’entraînement au tir, 38 × 22 × 27 cm', 'Borsa per l’allenamento al tiro, 38 × 22 × 27 cm'],
+    ['army', 'tasche', 'Bridgehead Tactical', 'Waffentasche Operator Extended', 109, 'waffentasche-operator-extended/', 'Grosse Tasche fürs Schiesstraining, 60 cm breit', 'Grand sac pour l’entraînement au tir, 60 cm de large', 'Borsa grande per l’allenamento al tiro, larga 60 cm'],
+    ['hauptner', 'koffer', 'Plano', 'ProMax SINGLE Scoped Rifle Case', 90.2, 'promax-single-scoped-rifle-case-waffenkoffer/A882769001', 'Hartkoffer für ein Gewehr mit Zielfernrohr, 135 cm', 'Mallette rigide pour un fusil avec lunette, 135 cm', 'Valigia rigida per un fucile con ottica, 135 cm'],
+    ['hauptner', 'futteral', 'Mauser', 'Futteral Trail', 100.5, 'futteral-trail/A880852001', 'Wasserdicht, auch als Rucksack tragbar', 'Imperméable, se porte aussi en sac à dos', 'Impermeabile, si porta anche a zaino'],
+    ['hauptner', 'futteral', 'Blaser', 'PKW Futteral', 120.85, 'pkw-futteral/A869092001', 'Fürs Auto, zwei abschliessbare Fächer', 'Pour la voiture, deux compartiments verrouillables', 'Per l’auto, due scomparti chiudibili a chiave'],
+  ]),
+  ...list('holster', [
+    ['army', 'holster', 'D-Tac', 'Universal Pistolen-Holster mit Clip', 19, 'universal-pistolen-holster-mit-clip/', 'Weiches Holster für fast alle Pistolen, links und rechts', 'Holster souple pour presque tous les pistolets, gaucher et droitier', 'Fondina morbida per quasi tutte le pistole, destra e sinistra'],
+    ['army', 'holster', 'Cytac', 'Universal Pistolenholster GEN2 Paddle rechts', 35, 'universal-pistolenholster-gen2-paddle-rechts/', 'Für über 150 Pistolenmodelle, Rechtshänder', 'Pour plus de 150 modèles de pistolets, droitier', 'Per oltre 150 modelli di pistole, destrimani'],
+    ['army', 'holster', 'ATA Gear', 'Ranger Pistolen Holster Kydex', 109, 'ranger-pistolen-holster-kydex/', 'Für Modelle von Glock, SIG Sauer und CZ', 'Pour des modèles Glock, SIG Sauer et CZ', 'Per modelli Glock, SIG Sauer e CZ'],
+    ['army', 'holster', 'ATA Gear', 'On Duty Pistolen Holster Kydex', 149, 'on-duty-pistolen-holster-kydex/', 'Mit Daumensicherung und Beinriemen', 'Avec sécurité au pouce et sangle de cuisse', 'Con sicura a pollice e cinghia da coscia'],
+    ['army', 'riemen', 'Cytac', 'Two Point Tragriemen Quick Adjust', 35, 'two-point-tragriemen-quick-adjust/', 'Zweipunktriemen, schnell verstellbar', 'Sangle deux points, réglage rapide', 'Cinghia a due punti, regolazione rapida'],
+    ['army', 'riemen', 'Lindnerhof Taktik', 'Two Point Gewehrriemen GS113', 79, 'two-point-gewehrriemen-gs113/', 'Gepolsterter Zweipunktriemen, Karabiner aus Metall', 'Sangle deux points rembourrée, mousquetons en métal', 'Cinghia a due punti imbottita, moschettoni in metallo'],
+  ]),
+  ...list('feldstecher', [
+    ['army', 'feldstecher', null, 'Feldstecher 8x21', 25, 'feldstecher-8x21/', 'Vergrösserung 8-fach, klein und leicht zu verstauen', 'Grossissement 8 fois, compact', 'Ingrandimento 8 volte, compatto'],
+    ['army', 'feldstecher', null, 'Feldstecher 10x50 Weitwinkel', 79, 'feldstecher-10x50-weitwinkel/', 'Vergrösserung 10-fach, Weitwinkel', 'Grossissement 10 fois, grand angle', 'Ingrandimento 10 volte, grandangolo'],
+    ['army', 'feldstecher', null, 'Feldstecher 8x30 Armee Wasserdicht', 125, 'feldstecher-8x30-armee-wasserdicht/', 'Vergrösserung 8-fach, wasserdicht', 'Grossissement 8 fois, étanche', 'Ingrandimento 8 volte, impermeabile'],
+    ['army', 'feldstecher', null, 'Feldstecher Digital 7x50 Wasserdicht', 229, 'feldstecher-digital-7x50-wasserdicht/', 'Vergrösserung 7-fach, wasserdicht', 'Grossissement 7 fois, étanche', 'Ingrandimento 7 volte, impermeabile'],
+    ['hauptner', 'distanzmesser', 'Alpen Optics', 'Crestone XP 7x24 Laserdistanzmesser', 232.35, 'crestone-xp-7x24-laserdistanzmesser/A881031001', 'Misst Distanzen bis 1828 m, keine Zielvorrichtung', 'Mesure jusqu’à 1828 m, n’est pas un viseur', 'Misura fino a 1828 m, non è un mirino'],
+    ['hauptner', 'feldstecher', 'Bushnell', 'R5 8x42', 272.85, 'r5-fernglas-8x42/A882494001', 'Vergrösserung 8-fach, wasserdicht (IPX7)', 'Grossissement 8 fois, étanche (IPX7)', 'Ingrandimento 8 volte, impermeabile (IPX7)'],
+    ['hauptner', 'feldstecher', 'Bushnell', 'R5 10x42', 305.25, 'fernglas-r5-10x42/A882493001', 'Vergrösserung 10-fach, wasserdicht (IPX7)', 'Grossissement 10 fois, étanche (IPX7)', 'Ingrandimento 10 volte, impermeabile (IPX7)'],
+  ]),
+  ...list('kleidung', [
+    ['army', 'jacke', null, 'Falzarego U-TEX Jagdjacke', 169, 'falzarego-u-tex-jagdjacke/', 'Jagdjacke', 'Veste de chasse', 'Giacca da caccia'],
+    ['army', 'hose', null, 'K-2 Jagdhose RK-TEX', 119, 'k-2-jagdhose-rk-tex/', 'Jagdhose', 'Pantalon de chasse', 'Pantaloni da caccia'],
+    ['army', 'jacke', null, 'Fleecejacke Midlayer - Iron Shell', 69, 'fleecejacke-midlayer-iron-shell/', 'Fleecejacke, schwarz oder oliv', 'Veste polaire, noire ou olive', 'Giacca in pile, nera o oliva'],
+    ['army', 'stiefel', 'Salomon', 'Quest 4D GTX Forces 2', null, 'salomon-quest-4d-gtx-forces-2-stiefel/', 'Stiefel, schwarz, braun oder sand', 'Bottes, noires, brunes ou sable', 'Stivali, neri, marroni o sabbia'],
+    ['army', 'stiefel', null, 'Kampfstiefel 19 CH leicht', null, 'kampfstiefel-19-ch-leicht/', 'Stiefel', 'Bottes', 'Stivali'],
+    ['hauptner', 'hose', 'Hart', 'ARAN-T Hose grün', 148.5, 'aran-t-hose-gruen/A82594701', 'Jagdhose, Wassersäule 8000 mm, 5 Taschen', 'Pantalon de chasse, imperméabilité 8000 mm, 5 poches', 'Pantaloni da caccia, impermeabilità 8000 mm, 5 tasche'],
+    ['hauptner', 'jacke', 'Deerhunter', 'Eagle Winterjacke', 196.55, 'eagle-winterjacke/876133', 'Gefüttert, Wassersäule 8000 mm, Kapuze abnehmbar', 'Doublée, imperméabilité 8000 mm, capuche amovible', 'Imbottita, impermeabilità 8000 mm, cappuccio staccabile'],
+  ]),
+  ...list('schutzbrillen', [
+    ['army', 'brille', 'Revision', 'Sawfly Basic Einsatzbrille', 89, 'revision-sawfly-basic-einsatzbrille/', 'Einsatzbrille', 'Lunettes de protection', 'Occhiali protettivi'],
+    ['army', 'brille', null, 'Einsatzbrille Mil-Spec Ballistic', 149, 'einsatzbrille-mil-spec-ballistic/', 'Ballistische Einsatzbrille', 'Lunettes balistiques', 'Occhiali balistici'],
+    ['army', 'brille', null, 'Einsatzbrille Tactical Ballistic Edition', 149, 'einsatzbrille-tactical-ballistic-edition/', 'Ballistische Einsatzbrille', 'Lunettes balistiques', 'Occhiali balistici'],
+    ['army', 'brille', 'Revision', 'Sawfly Max Legacy Einsatzbrille', 159, 'revision-sawfly-max-legacy-einsatzbrille/', 'Einsatzbrille', 'Lunettes de protection', 'Occhiali protettivi'],
+  ]),
+];
+export const productsOf = (cat) => PRODUCTS.filter((p) => p.cat === cat);

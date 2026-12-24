@@ -1,0 +1,12 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { CATEGORIES } from '../../../lib/accessories.js';
+import { langPaths } from '../../../lib/data.js';
+import { translator } from '../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => CATEGORIES.map((cat) => ({ params: { ...params, cat } })));
+const { lang = 'de', cat } = Astro.params;
+const t = translator(lang);
+const path = `zubehoer/${cat}/`;
+---
+<Base lang={lang} path={path} title={`${t(`acc_${cat}`)} | KaliberHub`} description={t(`accText_${cat}`)}><Page view="Accessories" lang={lang} path={path} cat={cat} /></Base>

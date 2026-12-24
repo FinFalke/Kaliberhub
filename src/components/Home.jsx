@@ -4,6 +4,7 @@ import stats from '../data/stats.json';
 import { PERMITS } from '../lib/i18n.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { MAIN, TYPES } from '../lib/popular.js';
+import { AccessoryTiles } from './Accessories.jsx';
 import { Badge, BrandLogo, Card, SearchIcon, SearchLink, Shell } from './Shell.jsx';
 
 const TILES = [['kurzwaffen', 'symbol/pistol.svg'], ['langwaffen', 'fotos/schmidt-rubin-k31-klein.webp'], ['flinten', 'symbol/semi-auto-shotgun.svg'], ['ordonnanz', 'fotos/sig-sg-550-stgw-90-klein.webp'], ['luft', 'symbol/air-rifle.svg']];
@@ -78,6 +79,11 @@ export function Home({ popular, brands }) {
         </section>
 
         <section class="wrap block">
+          <div class="headrow"><h2>{t('navAcc')}</h2><a href={links.page('accessories')}>{t('accAll')} →</a></div>
+          <AccessoryTiles />
+        </section>
+
+        <section class="wrap block near">
           <h2>{t('findHead')}</h2>
           <div class="find">
             <a href={links.page('shops')}><b>{t('shopsTitle')}</b><span>{t('placeCount', { n: t.number(placeStats.dealer) })} →</span></a>

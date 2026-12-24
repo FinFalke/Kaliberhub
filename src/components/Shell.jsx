@@ -24,6 +24,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
           <a class="brand" href={links.page('home')}><Logo /><span>KaliberHub</span></a>
           <nav aria-label={t('menu')}>
             <a href={links.page('models')}>{t('navModels')}</a>
+            <a href={links.page('accessories')}>{t('navAcc')}</a>
             <a href={links.page('law')}>{t('navLaw')}</a>
             <a href={links.page('shops')}>{t('navShops')}</a>
             <a href={links.page('ranges')}>{t('navRanges')}</a>

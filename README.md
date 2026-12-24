@@ -26,6 +26,12 @@ To switch it on: 1. TWINT has approved the business in writing (its terms 6.2 ex
 While payment is switched off the page works with invented customers and stores nothing. `api/erinnern.js` runs daily and mails the next payment link seven days before the paid time ends.
 Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 
+## Accessories with commission links
+`/zubehoer/` and one page per category. Shops, products and prices are in `src/lib/accessories.js`; the symbols in `public/zubehoer/` are our own drawings.
+When a shop's programme has accepted us, put our commission link into its `prefix` there: all its links change at once. Until then the links work but pay nothing.
+Prices are typed in by hand: check them and `PRICES_READ` together, or replace the list with the shop's product feed once we are accepted. Shop pictures may be used only from that feed.
+Never add laser or night-vision sights or silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
+
 ## Premium partner pages
 `/partner/<id>/` with `stand/` and, if the partner has them, `kurse/`, `waffen/` and `gutscheine/`. The partners are listed in `src/lib/partners.js`; their texts are in `src/data/partners/`, their pictures in `public/partner/<id>/`.
 Only add a business that has agreed. Swiss Shooting Range agreed in December 2026 and is the example linked from "Für Händler".
@@ -41,6 +47,7 @@ Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/comp
 ## Before the launch on kaliberhub.ch
 - Remove the `noindex` tag in `src/layouts/Base.astro` and the header in `vercel.json`; add a sitemap
 - Set up and test the contact form's mailbox; confirm the dealer prices
+- Accessories: enter the commission links and check all prices
 - Fill in Impressum and Datenschutz
 - Fix the K31 and Stgw 57 in the AI picture (`public/vitrine.webp`)
 - The headline promises all Swiss dealers: check it against the dealers connected by then

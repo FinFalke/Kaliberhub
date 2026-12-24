@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import '../src/styles.css';
+import { Accessories } from '../src/components/Accessories.jsx';
 import { AccountPanel } from '../src/components/Account.jsx';
 import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
@@ -27,7 +28,7 @@ const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 const KIND = { dealer: 'geschaeft', range: 'stand' };
-const links = { asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
+const links = { accessories: (cat) => `#zubehoer-${cat}`, asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -75,7 +76,8 @@ function App() {
     const [, word, place] = hash.match(/^(geschaeft|stand)-(.*)$/);
     const p = data.places?.find((x) => KIND[x.kind] === word && x.id === place);
     view = p ? <Place p={p} /> : data.places ? <NotFound /> : wait;
-  } else if (hash === 'haendler') view = <Dealers />;
+  } else if (/^zubehoer(-|$)/.test(hash)) view = <Accessories cat={hash.slice(9)} />;
+  else if (hash === 'haendler') view = <Dealers />;
   else if (hash.startsWith('partner-')) {
     const [, partner, sub = ''] = hash.match(/^partner-(.+?)(?:-(stand|kurse|waffen|gutscheine))?$/);
     const p = PARTNERS.find((x) => x.id === partner);

@@ -1,5 +1,6 @@
 import { LANGS, translator } from '../lib/i18n.js';
 import { Site, siteLinks } from '../lib/site.js';
+import { Accessories } from './Accessories.jsx';
 import { Booking } from './Booking.jsx';
 import { Dealers } from './Dealers.jsx';
 import { Home } from './Home.jsx';
@@ -9,7 +10,7 @@ import { Partner } from './Partner.jsx';
 import { Place, Places } from './Places.jsx';
 import { Law, NotFound, Pending, Sources } from './Texts.jsx';
 
-const VIEWS = { Booking, Partner, Places, Place, Dealers, Home, Models, Model, Law, Sources, Pending, NotFound };
+const VIEWS = { Accessories, Booking, Partner, Places, Place, Dealers, Home, Models, Model, Law, Sources, Pending, NotFound };
 
 /** Draws one page of the website; `path` is its address without the language. */
 export default function Page({ view, lang, path, ...props }) {
