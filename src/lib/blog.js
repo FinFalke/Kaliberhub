@@ -1,5 +1,9 @@
+/** The topics of the blog, in the order they are shown. */
+export const TOPICS = ['guns', 'history', 'law', 'ranges', 'training', 'gear'];
+
 /**
  * The articles of the blog, newest first. Every text is [German, French, Italian, English].
+ * `topic` is one of TOPICS, named in i18n.js as topic_…; a topic gets its page and its button with its first article.
  * `body` is a list of blocks: a text is a paragraph, { h } a heading, { list } bullet points, { table } rows with a heading row.
  * [words](model:glock-17) links to a gun, (range:id) to a range, (page:ranges) to a page of the site, (article:id) to another article.
  * Facts need a source in `sources`; photos are our cut-out model photos, `photos` lists their ids.
@@ -7,6 +11,7 @@
 export const ARTICLES = [
   {
     id: 'glock-17-oder-glock-19',
+    topic: 'guns',
     date: '2026-12-24',
     photos: ['glock-17', 'glock-19'],
     title: ['Glock 17 oder Glock 19: Was ist der Unterschied?', 'Glock 17 ou Glock 19 : quelle différence ?', 'Glock 17 o Glock 19: qual è la differenza?', 'Glock 17 or Glock 19: what is the difference?'],
@@ -36,6 +41,7 @@ export const ARTICLES = [
   },
   {
     id: 'glock-17-generationen',
+    topic: 'guns',
     date: '2026-12-24',
     photos: ['glock-17'],
     title: ['Glock 17: alle Generationen im Überblick', 'Glock 17 : toutes les générations en un coup d’œil', 'Glock 17: tutte le generazioni in sintesi', 'Glock 17: all generations at a glance'],
@@ -68,6 +74,7 @@ export const ARTICLES = [
   },
   {
     id: 'schiesskinos-schweiz',
+    topic: 'ranges',
     date: '2026-12-24',
     photos: ['blaser-r8'],
     title: ['Schiesskinos in der Schweiz: Wo Sie auf bewegte Ziele schiessen', 'Ciné-tirs en Suisse : où tirer sur des cibles mobiles', 'Cinema di tiro in Svizzera: dove sparare su bersagli mobili', 'Shooting cinemas in Switzerland: where to shoot at moving targets'],
@@ -98,3 +105,4 @@ export const ARTICLES = [
     ],
   },
 ];
+export const articlesOf = (topic) => ARTICLES.filter((a) => a.topic === topic);

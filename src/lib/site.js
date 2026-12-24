@@ -14,6 +14,7 @@ export function siteLinks(lang) {
     product: (cat, id) => `${root}zubehoer/${cat}/${id}/`,
     productBrand: (name) => `${root}zubehoer/marke/${makerId(name)}/`,
     article: (id) => `${root}blog/${id}/`,
+    topic: (id) => `${root}blog/thema/${id}/`,
     maker: (name) => `${root}hersteller/${makerId(name)}/`,
     brands: () => `${root}waffen/#hersteller`,
     model: (id) => `${root}waffen/${id}/`,

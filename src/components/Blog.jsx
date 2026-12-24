@@ -1,6 +1,7 @@
 import CREDITS from '../data/blog-photos.json';
-import { ARTICLES } from '../lib/blog.js';
+import { ARTICLES, TOPICS, articlesOf } from '../lib/blog.js';
 import { LANGS } from '../lib/i18n.js';
+import { LIVE } from '../lib/launch.js';
 import { useSite } from '../lib/site.js';
 import { Legal, Shell } from './Shell.jsx';
 
@@ -26,26 +27,42 @@ const Photos = ({ ids, small }) => {
   return <span class="pic">{ids.map((id) => <img src={links.asset(`fotos/${id}${small ? '-klein' : ''}.webp`)} alt="" />)}</span>;
 };
 
-/** The list of articles, or one `article`. */
-export function Blog({ article }) {
+/** The topics. One without articles is only named before the launch, so that we see what is planned; visitors see it with its first article. */
+function Topics({ topic }) {
+  const { t, links } = useSite();
+  return (
+    <nav class="chips topics" aria-label={t('topics')}>
+      <a href={links.page('blog')} aria-current={topic ? undefined : 'page'}>{t('all')}</a>
+      {TOPICS.map((k) => {
+        const count = articlesOf(k).length;
+        if (count === 0) return !LIVE && <span>{t(`topic_${k}`)} <small>{t('topicSoon')}</small></span>;
+        return <a href={links.topic(k)} aria-current={topic === k ? 'page' : undefined}>{t(`topic_${k}`)} <small>{count}</small></a>;
+      })}
+    </nav>
+  );
+}
+
+/** The list of articles, all or of one `topic`, or one `article`. */
+export function Blog({ article, topic }) {
   const { t, links } = useSite();
   const words = useWords();
   if (!article) {
     return (
       <Shell>
         <main class="wrap searchpage blog">
-          <h1>{t('blogTitle')}</h1>
-          <p class="lead">{t('blogLead')}</p>
-          <div class="posts">{ARTICLES.map((a) => <a href={links.article(a.id)}><Photos ids={a.photos} small /><span class="body"><small>{swissDate(a.date)}</small><b>{words(a.title)}</b><span>{words(a.teaser)}</span></span></a>)}</div>
+          <h1>{topic ? t(`topic_${topic}`) : t('blogTitle')}</h1>
+          <p class="lead">{topic ? t(`topic_${topic}_text`) : t('blogLead')}</p>
+          <Topics topic={topic} />
+          <div class="posts">{(topic ? articlesOf(topic) : ARTICLES).map((a) => <a href={links.article(a.id)}><Photos ids={a.photos} small /><span class="body"><small><em>{t(`topic_${a.topic}`)}</em> {swissDate(a.date)}</small><b>{words(a.title)}</b><span>{words(a.teaser)}</span></span></a>)}</div>
         </main>
       </Shell>
     );
   }
-  const others = ARTICLES.filter((a) => a !== article).slice(0, 3);
+  const others = ARTICLES.filter((a) => a !== article).sort((a, b) => (b.topic === article.topic) - (a.topic === article.topic)).slice(0, 3);
   return (
     <Shell>
       <main class="wrap text blog">
-        <nav class="crumbs" aria-label={t('path')}><a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page('blog')}>{t('navBlog')}</a></nav>
+        <nav class="crumbs" aria-label={t('path')}><a href={links.page('home')}>{t('home')}</a><i>/</i><a href={links.page('blog')}>{t('navBlog')}</a><i>/</i><a href={links.topic(article.topic)}>{t(`topic_${article.topic}`)}</a></nav>
         <article>
           <h1>{words(article.title)}</h1>
           <p class="quiet">{swissDate(article.date)}</p>

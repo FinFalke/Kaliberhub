@@ -34,7 +34,7 @@ const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 const KIND = { dealer: 'geschaeft', range: 'stand' };
-const links = { article: (id) => `#blog-${id}`, product: (cat, id) => `#produkt-${id}`, productBrand: (name) => `#zubehoer-marke-${makerId(name)}`, accessories: (cat) => `#zubehoer-${cat}`, asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', maker: (name) => `#hersteller-${makerId(name)}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
+const links = { article: (id) => `#blog-${id}`, topic: (id) => `#blog-thema-${id}`, product: (cat, id) => `#produkt-${id}`, productBrand: (name) => `#zubehoer-marke-${makerId(name)}`, accessories: (cat) => `#zubehoer-${cat}`, asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', maker: (name) => `#hersteller-${makerId(name)}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -86,6 +86,7 @@ function App() {
   else if (hash.startsWith('zubehoer-marke-')) view = <Accessories brand={productBrands.find((b) => makerId(b.name) === hash.slice(15))} />;
   else if (/^zubehoer(-|$)/.test(hash)) view = <Accessories cat={hash.slice(9)} />;
   else if (hash === 'blog') view = <Blog />;
+  else if (hash.startsWith('blog-thema-')) view = <Blog topic={hash.slice(11)} />;
   else if (hash.startsWith('blog-')) { const article = ARTICLES.find((a) => a.id === hash.slice(5)); view = article ? <Blog article={article} /> : <NotFound />; }
   else if (hash === 'haendler') view = <Dealers />;
   else if (hash.startsWith('hersteller-')) {

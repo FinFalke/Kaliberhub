@@ -1,0 +1,12 @@
+---
+import Page from '../../../../components/Page.jsx';
+import Base from '../../../../layouts/Base.astro';
+import { TOPICS, articlesOf } from '../../../../lib/blog.js';
+import { langPaths } from '../../../../lib/data.js';
+import { translator } from '../../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => TOPICS.filter((k) => articlesOf(k).length > 0).map((topic) => ({ params: { ...params, topic } })));
+const { lang = 'de', topic } = Astro.params;
+const t = translator(lang);
+const path = `blog/thema/${topic}/`;
+---
+<Base lang={lang} path={path} title={`${t(`topic_${topic}`)} | KaliberHub`} description={t(`topic_${topic}_text`)}><Page view="Blog" lang={lang} path={path} topic={topic} /></Base>

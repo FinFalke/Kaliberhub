@@ -315,7 +315,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
   .tile { flex-direction: column; gap: 0; font-size: 16px; padding: 12px; }
   .top .wrap { gap: 4px 16px; }
   .strip { font: 500 13px 'IBM Plex Sans', sans-serif; padding-inline: 10px; }
-  .top .langs { margin-left: auto; }
+  .top .burger.langs { margin-left: auto; }
   .mini { order: 4; flex: 1 1 100%; max-width: none; margin-top: 4px; }
   .hero > img { height: 250px; object-position: 24% 0; }
   .hero { background: #5b4029; }
@@ -398,3 +398,6 @@ article > .pic { aspect-ratio: auto; border: 1px solid var(--line); border-radiu
 .locate { flex: none; align-self: center; min-height: 44px; border: 1px solid var(--edge); border-radius: 99px; background: none; padding: 0 16px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; } .locate:hover, [data-also] button:hover { border-color: var(--ink); }
 .placelist strong { display: block; margin-top: 6px; font: 600 14px var(--mono); color: var(--brasstext); }
 [data-near] .quiet { margin: 6px 0 14px; } [data-near] .dark { margin-top: 16px; } [data-also] button { border: 1px solid var(--edge); border-radius: 99px; background: #fff; padding: 6px 13px; font-size: 14px; color: var(--ink); cursor: pointer; }
+
+.topics { margin: 20px 0 24px; } .topics small { color: var(--quiet); } .topics [aria-current] small { color: #fff; } .topics span { font-size: 14px; color: var(--quiet); border: 1px dashed var(--edge); border-radius: 999px; padding: 9px 15px; } .topics small { font-size: 13px; }
+.posts small em { font: 600 12px var(--mono); color: var(--brasstext); margin-right: 8px; }
