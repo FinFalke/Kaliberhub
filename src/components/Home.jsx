@@ -1,6 +1,7 @@
 import LOGOS from '../data/logos.json';
 import placeStats from '../data/place-stats.json';
 import stats from '../data/stats.json';
+import { groupCalibers } from '../lib/calibers.js';
 import { PERMITS } from '../lib/i18n.js';
 import { EMAIL, useSite } from '../lib/site.js';
 import { MAIN, TYPES, categoryPhoto } from '../lib/popular.js';
@@ -13,7 +14,7 @@ export function CategoryOptions() {
 }
 export function CaliberOptions() {
   const { t } = useSite();
-  return <><option value="">{t('all')}</option>{stats.calibers.map((c) => <option value={c}>{t.caliber(c)}</option>)}</>;
+  return <><option value="">{t('all')}</option>{groupCalibers(stats.calibers).map(([key, list]) => <><optgroup label={t(key)}>{list.map((c) => <option value={c}>{t.caliber(c)}</option>)}</optgroup>{key === 'calTop' && <hr />}</>)}</>;
 }
 export function PermitOptions() {
   const { t } = useSite();
