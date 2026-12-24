@@ -66,6 +66,8 @@ input, select, button { font: inherit; color: inherit; }
 .chips a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+/* The pistol fills its tile far more than the long guns do. */
+.cats > :first-child .pic img { width: 58%; height: 58%; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink) !important; text-decoration: none; transition: border-color .15s; }
 .card:hover { border-color: var(--ink); }
