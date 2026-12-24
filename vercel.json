@@ -2,11 +2,11 @@
   "framework": "astro",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/:lang(fr|it)/waffengeschaefte/stampfli-weapons-ag-luzern/", "destination": "/:lang/waffengeschaefte/stampfli-waffen-ag-luzern/", "permanent": false },
-    { "source": "/:lang(fr|it)/schiessstaende/cinematir-fribourg/", "destination": "/:lang/schiessstaende/cinematir-fribourg-granges-paccot/", "permanent": false },
+    { "source": "/:lang(fr|it|en)/waffengeschaefte/stampfli-weapons-ag-luzern/", "destination": "/:lang/waffengeschaefte/stampfli-waffen-ag-luzern/", "permanent": false },
+    { "source": "/:lang(fr|it|en)/schiessstaende/cinematir-fribourg/", "destination": "/:lang/schiessstaende/cinematir-fribourg-granges-paccot/", "permanent": false },
     { "source": "/waffengeschaefte/stampfli-weapons-ag-luzern/", "destination": "/waffengeschaefte/stampfli-waffen-ag-luzern/", "permanent": false },
     { "source": "/schiessstaende/cinematir-fribourg/", "destination": "/schiessstaende/cinematir-fribourg-granges-paccot/", "permanent": false },
-    { "source": "/:lang(fr|it)/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/:lang/partner/swiss-shooting-range/", "permanent": false },
+    { "source": "/:lang(fr|it|en)/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/:lang/partner/swiss-shooting-range/", "permanent": false },
     { "source": "/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/partner/swiss-shooting-range/", "permanent": false }
   ],
   "crons": [{ "path": "/api/erinnern/", "schedule": "0 7 * * *" }],

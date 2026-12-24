@@ -13,7 +13,8 @@
  "slogan": [
   "Schiesssport erleben, lernen und trainieren",
   "Découvrir, apprendre et pratiquer le tir sportif",
-  "Vivere, imparare e allenare il tiro sportivo"
+  "Vivere, imparare e allenare il tiro sportivo",
+  "Experience, learn and train sport shooting"
  ],
  "socials": {
   "Instagram": "https://www.instagram.com/swissshootingrange/",
@@ -25,11 +26,13 @@
  "hoursNote": [
   "Über die Feiertage gelten andere Zeiten. Sie stehen auf der Website des Schiessstands.",
   "Pendant les fêtes, les horaires sont différents. Ils figurent sur le site du stand.",
-  "Durante le feste valgono altri orari, indicati sul sito del poligono."
+  "Durante le feste valgono altri orari, indicati sul sito del poligono.",
+  "Different hours apply over the holidays. You will find them on the range’s website."
  ],
  "locations": [
   {
    "name": [
+    "Spreitenbach",
     "Spreitenbach",
     "Spreitenbach",
     "Spreitenbach"
@@ -42,22 +45,26 @@
     [
      "12 Bahnen mit Zugscheibenanlage",
      "12 lignes avec rameneurs de cibles",
-     "12 linee con portabersagli"
+     "12 linee con portabersagli",
+     "12 lanes with target carriers"
     ],
     [
      "5, 10, 15 und 20 Meter",
      "5, 10, 15 et 20 mètres",
-     "5, 10, 15 e 20 metri"
+     "5, 10, 15 e 20 metri",
+     "5, 10, 15 and 20 metres"
     ],
     [
      "Dynamic Range mit über 120 m²",
      "Dynamic Range de plus de 120 m²",
-     "Dynamic Range di oltre 120 m²"
+     "Dynamic Range di oltre 120 m²",
+     "Dynamic range of more than 120 m²"
     ],
     [
      "Stufenloser Zugang, Gratisparkplätze",
      "Accès sans marches, parking gratuit",
-     "Accesso senza gradini, parcheggio gratuito"
+     "Accesso senza gradini, parcheggio gratuito",
+     "Step-free access, free parking"
     ]
    ],
    "prices": [
@@ -65,7 +72,8 @@
      [
       "Bahn, 1 Stunde, Mo bis Fr",
       "Ligne, 1 heure, lu à ve",
-      "Linea, 1 ora, lu a ve"
+      "Linea, 1 ora, lu a ve",
+      "Lane, 1 hour, Mon to Fri"
      ],
      "CHF 60"
     ],
@@ -73,7 +81,8 @@
      [
       "Bahn, 1 Stunde, Sa und So",
       "Ligne, 1 heure, sa et di",
-      "Linea, 1 ora, sa e do"
+      "Linea, 1 ora, sa e do",
+      "Lane, 1 hour, Sat and Sun"
      ],
      "CHF 70"
     ],
@@ -81,7 +90,8 @@
      [
       "Zusätzliche Person, 1 Stunde",
       "Personne supplémentaire, 1 heure",
-      "Persona in più, 1 ora"
+      "Persona in più, 1 ora",
+      "Additional person, 1 hour"
      ],
      "CHF 20"
     ],
@@ -89,7 +99,8 @@
      [
       "Betreuung, bis 4 Personen, 1 Stunde",
       "Encadrement, jusqu’à 4 personnes, 1 heure",
-      "Assistenza, fino a 4 persone, 1 ora"
+      "Assistenza, fino a 4 persone, 1 ora",
+      "Supervision, up to 4 people, 1 hour"
      ],
      "CHF 70"
     ]
@@ -97,6 +108,7 @@
   },
   {
    "name": [
+    "Shoppi Tivoli",
     "Shoppi Tivoli",
     "Shoppi Tivoli",
     "Shoppi Tivoli"
@@ -109,17 +121,20 @@
     [
      "4 Bahnen für Kurz- und Langwaffen",
      "4 lignes pour armes de poing et d’épaule",
-     "4 linee per armi corte e lunghe"
+     "4 linee per armi corte e lunghe",
+     "4 lanes for handguns and rifles"
     ],
     [
      "Schiessstand seit 1976",
      "Stand de tir depuis 1976",
-     "Poligono dal 1976"
+     "Poligono dal 1976",
+     "Shooting range since 1976"
     ],
     [
      "Limmattalbahn bis Shoppi Tivoli",
      "Limmattalbahn jusqu’à Shoppi Tivoli",
-     "Limmattalbahn fino a Shoppi Tivoli"
+     "Limmattalbahn fino a Shoppi Tivoli",
+     "Limmattalbahn to Shoppi Tivoli"
     ]
    ],
    "prices": [
@@ -127,7 +142,8 @@
      [
       "Bahn, 30 Minuten",
       "Ligne, 30 minutes",
-      "Linea, 30 minuti"
+      "Linea, 30 minuti",
+      "Lane, 30 minutes"
      ],
      "CHF 35"
     ],
@@ -135,7 +151,8 @@
      [
       "Bahn, 1 Stunde",
       "Ligne, 1 heure",
-      "Linea, 1 ora"
+      "Linea, 1 ora",
+      "Lane, 1 hour"
      ],
      "CHF 70"
     ],
@@ -143,7 +160,8 @@
      [
       "Zusätzliche Person, 1 Stunde",
       "Personne supplémentaire, 1 heure",
-      "Persona in più, 1 ora"
+      "Persona in più, 1 ora",
+      "Additional person, 1 hour"
      ],
      "CHF 20"
     ],
@@ -151,7 +169,8 @@
      [
       "Betreuung, bis 4 Personen, 1 Stunde",
       "Encadrement, jusqu’à 4 personnes, 1 heure",
-      "Assistenza, fino a 4 persone, 1 ora"
+      "Assistenza, fino a 4 persone, 1 ora",
+      "Supervision, up to 4 people, 1 hour"
      ],
      "CHF 70"
     ]
@@ -159,6 +178,7 @@
   },
   {
    "name": [
+    "Oberentfelden",
     "Oberentfelden",
     "Oberentfelden",
     "Oberentfelden"
@@ -171,17 +191,20 @@
     [
      "10 Bahnen, neu seit 2026",
      "10 lignes, nouveau en 2026",
-     "10 linee, nuovo dal 2026"
+     "10 linee, nuovo dal 2026",
+     "10 lanes, new in 2026"
     ],
     [
      "5 Bahnen bis 14 m, 5 Bahnen bis 20 m",
      "5 lignes jusqu’à 14 m, 5 jusqu’à 20 m",
-     "5 linee fino a 14 m, 5 fino a 20 m"
+     "5 linee fino a 14 m, 5 fino a 20 m",
+     "5 lanes up to 14 m, 5 lanes up to 20 m"
     ],
     [
      "Barrierefrei, Gratisparkplätze",
      "Accès sans obstacles, parking gratuit",
-     "Senza barriere, parcheggio gratuito"
+     "Senza barriere, parcheggio gratuito",
+     "Barrier-free, free parking"
     ]
    ],
    "prices": [
@@ -189,7 +212,8 @@
      [
       "Bahn, 1 Stunde (15 m)",
       "Ligne, 1 heure (15 m)",
-      "Linea, 1 ora (15 m)"
+      "Linea, 1 ora (15 m)",
+      "Lane, 1 hour (15 m)"
      ],
      "CHF 50"
     ],
@@ -197,7 +221,8 @@
      [
       "Bahn, 1 Stunde (20 m)",
       "Ligne, 1 heure (20 m)",
-      "Linea, 1 ora (20 m)"
+      "Linea, 1 ora (20 m)",
+      "Lane, 1 hour (20 m)"
      ],
      "CHF 55"
     ],
@@ -205,7 +230,8 @@
      [
       "Zusätzliche Person, 1 Stunde",
       "Personne supplémentaire, 1 heure",
-      "Persona in più, 1 ora"
+      "Persona in più, 1 ora",
+      "Additional person, 1 hour"
      ],
      "CHF 20"
     ],
@@ -213,7 +239,8 @@
      [
       "Betreuung, bis 4 Personen, 1 Stunde",
       "Encadrement, jusqu’à 4 personnes, 1 heure",
-      "Assistenza, fino a 4 persone, 1 ora"
+      "Assistenza, fino a 4 persone, 1 ora",
+      "Supervision, up to 4 people, 1 hour"
      ],
      "CHF 70"
     ]
@@ -224,71 +251,84 @@
   [
    "Swiss Shooting Range betreibt drei Indoor-Schiessanlagen im Aargau. Die Firma entstand 2015, der Standort Spreitenbach öffnete im Dezember 2019.",
    "Swiss Shooting Range exploite trois stands de tir intérieurs en Argovie. L’entreprise est née en 2015, le site de Spreitenbach a ouvert en décembre 2019.",
-   "Swiss Shooting Range gestisce tre poligoni al coperto in Argovia. L’azienda è nata nel 2015, la sede di Spreitenbach ha aperto nel dicembre 2019."
+   "Swiss Shooting Range gestisce tre poligoni al coperto in Argovia. L’azienda è nata nel 2015, la sede di Spreitenbach ha aperto nel dicembre 2019.",
+   "Swiss Shooting Range runs three indoor shooting ranges in Aargau. The company was founded in 2015, and the Spreitenbach site opened in December 2019."
   ],
   [
    "Einsteiger schiessen mit Mietwaffen und Betreuung, Fortgeschrittene trainieren allein oder im Kurs.",
    "Les débutants tirent avec des armes de location et un encadrement, les tireurs avancés s’entraînent seuls ou en cours.",
-   "I principianti sparano con armi a noleggio e assistenza, gli esperti si allenano da soli o nei corsi."
+   "I principianti sparano con armi a noleggio e assistenza, gli esperti si allenano da soli o nei corsi.",
+   "Beginners shoot rental guns with supervision; experienced shooters train alone or in a course."
   ]
  ],
  "offers": [
   [
    "Mietwaffen",
    "Armes de location",
-   "Armi a noleggio"
+   "Armi a noleggio",
+   "Rental guns"
   ],
   [
    "Kurse vom Schnuppern bis Advanced",
    "Cours, de l’initiation au niveau avancé",
-   "Corsi, dall’introduzione al livello avanzato"
+   "Corsi, dall’introduzione al livello avanzato",
+   "Courses from taster to advanced"
   ],
   [
    "Mitgliedschaft für 90, 180 oder 365 Tage",
    "Abonnement de 90, 180 ou 365 jours",
-   "Abbonamento di 90, 180 o 365 giorni"
+   "Abbonamento di 90, 180 o 365 giorni",
+   "Membership for 90, 180 or 365 days"
   ],
   [
    "Team- und Firmenanlässe",
    "Événements d’équipe et d’entreprise",
-   "Eventi per team e aziende"
+   "Eventi per team e aziende",
+   "Team and company events"
   ],
   [
    "Verkauf von Waffen, Munition und Zubehör",
    "Vente d’armes, de munitions et d’accessoires",
-   "Vendita di armi, munizioni e accessori"
+   "Vendita di armi, munizioni e accessori",
+   "Sale of guns, ammunition and accessories"
   ]
  ],
  "bring": [
   [
    "Amtlicher Ausweis mit Foto, bei jedem Besuch",
    "Pièce d’identité officielle avec photo, à chaque visite",
-   "Documento d’identità con foto, a ogni visita"
+   "Documento d’identità con foto, a ogni visita",
+   "Official photo ID, at every visit"
   ],
   [
    "Mindestalter 18, darunter mit schriftlicher Erlaubnis der Eltern",
    "18 ans minimum, sinon autorisation écrite des parents",
-   "Almeno 18 anni, altrimenti permesso scritto dei genitori"
+   "Almeno 18 anni, altrimenti permesso scritto dei genitori",
+   "Minimum age 18, younger with written permission from a parent"
   ],
   [
    "Privathaftpflicht mit mindestens 5 Millionen Franken Deckung",
    "Responsabilité civile privée d’au moins 5 millions de francs",
-   "Responsabilità civile privata di almeno 5 milioni di franchi"
+   "Responsabilità civile privata di almeno 5 milioni di franchi",
+   "Private liability insurance covering at least 5 million francs"
   ],
   [
    "Bis zum dritten Besuch: Strafregisterauszug oder Waffenerwerbsschein",
    "Avant la troisième visite: extrait du casier judiciaire ou permis d’acquisition d’armes",
-   "Entro la terza visita: estratto del casellario o permesso d’acquisto di armi"
+   "Entro la terza visita: estratto del casellario o permesso d’acquisto di armi",
+   "By the third visit: criminal record extract or weapon acquisition permit"
   ],
   [
    "Für einzelne Nationalitäten gilt ein Verbot (Art. 12 Waffenverordnung)",
    "Une interdiction vaut pour certaines nationalités (art. 12 de l’ordonnance sur les armes)",
-   "Per alcune nazionalità vale un divieto (art. 12 dell’ordinanza sulle armi)"
+   "Per alcune nazionalità vale un divieto (art. 12 dell’ordinanza sulle armi)",
+   "A ban applies to certain nationalities (Art. 12 of the Weapons Ordinance)"
   ],
   [
    "Geschlossene, flache Schuhe und hochgeschlossenes Oberteil",
    "Chaussures fermées et plates, haut fermé",
-   "Scarpe chiuse e basse, maglia accollata"
+   "Scarpe chiuse e basse, maglia accollata",
+   "Closed, flat shoes and a high-necked top"
   ]
  ],
  "places": [
@@ -301,23 +341,27 @@
   "intro": [
    "Kurse für Pistole, Sturmgewehr oder Karabiner und Flinte. Die Stufen bauen aufeinander auf, und am Schluss gibt es ein Zertifikat.",
    "Cours pour pistolet, fusil d’assaut ou carabine et fusil de chasse. Les niveaux se suivent et un certificat est remis à la fin.",
-   "Corsi per pistola, fucile d’assalto o carabina e fucile a pallini. I livelli sono progressivi e alla fine si riceve un certificato."
+   "Corsi per pistola, fucile d’assalto o carabina e fucile a pallini. I livelli sono progressivi e alla fine si riceve un certificato.",
+   "Courses for pistol, assault rifle or carbine, and shotgun. Each level builds on the last, and you receive a certificate at the end."
   ],
   "levels": [
    {
     "name": [
      "Schnupperkurs",
      "Cours découverte",
-     "Corso di prova"
+     "Corso di prova",
+     "Taster course"
     ],
     "text": [
      "Erste Schüsse mit Kurz- und Langwaffen, begleitet von Instruktorinnen und Instruktoren. Vorkenntnisse braucht es nicht.",
      "Premiers tirs avec armes de poing et armes longues, encadrés par des instructeurs. Aucune connaissance préalable requise.",
-     "Primi tiri con armi corte e lunghe, seguiti da istruttori. Non servono conoscenze preliminari."
+     "Primi tiri con armi corte e lunghe, seguiti da istruttori. Non servono conoscenze preliminari.",
+     "Your first shots with handguns and rifles, guided by instructors. No previous knowledge needed."
     ]
    },
    {
     "name": [
+     "Basic",
      "Basic",
      "Basic",
      "Basic"
@@ -325,11 +369,13 @@
     "text": [
      "Recht, Sicherheit, Handhabung der Waffe und die Grundsätze des Schiessens, von der Haltung bis zum Abzug.",
      "Droit, sécurité, manipulation de l’arme et principes du tir, de la posture à la détente.",
-     "Diritto, sicurezza, maneggio dell’arma e principi del tiro, dalla postura allo scatto."
+     "Diritto, sicurezza, maneggio dell’arma e principi del tiro, dalla postura allo scatto.",
+     "Law, safety, handling the gun and the principles of shooting, from stance to trigger."
     ]
    },
    {
     "name": [
+     "Intermediate",
      "Intermediate",
      "Intermediate",
      "Intermediate"
@@ -337,11 +383,13 @@
     "text": [
      "Arbeiten mit Holster oder Trageriemen, verschiedene Distanzen und Stellungen, Schiessen mit der schwachen Hand.",
      "Travail avec holster ou bretelle, différentes distances et positions, tir avec la main faible.",
-     "Lavoro con fondina o cinghia, diverse distanze e posizioni, tiro con la mano debole."
+     "Lavoro con fondina o cinghia, diverse distanze e posizioni, tiro con la mano debole.",
+     "Working with a holster or sling, different distances and positions, shooting with your weaker hand."
     ]
    },
    {
     "name": [
+     "Advanced",
      "Advanced",
      "Advanced",
      "Advanced"
@@ -349,7 +397,8 @@
     "text": [
      "Einstieg ins dynamische Schiessen: in Bewegung, aus unbequemen Stellungen und mit Störungsbehebung.",
      "Introduction au tir dynamique : en mouvement, dans des positions inconfortables et avec résolution d’incidents.",
-     "Introduzione al tiro dinamico: in movimento, da posizioni scomode e con risoluzione degli inceppamenti."
+     "Introduzione al tiro dinamico: in movimento, da posizioni scomode e con risoluzione degli inceppamenti.",
+     "Introduction to dynamic shooting: on the move, from awkward positions and with clearing malfunctions."
     ]
    }
   ],
@@ -368,7 +417,8 @@
   "text": [
    "Für Firmen, Teams, Vereine, Polterabende und Geburtstage. Nach Anmeldung und Ausweiskontrolle gibt es eine Sicherheitsinstruktion und Schutzausrüstung. Danach probiert die Gruppe verschiedene Waffen unter Betreuung aus.",
    "Pour entreprises, équipes, sociétés, enterrements de vie de célibataire et anniversaires. Après l’inscription et le contrôle d’identité, le groupe reçoit une instruction de sécurité et un équipement de protection, puis essaie différentes armes sous surveillance.",
-   "Per aziende, team, società, addii al celibato e compleanni. Dopo la registrazione e il controllo dei documenti, il gruppo riceve un’istruzione di sicurezza e l’equipaggiamento di protezione, poi prova diverse armi con assistenza."
+   "Per aziende, team, società, addii al celibato e compleanni. Dopo la registrazione e il controllo dei documenti, il gruppo riceve un’istruzione di sicurezza e l’equipaggiamento di protezione, poi prova diverse armi con assistenza.",
+   "For companies, teams, clubs, stag and hen parties and birthdays. After registration and an ID check, there is a safety briefing and protective equipment. The group then tries out different guns under supervision."
   ],
   "team": "https://www.swiss-shooting-range.ch/teamevent/",
   "dates": "https://www.swiss-shooting-range.ch/events/"
@@ -377,28 +427,33 @@
   "text": [
    "Ein Geschenk für Sport- und Freizeitschützen und für alle, die das Schiessen einmal ausprobieren möchten.",
    "Un cadeau pour les tireurs sportifs et de loisir, et pour tous ceux qui veulent essayer le tir.",
-   "Un regalo per tiratori sportivi e amatoriali e per chi vuole provare il tiro."
+   "Un regalo per tiratori sportivi e amatoriali e per chi vuole provare il tiro.",
+   "A gift for sport and leisure shooters and for anyone who wants to give shooting a try."
   ],
   "notes": [
    [
     "Betrag frei wählbar, auf Wunsch mit persönlicher Widmung",
     "Montant libre, avec dédicace personnelle si vous le souhaitez",
-    "Importo a scelta, con dedica personale se lo desiderate"
+    "Importo a scelta, con dedica personale se lo desiderate",
+    "Choose any amount, with a personal message if you like"
    ],
    [
     "Zum Einlösen einen amtlichen Ausweis mit Foto mitbringen",
     "Apporter une pièce d’identité officielle avec photo",
-    "Portare un documento d’identità ufficiale con foto"
+    "Portare un documento d’identità ufficiale con foto",
+    "Bring official photo ID to redeem it"
    ],
    [
     "Mindestalter 18, darunter mit schriftlicher Erlaubnis der Eltern",
     "18 ans minimum, sinon autorisation écrite des parents",
-    "Almeno 18 anni, altrimenti permesso scritto dei genitori"
+    "Almeno 18 anni, altrimenti permesso scritto dei genitori",
+    "Minimum age 18, younger with written permission from a parent"
    ],
    [
     "Ohne Erfahrung ist eine Aufsichtsperson Pflicht",
     "Sans expérience, un accompagnateur est obligatoire",
-    "Senza esperienza è obbligatorio un accompagnatore"
+    "Senza esperienza è obbligatorio un accompagnatore",
+    "Without experience, a supervisor is mandatory"
    ]
   ],
   "url": "https://spreitenbach.swiss-shooting-range.ch/vouchers/category/"

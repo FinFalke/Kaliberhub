@@ -17,6 +17,7 @@ export function SearchLink({ filters, children, ...rest }) {
   return <a href={links.search(filters)} data-filters={JSON.stringify(filters)} {...rest}>{children}</a>;
 }
 
+const NAMES = { de: 'Deutsch', fr: 'Français', it: 'Italiano', en: 'English' };
 /** In the header where there is room, otherwise in the menu; MORE is always in the menu. */
 const MAIN = [['models', 'navModels'], ['accessories', 'navAcc'], ['shops', 'navShops'], ['ranges', 'navRanges']];
 const MORE = [['blog', 'navBlog'], ['law', 'navLaw'], ['dealers', 'navDealers']];
@@ -38,9 +39,10 @@ export function Shell({ children, wideHeaderSearch = true }) {
               <button aria-label={t('go')}><SearchIcon /></button>
             </form>
           )}
-          <div class="langs" role="group" aria-label={t('language')}>
-            {LANGS.map((l) => <a href={langLinks[l]} data-lang={l} hreflang={l} lang={l} aria-current={l === t.lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
-          </div>
+          <details class="burger langs" data-menu>
+            <summary aria-label={`${t('language')}: ${NAMES[t.lang]}`}>{t.lang.toUpperCase()}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 8l8 8 8-8" /></svg></summary>
+            <div>{LANGS.map((l) => <a href={langLinks[l]} data-lang={l} hreflang={l} lang={l} aria-current={l === t.lang ? 'true' : undefined}>{NAMES[l]}</a>)}</div>
+          </details>
           <details class="burger" data-menu>
             <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg><span>{t('menuButton')}</span></summary>
             <div>
@@ -114,7 +116,6 @@ export function Card({ e, extra }) {
         {file ? <img src={links.asset(`fotos/${file}-klein.webp`)} alt={e.n} loading="lazy" /> : e.s && <img src={links.asset(`symbol/${e.s}.svg`)} alt="" loading="lazy" />}
       </span>
       <span class="body">
-        <Badge badge={e.p ?? ''} />
         <b>{e.n}</b>
         <span class="spec">{spec}</span>
         {e.v > 0 && <small>{e.v === 1 ? t('variant1') : t('variantsN', { n: e.v })}</small>}

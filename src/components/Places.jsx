@@ -1,3 +1,4 @@
+import { fold } from '../lib/nearby.js';
 import { CREDITS, canton, readHours } from '../lib/places.js';
 import { partnerOf } from '../lib/partners.js';
 import { EMAIL, useSite } from '../lib/site.js';
@@ -28,8 +29,9 @@ export function Places({ kind, list }) {
         {real.length === 0 && <p>{t('placesSoon')}</p>}
         {real.length > 0 && (
           <>
-            <form class="filters" data-places>
+            <form class="filters" data-places data-towns={links.asset('daten/orte.json')}>
               <label class="big"><span>{t('placeSearch')}</span><input type="search" name="q" autocomplete="off" /></label>
+              <button type="button" class="locate" data-locate>{t('nearUse')}</button>
               <label><span>{t('canton')}</span><select name="canton"><option value="">{t('all')}</option>{groups.map(([c]) => <option value={c || '-'}>{canton(c, t.lang) ?? t('noCanton')}</option>)}</select></label>
               {distances.length > 0 && <label><span>{t('distance')}</span><select name="dist"><option value="">{t('all')}</option>{distances.map((d) => <option value={d}>{d} m ({having((p) => p.dist.includes(d))})</option>)}</select></label>}
               {kind === 'range' && (
@@ -42,12 +44,19 @@ export function Places({ kind, list }) {
             {kind === 'range' && <p class="quiet filternote">{t('offerNote')}</p>}
             {kind === 'range' && <p class="shown" role="status" data-shown={t('rangesShown', { n: '#' })}>{t('rangesShown', { n: t.number(real.length) })}</p>}
             <p data-none hidden>{t('placeNone')}</p>
+            <p data-locate-fail role="status" hidden>{t('nearFail')}</p>
+            <section data-near={t('nearTo', { p: '#' })} data-me={t('nearMe')} hidden>
+              <h2 role="status" />
+              <p class="quiet">{t('nearNote')} <span data-also={t('nearAlso')} /></p>
+              <ul class="placelist" />
+              <button type="button" class="dark" data-near-more>{t('more')}</button>
+            </section>
             {groups.map(([c, own]) => (
               <section data-canton={c || '-'}>
                 <h2>{canton(c, t.lang) ?? t('noCanton')}</h2>
                 <ul class="placelist">
                   {own.toSorted((a, b) => !!partnerOf(b) - !!partnerOf(a)).map((p) => (
-                    <li data-text={`${p.name} ${p.zip} ${p.city}`.toLowerCase()} data-dist={p.dist.length > 0 ? p.dist.join(' ') : undefined} data-offers={[...(p.offers ?? []), p.indoor === 'yes' && 'indoor'].filter(Boolean).join(' ') || undefined}>
+                    <li data-text={fold(`${p.name} ${p.zip} ${p.city}`)} data-at={p.lat ? `${p.lat},${p.lon}` : undefined} data-zip={p.lat ? undefined : p.zip} data-dist={p.dist.length > 0 ? p.dist.join(' ') : undefined} data-offers={[...(p.offers ?? []), p.indoor === 'yes' && 'indoor'].filter(Boolean).join(' ') || undefined}>
                       <a href={partnerOf(p) ? links.partner(partnerOf(p).id) : links.place(kind, p.id)}><b>{p.name}{partnerOf(p) && <em>{t('dlPartner')}</em>}</b><span>{[p.zip, p.city].filter(Boolean).join(' ')}{p.dist.length > 0 && ` · ${p.dist.join(', ')} m`}</span>{p.offers && <span class="tags">{OFFERS.filter((o) => p.offers.includes(o)).map((o) => <i>{t(`of_${o}`)}</i>)}</span>}</a>
                     </li>
                   ))}

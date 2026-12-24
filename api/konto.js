@@ -51,7 +51,7 @@ async function login({ email: raw, lang }) {
   const email = String(raw ?? '').trim().toLowerCase();
   if (email.length > 200 || !isEmail(email)) return answer(400);
   if ((email === OFFICE || (await isCustomer(email))) && (await mayLogin(email))) {
-    const language = ['fr', 'it'].includes(lang) ? lang : 'de';
+    const language = ['fr', 'it', 'en'].includes(lang) ? lang : 'de';
     await mailCustomer('login', email, language, { link: `${pageUrl('konto/', language)}#${sign('login', email, 15)}` });
   }
   return answer(200, { ok: true });

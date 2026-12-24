@@ -7,10 +7,10 @@ import { BrandLogo, Card, Legal, SearchLink, Shell } from './Shell.jsx';
 
 const SHOWN = 24;
 
-const TOWNS = { Bern: ['Bern', 'Berne', 'Berna'], Thun: ['Thun', 'Thoune', 'Thun'] };
+const TOWNS = { Bern: ['Bern', 'Berne', 'Berna', 'Bern'], Thun: ['Thun', 'Thoune', 'Thun', 'Thun'] };
 /** A town with its country, in the page's language. Either may be missing. */
 function place([town, code], lang) {
-  const country = new Intl.DisplayNames([`${lang}-CH`], { type: 'region', style: lang === 'de' ? 'short' : 'long' }).of(code);
+  const country = new Intl.DisplayNames([lang === 'en' ? 'en-GB' : `${lang}-CH`], { type: 'region', style: lang === 'de' ? 'short' : 'long' }).of(code);
   return [TOWNS[town]?.[LANGS.indexOf(lang)] ?? town, country].filter(Boolean).join(', ');
 }
 

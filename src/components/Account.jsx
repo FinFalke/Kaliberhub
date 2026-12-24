@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { demoAccount, realAccount } from '../lib/account-api.js';
-import { translator } from '../lib/i18n.js';
+import { LANGS, translator } from '../lib/i18n.js';
 import { ownerKnown, ownerLines } from '../lib/launch.js';
 import { PAYMENT_ON, payLink } from '../lib/plans.js';
 import { addDays, paidUntil, state } from '../lib/subscription.js';
@@ -11,7 +11,7 @@ const day = (date) => date.split('-').reverse().map(Number).join('.');
 const TONE = { open: 'licence', active: 'contract', cancelled: 'free', overdue: 'exception', ended: 'free' };
 
 export function AccountFrame({ lang, children }) {
-  const langLinks = Object.fromEntries(['de', 'fr', 'it'].map((l) => [l, `${siteLinks(l).page('home')}konto/`]));
+  const langLinks = Object.fromEntries(LANGS.map((l) => [l, `${siteLinks(l).page('home')}konto/`]));
   return <Site.Provider value={{ t: translator(lang), links: siteLinks(lang), langLinks }}><Shell><main class="wrap searchpage account">{children}</main></Shell></Site.Provider>;
 }
 export default function AccountIsland({ lang }) {

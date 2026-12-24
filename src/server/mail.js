@@ -31,16 +31,19 @@ const TEXTS = {
     de: ['Ihr Link zum Händlerbereich', 'Guten Tag\n\nMit diesem Link melden Sie sich an. Er gilt 15 Minuten:\n\n{link}\n\nSie haben keinen Link angefordert? Dann können Sie diese E-Mail löschen.\n\nKaliberHub'],
     fr: ['Votre lien pour l’espace professionnel', 'Bonjour\n\nCe lien vous connecte. Il est valable 15 minutes:\n\n{link}\n\nVous n’avez pas demandé de lien? Vous pouvez supprimer cet e-mail.\n\nKaliberHub'],
     it: ['Il vostro link per l’area professionale', 'Buongiorno\n\nCon questo link accedete. È valido 15 minuti:\n\n{link}\n\nNon avete richiesto un link? Potete eliminare questa e-mail.\n\nKaliberHub'],
+    en: ['Your link to the dealer area', 'Hello\n\nUse this link to sign in. It is valid for 15 minutes:\n\n{link}\n\nDid not ask for a link? Then you can delete this email.\n\nKaliberHub'],
   },
   paid: {
     de: ['Zahlung erhalten', 'Guten Tag\n\nVielen Dank, Ihre Zahlung ist eingegangen. Die Rechnung finden Sie im Händlerbereich:\n\n{link}\n\nKaliberHub'],
     fr: ['Paiement reçu', 'Bonjour\n\nMerci, votre paiement est arrivé. Vous trouvez la facture dans l’espace professionnel:\n\n{link}\n\nKaliberHub'],
     it: ['Pagamento ricevuto', 'Buongiorno\n\nGrazie, il vostro pagamento è arrivato. Trovate la fattura nell’area professionale:\n\n{link}\n\nKaliberHub'],
+    en: ['Payment received', 'Hello\n\nThank you, your payment has arrived. You will find the invoice in the dealer area:\n\n{link}\n\nKaliberHub'],
   },
   renew: {
     de: ['Ihr KaliberHub Abo verlängert sich am {date}', 'Guten Tag\n\nIhr Abo verlängert sich am {date} automatisch. Bitte bezahlen Sie CHF {price} mit TWINT:\n\n{pay}\n\nWenn Sie nicht verlängern möchten, kündigen Sie vorher im Händlerbereich:\n\n{link}\n\nKaliberHub'],
     fr: ['Votre abonnement KaliberHub se renouvelle le {date}', 'Bonjour\n\nVotre abonnement se renouvelle automatiquement le {date}. Veuillez payer CHF {price} avec TWINT:\n\n{pay}\n\nSi vous ne souhaitez pas le renouveler, résiliez-le avant dans l’espace professionnel:\n\n{link}\n\nKaliberHub'],
     it: ['Il vostro abbonamento KaliberHub si rinnova il {date}', 'Buongiorno\n\nIl vostro abbonamento si rinnova automaticamente il {date}. Pagate CHF {price} con TWINT:\n\n{pay}\n\nSe non desiderate rinnovarlo, disdite prima nell’area professionale:\n\n{link}\n\nKaliberHub'],
+    en: ['Your KaliberHub subscription renews on {date}', 'Hello\n\nYour subscription renews automatically on {date}. Please pay CHF {price} with TWINT:\n\n{pay}\n\nIf you do not want to renew, cancel beforehand in the dealer area:\n\n{link}\n\nKaliberHub'],
   },
 };
 /** Sends one of the texts above to a customer, in their language. */

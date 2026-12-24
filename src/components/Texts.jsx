@@ -17,7 +17,7 @@ const EXAMPLES = [['Waffenerwerbsvertrag', 'exContract'], ['Waffenerwerbsschein'
 /** `examples`: search entries for each permit, from lawExamples() */
 export function Law({ examples }) {
   const { t, links } = useSite();
-  const fedlex = (sr) => `https://www.fedlex.admin.ch/eli/cc/${sr}/${t.lang}`;
+  const fedlex = (sr, lang = t.lang) => `https://www.fedlex.admin.ch/eli/cc/${sr}/${lang}`;
   return (
     <Shell>
       <main class="wrap text law">
@@ -50,7 +50,7 @@ export function Law({ examples }) {
             <h2>{t('lawSources')}</h2>
             <ul>
               <li><a href={fedlex('1998/2535_2535_2535')}>{t('wg')}</a></li>
-              <li><a href={fedlex('2008/767')}>{t('wv')}</a></li>
+              <li><a href={fedlex('2008/767', t.lang === 'en' ? 'de' : t.lang)}>{t('wv')}</a></li>
               <li><a href="https://www.fedpol.admin.ch/dam/de/sd-web/JkRrLx3qe0YZ/waffenbroschuere.pdf">{t('brochure')}</a></li>
               <li><a href="https://www.fedpol.admin.ch/dam/data/fedpol/sicherheit/waffen/gesuche_formulare/schriftlicher-vertrag-d.pdf">{t('srcContract')}</a></li>
               <li><a href="https://www.sg.ch/content/dam/sgch/sicherheit/kantonspolizei/waffen/Bewilligungsarten%20und%20Vorschriften%20zum%20Waffenerwerb.pdf">{t('srcSg')}</a></li>
@@ -88,7 +88,7 @@ export function Sources({ photos }) {
       <p>{t('srcCut')}</p>
       <ul class="credits">{Object.entries(CATEGORY_PHOTOS).map(([kind, p]) => <li><b>{t(TYPES.includes(kind) ? kind : `acc_${kind}`)}</b><span>{p.author}, <a href={p.source}>Wikimedia Commons</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>)}</ul>
       <h2>{t('srcPlaces')}</h2>
-      <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>.</p>
+      <p>{t('navShops')}: <Credit source="Overture" />. {t('navRanges')}: <Credit source="OpenStreetMap Overture" />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
       <ul class="credits">{Object.entries(LOGOS).filter(([, l]) => l.source).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
