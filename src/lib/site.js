@@ -3,7 +3,7 @@ import { useContext } from 'preact/hooks';
 import { makerId } from './popular.js';
 
 export const EMAIL = 'info@kaliberhub.ch';
-export const PAGES = { home: '', models: 'waffen', search: 'suche', accessories: 'zubehoer', law: 'waffenrecht', dealers: 'haendler', booking: 'buchen', account: 'konto', shops: 'waffengeschaefte', ranges: 'schiessstaende', sources: 'quellen', imprint: 'impressum', privacy: 'datenschutz' };
+export const PAGES = { home: '', models: 'waffen', search: 'suche', accessories: 'zubehoer', blog: 'blog', law: 'waffenrecht', dealers: 'haendler', booking: 'buchen', account: 'konto', shops: 'waffengeschaefte', ranges: 'schiessstaende', sources: 'quellen', imprint: 'impressum', privacy: 'datenschutz' };
 
 /** Addresses of the real website, e.g. /waffen/glock-17/ or /fr/suche/?q=k31 */
 export function siteLinks(lang) {
@@ -13,6 +13,7 @@ export function siteLinks(lang) {
     page: (name) => root + (PAGES[name] ? `${PAGES[name]}/` : ''),
     product: (cat, id) => `${root}zubehoer/${cat}/${id}/`,
     productBrand: (name) => `${root}zubehoer/marke/${makerId(name)}/`,
+    article: (id) => `${root}blog/${id}/`,
     maker: (name) => `${root}hersteller/${makerId(name)}/`,
     brands: () => `${root}waffen/#hersteller`,
     model: (id) => `${root}waffen/${id}/`,

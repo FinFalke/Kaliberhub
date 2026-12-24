@@ -9,6 +9,7 @@ const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 export function Credit({ source }) {
   return <>{CREDITS.filter((c) => source.includes(c.match)).map((c, i) => <>{i > 0 && ', '}<a href={c.url}>{c.name}</a> (<a href={c.licenceUrl}>{c.licence}</a>)</>)}</>;
 }
+const OFFERS = ['dynamic', 'cinema', 'courses'];
 const PAGE = { dealer: 'shops', range: 'ranges' };
 
 /** The list of all dealers or all ranges, by canton. */
@@ -17,6 +18,8 @@ export function Places({ kind, list }) {
   const real = list.filter((p) => p.kind === kind && !p.example);
   const groups = Object.entries(Object.groupBy(real, (p) => p.canton || '')).sort(([a], [b]) => (a === '') - (b === '') || (canton(a, t.lang) ?? '').localeCompare(canton(b, t.lang) ?? '', t.lang));
   const word = kind === 'dealer' ? 'shops' : 'ranges';
+  const having = (test) => real.filter(test).length;
+  const distances = [...new Set(real.flatMap((p) => p.dist))].sort((a, b) => a - b);
   return (
     <Shell>
       <main class="wrap searchpage places">
@@ -28,15 +31,24 @@ export function Places({ kind, list }) {
             <form class="filters" data-places>
               <label class="big"><span>{t('placeSearch')}</span><input type="search" name="q" autocomplete="off" /></label>
               <label><span>{t('canton')}</span><select name="canton"><option value="">{t('all')}</option>{groups.map(([c]) => <option value={c || '-'}>{canton(c, t.lang) ?? t('noCanton')}</option>)}</select></label>
+              {distances.length > 0 && <label><span>{t('distance')}</span><select name="dist"><option value="">{t('all')}</option>{distances.map((d) => <option value={d}>{d} m ({having((p) => p.dist.includes(d))})</option>)}</select></label>}
+              {kind === 'range' && (
+                <fieldset><legend>{t('offerHead')}</legend>
+                  {OFFERS.map((o) => <label><input type="checkbox" name="offer" value={o} /><span>{t(`of_${o}`)} <small>{having((p) => p.offers?.includes(o))}</small></span></label>)}
+                  <label><input type="checkbox" name="offer" value="indoor" /><span>{t('indoorYes')} <small>{having((p) => p.indoor === 'yes')}</small></span></label>
+                </fieldset>
+              )}
             </form>
+            {kind === 'range' && <p class="quiet filternote">{t('offerNote')}</p>}
+            {kind === 'range' && <p class="shown" role="status" data-shown={t('rangesShown', { n: '#' })}>{t('rangesShown', { n: t.number(real.length) })}</p>}
             <p data-none hidden>{t('placeNone')}</p>
             {groups.map(([c, own]) => (
               <section data-canton={c || '-'}>
                 <h2>{canton(c, t.lang) ?? t('noCanton')}</h2>
                 <ul class="placelist">
                   {own.toSorted((a, b) => !!partnerOf(b) - !!partnerOf(a)).map((p) => (
-                    <li data-text={`${p.name} ${p.zip} ${p.city}`.toLowerCase()}>
-                      <a href={partnerOf(p) ? links.partner(partnerOf(p).id) : links.place(kind, p.id)}><b>{p.name}{partnerOf(p) && <em>{t('dlPartner')}</em>}</b><span>{[p.zip, p.city].filter(Boolean).join(' ')}{p.dist.length > 0 && ` · ${p.dist.join(', ')} m`}</span></a>
+                    <li data-text={`${p.name} ${p.zip} ${p.city}`.toLowerCase()} data-dist={p.dist.length > 0 ? p.dist.join(' ') : undefined} data-offers={[...(p.offers ?? []), p.indoor === 'yes' && 'indoor'].filter(Boolean).join(' ') || undefined}>
+                      <a href={partnerOf(p) ? links.partner(partnerOf(p).id) : links.place(kind, p.id)}><b>{p.name}{partnerOf(p) && <em>{t('dlPartner')}</em>}</b><span>{[p.zip, p.city].filter(Boolean).join(' ')}{p.dist.length > 0 && ` · ${p.dist.join(', ')} m`}</span>{p.offers && <span class="tags">{OFFERS.filter((o) => p.offers.includes(o)).map((o) => <i>{t(`of_${o}`)}</i>)}</span>}</a>
                     </li>
                   ))}
                 </ul>
@@ -66,6 +78,7 @@ export function Place({ p }) {
     [t(shop ? 'hours' : 'shootHours'), (p.hours || p.note) && <>{p.hours && readHours(p.hours, t.lang).map((h) => <>{h}<br /></>)}{p.note && t(p.note)}</>],
     [t('distances'), p.dist?.length > 0 && `${p.dist.join(', ')} m`],
     [t('disciplines'), p.disc?.map((w) => t(`w_${w}`)).join(', ')],
+    [t('offerHead'), p.offers?.map((o) => t(`of_${o}`)).join(', ')],
     [t('indoor'), p.indoor && t(p.indoor === 'yes' ? 'indoorYes' : 'indoorNo')],
     [t('operator'), p.operator],
     [t('services'), services.join(', ')],

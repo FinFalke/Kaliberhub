@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import '../src/styles.css';
 import { Accessories } from '../src/components/Accessories.jsx';
 import { AccountPanel } from '../src/components/Account.jsx';
+import { Blog } from '../src/components/Blog.jsx';
 import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
 import { Home } from '../src/components/Home.jsx';
@@ -14,6 +15,7 @@ import { SearchPanel } from '../src/components/Search.jsx';
 import { Partner } from '../src/components/Partner.jsx';
 import { Place, Places } from '../src/components/Places.jsx';
 import { Imprint, Law, NotFound, Privacy, SearchPage, Sources } from '../src/components/Texts.jsx';
+import { ARTICLES } from '../src/lib/blog.js';
 import { startBooking } from '../src/lib/booking.js';
 import { openBrands, startCarousels } from '../src/lib/carousel.js';
 import { PRODUCTS, productBrands, productId } from '../src/lib/accessories.js';
@@ -21,6 +23,7 @@ import stats from '../src/data/stats.json';
 import { startContact } from '../src/lib/contact.js';
 import { EXAMPLES } from '../src/lib/places.js';
 import { PARTNERS } from '../src/lib/partners.js';
+import { startMenu } from '../src/lib/menu-ui.js';
 import { startPlaces } from '../src/lib/places-ui.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 import { lawExamples, makerId, makerOf, overview, popularBrands, popularModels } from '../src/lib/popular.js';
@@ -31,7 +34,7 @@ const CHUNKS = 6;
 const chunkOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CHUNKS;
 const json = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 const KIND = { dealer: 'geschaeft', range: 'stand' };
-const links = { product: (cat, id) => `#produkt-${id}`, productBrand: (name) => `#zubehoer-marke-${makerId(name)}`, accessories: (cat) => `#zubehoer-${cat}`, asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', maker: (name) => `#hersteller-${makerId(name)}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
+const links = { article: (id) => `#blog-${id}`, product: (cat, id) => `#produkt-${id}`, productBrand: (name) => `#zubehoer-marke-${makerId(name)}`, accessories: (cat) => `#zubehoer-${cat}`, asset: (p) => `./${p.replace('-klein', '')}`, booking: () => '#buchen', brands: () => '#hersteller', maker: (name) => `#hersteller-${makerId(name)}`, page: (n) => `#${PAGES[n] || 'start'}`, model: (id) => `#waffe-${id}`, search: () => '#suche', partner: (id, sub) => `#partner-${id}${sub ? `-${sub}` : ''}`, place: (kind, id) => `#${KIND[kind]}-${id}` };
 const stored = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 
 let filters = { ...EMPTY };
@@ -82,6 +85,8 @@ function App() {
   } else if (hash.startsWith('produkt-')) view = <Accessories product={PRODUCTS.find((p) => productId(p) === hash.slice(8))} />;
   else if (hash.startsWith('zubehoer-marke-')) view = <Accessories brand={productBrands.find((b) => makerId(b.name) === hash.slice(15))} />;
   else if (/^zubehoer(-|$)/.test(hash)) view = <Accessories cat={hash.slice(9)} />;
+  else if (hash === 'blog') view = <Blog />;
+  else if (hash.startsWith('blog-')) { const article = ARTICLES.find((a) => a.id === hash.slice(5)); view = article ? <Blog article={article} /> : <NotFound />; }
   else if (hash === 'haendler') view = <Dealers />;
   else if (hash.startsWith('hersteller-')) {
     const name = stats.brandList.find((b) => makerId(b) === hash.slice(11));
@@ -101,6 +106,7 @@ function App() {
 }
 startContact(null);
 startPlaces();
+startMenu();
 startCarousels();
 startBooking();
 render(<App />, document.getElementById('app'));

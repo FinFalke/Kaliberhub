@@ -17,6 +17,10 @@ export function SearchLink({ filters, children, ...rest }) {
   return <a href={links.search(filters)} data-filters={JSON.stringify(filters)} {...rest}>{children}</a>;
 }
 
+/** In the header where there is room, otherwise in the menu; MORE is always in the menu. */
+const MAIN = [['models', 'navModels'], ['accessories', 'navAcc'], ['shops', 'navShops'], ['ranges', 'navRanges']];
+const MORE = [['blog', 'navBlog'], ['law', 'navLaw'], ['dealers', 'navDealers']];
+
 export function Shell({ children, wideHeaderSearch = true }) {
   const { t, links, langLinks } = useSite();
   return (
@@ -26,12 +30,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
         <div class="wrap">
           <a class="brand" href={links.page('home')}><Logo /><span>KaliberHub</span></a>
           <nav aria-label={t('menu')}>
-            <a href={links.page('models')}>{t('navModels')}</a>
-            <a href={links.page('accessories')}>{t('navAcc')}</a>
-            <a href={links.page('law')}>{t('navLaw')}</a>
-            <a href={links.page('shops')}>{t('navShops')}</a>
-            <a href={links.page('ranges')}>{t('navRanges')}</a>
-            <a href={links.page('dealers')}>{t('navDealers')}</a>
+            {MAIN.map(([page, word]) => <a href={links.page(page)}>{t(word)}</a>)}
           </nav>
           {wideHeaderSearch && (
             <form class="mini" role="search" action={links.page('search')} data-search>
@@ -42,6 +41,13 @@ export function Shell({ children, wideHeaderSearch = true }) {
           <div class="langs" role="group" aria-label={t('language')}>
             {LANGS.map((l) => <a href={langLinks[l]} data-lang={l} hreflang={l} lang={l} aria-current={l === t.lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}
           </div>
+          <details class="burger" data-menu>
+            <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg><span>{t('menuButton')}</span></summary>
+            <div>
+              {MAIN.map(([page, word]) => <a class="main" href={links.page(page)}>{t(word)}</a>)}
+              {MORE.map(([page, word]) => <a href={links.page(page)}>{t(word)}</a>)}
+            </div>
+          </details>
         </div>
       </header>
       {children}
@@ -55,6 +61,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
             <a href={links.page('ranges')}>{t('navRanges')}</a>
           </nav>
           <nav aria-label={t('footKnow')}><b>{t('footKnow')}</b>
+            <a href={links.page('blog')}>{t('navBlog')}</a>
             <a href={links.page('law')}>{t('lawMore')}</a>
             <a href={links.page('sources')}>{t('footSources')}</a>
           </nav>

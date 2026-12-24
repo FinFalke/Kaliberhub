@@ -5,16 +5,22 @@ export function startPlaces() {
     if (!form) return;
     const q = form.elements.q.value.trim().toLowerCase();
     const canton = form.elements.canton.value;
+    const dist = form.elements.dist?.value;
+    const offers = [...form.querySelectorAll('[name=offer]:checked')].map((box) => box.value);
+    const has = (list, value) => (list ?? '').split(' ').includes(value);
     let shown = 0;
     for (const group of document.querySelectorAll('[data-canton]')) {
       let any = 0;
       for (const item of group.querySelectorAll('[data-text]')) {
-        item.hidden = (canton && group.dataset.canton !== canton) || !item.dataset.text.includes(q);
+        item.hidden = (canton && group.dataset.canton !== canton) || !item.dataset.text.includes(q)
+          || (dist && !has(item.dataset.dist, dist)) || !offers.every((o) => has(item.dataset.offers, o));
         if (!item.hidden) any += 1;
       }
       group.hidden = !any;
       shown += any;
     }
+    const count = document.querySelector('[data-shown]');
+    if (count) count.textContent = count.dataset.shown.replace('#', shown.toLocaleString('de-CH'));
     document.querySelector('[data-none]').hidden = shown > 0;
   });
   document.addEventListener('submit', (e) => { if (e.target.matches('[data-places]')) e.preventDefault(); });

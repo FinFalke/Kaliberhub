@@ -6,6 +6,7 @@ from pathlib import Path
 root = Path(__file__).parent.parent; src = Path(sys.argv[1]); totals = {}
 CANTONS = set('AG AI AR BE BL BS FR GE GL GR JU LU NE NW OW SG SH SO SZ TG TI UR VD VS ZG ZH'.split())
 WORDS = set('gunsmith hunting sport auction reloading rifle pistol smallbore clay'.split())  # translated in i18n.js as w_...
+OFFERS = {'cinema', 'dynamic', 'courses'}  # only what a range states itself; translated in i18n.js as of_...
 split = lambda s: [x.strip() for x in (s or '').split('|') if x.strip()]
 web = lambda s: s if re.match(r'https?://[^\s/]+\.[^\s]+$', s or '') else ''
 # Notes in the dealer list and their text keys in src/lib/i18n.js
@@ -23,9 +24,10 @@ for kind, file in (('dealer', 'dealers.csv'), ('range', 'ranges.csv')):
         if canton and canton not in CANTONS: print('skipped, not a Swiss canton:', r['id'], canton); continue
         p = dict(id=r['id'], kind=kind, name=r['name'], street=r['street'], zip=r['zip'], city=r['city'], canton=canton, lat=r['lat'], lon=r['lon'], website=web(r['website']), phone=r['phone'], email=r.get('email', ''),
                  hours=r['opening_hours'], source=r['source'], sourceUrl=web(r['source_url']), date=r['source_date'], licence=r['licence'], dist=[int(float(d)) for d in split(r.get('distances_m'))],
-                 disc=split(r.get('disciplines')), indoor=r.get('indoor', '').lower(), operator=r.get('operator', ''), services=split(r.get('services')))
+                 disc=split(r.get('disciplines')), offers=split(r.get('offers')), indoor=r.get('indoor', '').lower(), operator=r.get('operator', ''), services=split(r.get('services')))
         if r.get('name_generated') == 'yes': p['placeOnly'] = True
         if r.get('address_note'): p['note'] = NOTES[r['address_note']]  # a new note needs a text in i18n.js
+        assert set(p['offers']) <= OFFERS, r['id']
         assert set(p['disc'] + p['services']) <= WORDS, r['id']
         p = {k: v for k, v in p.items() if v or k in ('dist', 'city', 'canton')}
         out.append(p)

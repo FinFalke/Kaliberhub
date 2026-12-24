@@ -18,5 +18,8 @@ const url = (l) => new URL((l === 'de' ? '/' : `/${l}/`) + path, Astro.site).hre
 {LANGS.map((l) => <link rel="alternate" hreflang={`${l}-CH`} href={url(l)} />)}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
-<body><slot /></body>
+<body><slot /><script>
+  import { startMenu } from '../lib/menu-ui.js';
+  startMenu();
+</script></body>
 </html>

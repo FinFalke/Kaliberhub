@@ -1,0 +1,13 @@
+---
+import Page from '../../../components/Page.jsx';
+import Base from '../../../layouts/Base.astro';
+import { ARTICLES } from '../../../lib/blog.js';
+import { langPaths } from '../../../lib/data.js';
+import { LANGS } from '../../../lib/i18n.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) => ARTICLES.map((article) => ({ params: { ...params, id: article.id }, props: { article } })));
+const { lang = 'de' } = Astro.params;
+const { article } = Astro.props;
+const i = LANGS.indexOf(lang);
+const path = `blog/${article.id}/`;
+---
+<Base lang={lang} path={path} title={`${article.title[i]} | KaliberHub`} description={article.teaser[i]}><Page view="Blog" lang={lang} path={path} article={article} /></Base>
