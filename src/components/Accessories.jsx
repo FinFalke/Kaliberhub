@@ -25,7 +25,7 @@ function Product({ p }) {
 /** Tiles of all accessory categories; also on the homepage. */
 export function AccessoryTiles() {
   const { t, links } = useSite();
-  return <div class="kinds">{CATEGORIES.map((c) => <a href={links.accessories(c)}><img class="photo" src={links.asset(picture(c))} alt="" loading="lazy" /><span><b>{t(`acc_${c}`)}</b><small class="spec">{t('accCount', { n: productsOf(c).length })}</small></span></a>)}</div>;
+  return <div class="kinds three">{CATEGORIES.map((c) => <a href={links.accessories(c)}><img class="photo" src={links.asset(picture(c))} alt="" loading="lazy" /><span><b>{t(`acc_${c}`)}</b><small class="spec">{t('accCount', { n: productsOf(c).length })}</small></span></a>)}</div>;
 }
 
 const Notes = () => {
@@ -43,7 +43,7 @@ function ProductPage({ p }) {
   const { t, links } = useSite();
   const image = categoryPhoto(p.symbol === SYMBOL[p.cat] ? p.cat : p.symbol, `zubehoer/${p.symbol}.svg`);
   const others = productsOf(p.cat).filter((o) => o !== p).slice(0, 4);
-  const shop = SHOPS[p.shop].name;
+  const { name: shop, pays = true } = SHOPS[p.shop];
   return (
     <Shell>
       <main class="wrap searchpage acc">
@@ -55,7 +55,7 @@ function ProductPage({ p }) {
             <h1 lang={t.lang === 'de' ? undefined : 'de'}>{p.name}</h1>
             <p class="lead">{p.fact[LANGS.indexOf(t.lang)]}</p>
             <p class="price">{p.price ? chf(p.price) : t('accNoPrice')}</p>
-            <p class="actions"><a class="dark" href={shopLink(p)} rel="sponsored">{t('accBuy', { s: shop })}<span class="sr"> ({t('accNew')})</span></a><small class="ad">{t('accAd')}</small></p>
+            <p class="actions"><a class="dark" href={shopLink(p)} rel={pays ? 'sponsored' : undefined}>{t('accBuy', { s: shop })}<span class="sr"> ({t('accNew')})</span></a>{pays && <small class="ad">{t('accAd')}</small>}</p>
             <dl>
               {p.brand && <><dt>{t('brand')}</dt><dd>{p.brand}</dd></>}
               <dt>{t('category')}</dt><dd><a href={links.accessories(p.cat)}>{t(`acc_${p.cat}`)}</a></dd>
@@ -93,7 +93,7 @@ export function Accessories({ cat, brand, product }) {
         <p class="lead">{t('accLead')}</p>
         <section><AccessoryTiles /></section>
         <section><h2>{t('accBrands')}</h2><div class="brandlist">{productBrands.map((b) => <a href={links.productBrand(b.name)}><b>{b.name}</b><small>{t(b.list.length === 1 ? 'accCount1' : 'accCount', { n: b.list.length })}</small></a>)}</div></section>
-        <section><h2>{t('accPicks')}</h2><div class="grid">{CATEGORIES.map((c) => <Product p={PRODUCTS.find((p) => p.cat === c)} />)}</div></section>
+        <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={PRODUCTS.find((p) => p.cat === c)} />)}</div></section>
         <Notes />
       </main>
     </Shell>
@@ -104,6 +104,7 @@ export function Accessories({ cat, brand, product }) {
         <Crumbs end={t(`acc_${cat}`)} />
         <div class="acchead"><div><h1>{t(`acc_${cat}`)}</h1><p class="lead">{t(`accText_${cat}`)}</p></div><img src={links.asset(picture(cat))} alt="" /></div>
         {cat === 'visiere' && <p class="note">{t('accLaser')} <a href={LEAFLET}>{t('accLeaflet')}</a></p>}
+        {cat === 'trockentraining' && <p class="note">{t('accDryLaser')}</p>}
         <nav class="chips" aria-label={t('navAcc')}>{CATEGORIES.map((c) => <a href={links.accessories(c)} aria-current={c === cat ? 'page' : undefined}>{t(`acc_${c}`)}</a>)}</nav>
         <div class="grid">{productsOf(cat).map((p) => <Product p={p} />)}</div>
         <Notes />

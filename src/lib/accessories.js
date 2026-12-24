@@ -3,20 +3,26 @@ import { makerId } from './popular.js';
 /**
  * Accessories: links to the products of other shops, for which we can get a commission.
  * Leave out laser and night-vision sights and silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
+ * Laser cartridges and laser pistols for dry-fire training stay out until a weapons office confirms that they are not laser sights.
+ * Replicas that can be mistaken for a real gun count as weapons: leave out training pistols too (Mantis Titan X, GAIM Training Handgun).
  * No shop pictures or logos before the shop's programme has accepted us; until then we draw our own symbols.
  */
-export const CATEGORIES = ['gehoerschutz', 'visiere', 'waffenpflege', 'taschen', 'holster', 'feldstecher', 'kleidung', 'schutzbrillen'];
-export const SYMBOL = { gehoerschutz: 'gehoerschutz', visiere: 'rotpunkt', waffenpflege: 'putzset', taschen: 'futteral', holster: 'holster', feldstecher: 'feldstecher', kleidung: 'jacke', schutzbrillen: 'brille' };
+export const CATEGORIES = ['gehoerschutz', 'visiere', 'waffenpflege', 'taschen', 'holster', 'feldstecher', 'kleidung', 'schutzbrillen', 'trockentraining'];
+export const SYMBOL = { gehoerschutz: 'gehoerschutz', visiere: 'rotpunkt', waffenpflege: 'putzset', taschen: 'futteral', holster: 'holster', feldstecher: 'feldstecher', kleidung: 'jacke', schutzbrillen: 'brille', trockentraining: 'sensor' };
 
 /**
  * `prefix` is the start of our commission link; the product's address is added at its end. While it is empty the links work, but pay nothing.
  * Awin: https://www.awin1.com/cread.php?awinmid=126125&awinaffid=<our publisher number>&ued=
  * Adtraction: copy the deep link of the programme from our account, up to and including "url=".
+ * `pays: false`: we know of no commission programme, so the link is not marked as an ad.
  * Order: best commission first (Army Shop 10-15%, Hauptner about 4.5%; read December 2026). The lists below follow it.
  */
 export const SHOPS = {
   army: { name: 'Army Shop', site: 'https://army-shop.ch/', prefix: '' },
   hauptner: { name: 'Hauptner Jagd', site: 'https://hauptner-jagd.ch/', prefix: '' },
+  gaim: { name: 'GAIM', site: 'https://www.gaim.com/', prefix: '' }, // AvantLink, 8% according to affi.io
+  schiesstrainer: { name: 'schiesstrainer.ch', site: 'https://schiesstrainer.ch/', prefix: '', pays: false },
+  mediamarkt: { name: 'MediaMarkt', site: 'https://www.mediamarkt.ch/', prefix: '', pays: false },
 };
 export const shopLink = (p, shops = SHOPS) => {
   const url = shops[p.shop].site + p.path;
@@ -99,6 +105,18 @@ export const PRODUCTS = [
     ['army', 'brille', null, 'Einsatzbrille Mil-Spec Ballistic', 149, 'einsatzbrille-mil-spec-ballistic/', 'Ballistische Einsatzbrille', 'Lunettes balistiques', 'Occhiali balistici', 'Ballistic protective glasses'],
     ['army', 'brille', null, 'Einsatzbrille Tactical Ballistic Edition', 149, 'einsatzbrille-tactical-ballistic-edition/', 'Ballistische Einsatzbrille', 'Lunettes balistiques', 'Occhiali balistici', 'Ballistic protective glasses'],
     ['army', 'brille', 'Revision', 'Sawfly Max Legacy Einsatzbrille', 159, 'revision-sawfly-max-legacy-einsatzbrille/', 'Einsatzbrille', 'Lunettes de protection', 'Occhiali protettivi', 'Protective glasses'],
+  ]),
+  ...list('trockentraining', [
+    ['gaim', 'vr', 'GAIM', 'VR-Set mit DryFireMag für Glock', null, 'products/gaim-x-dryfiremag', 'VR-Training mit der eigenen Glock, für Meta Quest 3 und 3S (Brille nicht dabei). Preis in US-Dollar, Lieferung aus dem Ausland', 'Entraînement VR avec votre propre Glock, pour Meta Quest 3 et 3S (casque non inclus). Prix en dollars, livraison depuis l’étranger', 'Allenamento VR con la propria Glock, per Meta Quest 3 e 3S (visore non incluso). Prezzo in dollari, spedizione dall’estero', 'VR training with your own Glock, for Meta Quest 3 and 3S (headset not included). Price in US dollars, shipped from abroad'],
+    ['mediamarkt', 'vr', 'Meta', 'Quest 3 VR-Brille 512 GB', 561.7, 'de/product/_meta-meta-quest-3-all-in-one-vrmr-headset-2285935.html', 'Läuft ohne Computer', 'Casque VR, fonctionne sans ordinateur', 'Visore VR, funziona senza computer', 'VR headset, works without a computer'],
+    ['schiesstrainer', 'sensor', 'Mantis', 'X2 Trainingssensor', 129, 'en/shop/mantis-x2/', 'Sensor an der Waffe, zeigt Fehler beim Abziehen in der App', 'Capteur fixé à l’arme, montre les erreurs de détente dans l’application', 'Sensore sull’arma, mostra gli errori di scatto nell’app', 'Sensor on the gun, shows trigger mistakes in the app'],
+    ['schiesstrainer', 'sensor', 'Mantis', 'X3 Trainingssensor', 189, 'en/shop/mantis-x3/', 'Sensor an der Waffe, für Trockentraining und scharfen Schuss', 'Capteur fixé à l’arme, pour le tir à sec et le tir réel', 'Sensore sull’arma, per tiro in bianco e a fuoco', 'Sensor on the gun, for dry fire and live fire'],
+    ['schiesstrainer', 'sensor', 'Mantis', 'X10 Elite Trainingssensor', 289, 'en/shop/mantis-x10-elite/', 'Wie X3, misst zusätzlich den Rückstoss', 'Comme le X3, analyse aussi le recul', 'Come X3, analizza anche il rinculo', 'Like the X3, also analyses recoil'],
+    ['schiesstrainer', 'magazin', 'DryFireMag', 'Übungsmagazin für Glock', 165, 'shop/dryfiremag-glock/', 'Abziehen, ohne jedes Mal den Verschluss zu repetieren. Für viele Glock-Modelle, nicht 10 mm und .45 ACP', 'Chargeur d’exercice : presser la détente sans réarmer. Pour de nombreux Glock, sauf 10 mm et .45 ACP', 'Caricatore da esercizio: scattare senza riarmare. Per molte Glock, non 10 mm e .45 ACP', 'Training magazine: pull the trigger without racking. For many Glock models, not 10 mm or .45 ACP'],
+    ['schiesstrainer', 'magazin', 'DryFireMag', 'Übungsmagazin für SIG P320', 165, 'shop/dryfiremag-p320/', 'Abziehen, ohne jedes Mal den Verschluss zu repetieren. Für die P320 in 9 mm', 'Chargeur d’exercice : presser la détente sans réarmer. Pour le P320 en 9 mm', 'Caricatore da esercizio: scattare senza riarmare. Per la P320 in 9 mm', 'Training magazine: pull the trigger without racking. For the P320 in 9 mm'],
+    ['schiesstrainer', 'patrone', null, '9 mm Manipulationspatronen (5 Stück)', 9, 'shop/9mm-manipulationspatronen/', 'Übungspatronen aus Kunststoff, ohne Pulver', 'Cartouches d’exercice en plastique, sans poudre', 'Cartucce da esercizio in plastica, senza polvere', 'Plastic dummy rounds without powder'],
+    ['schiesstrainer', 'patrone', 'Pink Rhino', '.223 Rem Manipulationspatrone', 19, 'shop/pink-rhino-223-rem-manipulationspatrone/', '2 Übungspatronen aus Aluminium, auch für das Stgw 90', '2 cartouches d’exercice en aluminium, aussi pour le F ass 90', '2 cartucce da esercizio in alluminio, anche per il Fass 90', '2 aluminium dummy rounds, also for the Stgw 90'],
+    ['schiesstrainer', 'abzug', 'SIRT', 'TruBreak Abzugstrainer', 89, 'shop/trubreak/', 'Mechanischer Abzugstrainer, ohne Waffe und ohne App', 'Entraîneur de détente mécanique, sans arme ni application', 'Attrezzo meccanico per lo scatto, senza arma né app', 'Mechanical trigger trainer, needs no gun and no app'],
   ]),
 ];
 export const productsOf = (cat) => PRODUCTS.filter((p) => p.cat === cat);

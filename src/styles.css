@@ -363,6 +363,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; } legend { font-weight: 600;
 
 /* Accessories */
 .acchead { display: flex; justify-content: space-between; align-items: center; gap: 32px; } .acchead > img { width: 190px; height: 120px; object-fit: contain; flex: none; }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 720px) { .three { grid-template-columns: minmax(0, 1fr); } .kinds.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kinds.three > :last-child { grid-column: 1 / -1; } }
 .product.noimage .body { padding: 18px; } @media (max-width: 720px) { .acchead > img { display: none; } }
 .acc section { margin-top: 28px; } .acc section + section { margin-top: 44px; } .acc .note { margin-top: 16px; max-width: 90ch; } .acc .chips { margin: 20px 0; }
 .brandlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .brandlist a { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--ink); text-decoration: none; } .brandlist a:hover { border-color: var(--ink); } .brandlist small { color: var(--quiet); font-size: 13px; }

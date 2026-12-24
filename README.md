@@ -35,6 +35,7 @@ Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 When a shop's programme has accepted us, put our commission link into its `prefix` there: all its links change at once. Until then the links work but pay nothing.
 Prices are typed in by hand: check them and `PRICES_READ` together, or replace the list with the shop's product feed once we are accepted. Shop pictures may be used only from that feed.
 Never add laser or night-vision sights or silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
+Dry-fire training: laser cartridges and laser pistols stay out until a weapons office confirms their status, and so do training pistols that look like a real gun. Shops with `pays: false` have no commission programme we know of, so their links are not marked as ads.
 
 ## Premium partner pages
 `/partner/<id>/` with `stand/` and, if the partner has them, `kurse/`, `waffen/` and `gutscheine/`. The partners are listed in `src/lib/partners.js`; their texts are in `src/data/partners/`, their pictures in `public/partner/<id>/`.
