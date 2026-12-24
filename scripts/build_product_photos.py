@@ -1,4 +1,4 @@
-"""Makes the photos of the accessory product pages in public/zubehoer (and public/kategorien/taschen.webp).
+"""Makes the photos of the accessory product pages in public/zubehoer (and two in public/kategorien).
 Usage: python3 scripts/build_product_photos.py <empty folder for the downloads>
 Source: Amazon Berkeley Objects (https://amazon-berkeley-objects.s3.amazonaws.com/index.html), images (c) Amazon.com, CC BY 4.0;
 credited on the sources page. The photos show similar things, not the products themselves. Look at every picture afterwards."""
@@ -38,6 +38,8 @@ PHOTOS = {
     'feldstecher-schwarz': '43/43f97da3.jpg',
     'feldstecher-breit': '46/462b1c4c.jpg',
     'feldstecher-kompakt': '44/44f1ac54.jpg',
+    'trockentraining': 'c2/c29e3a5b.jpg',
+    'vr-brille': 'e9/e99d611b.jpg',
 }
 
 for name, path in PHOTOS.items():
@@ -48,6 +50,7 @@ for name, path in PHOTOS.items():
     img.thumbnail((1400, 1400))
     a = np.asarray(img).copy()
     if name == 'feldstecher-kompakt': a = a[:648, 300:780]
+    if name == 'trockentraining': a[710:, 886:] = 255  # without the charger
     if name == 'fleecejacke':
         a[470:508, 826:887] = a[512:550, 826:887]  # paint over the logo on the sleeve
         a = a[int(a.shape[0] * .105):int(a.shape[0] * .86)]
@@ -69,5 +72,5 @@ for name, path in PHOTOS.items():
     ys, xs = np.flatnonzero(mask.sum(1) > 2), np.flatnonzero(mask.sum(0) > 2)
     img = Image.fromarray(a[max(ys[0] - 6, 0):ys[-1] + 7, max(xs[0] - 6, 0):xs[-1] + 7])
     img.thumbnail((800, 800), Image.LANCZOS)
-    img.save(PUBLIC / ('kategorien' if name == 'taschen' else 'zubehoer') / f'{name}.webp', quality=84)
+    img.save(PUBLIC / ('kategorien' if name in ('taschen', 'trockentraining') else 'zubehoer') / f'{name}.webp', quality=84)
     print(name, img.size)

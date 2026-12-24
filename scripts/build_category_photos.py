@@ -1,6 +1,6 @@
 """Makes the category photos in public/kategorien: each one cut out, on pure white, trimmed.
 Usage: python3 scripts/build_category_photos.py <folder with the downloaded Wikimedia Commons pictures> [categories]
-Needs: pip install "rembg[cpu]". 'taschen' comes from build_product_photos.py. Credits are in src/data/category-photos.json. Look at every picture afterwards."""
+Needs: pip install "rembg[cpu]". 'taschen' and 'trockentraining' come from build_product_photos.py. Credits are in src/data/category-photos.json. Look at every picture afterwards."""
 import sys
 from pathlib import Path
 import numpy as np

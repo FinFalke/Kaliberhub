@@ -64,5 +64,12 @@
   "source": "https://commons.wikimedia.org/wiki/File:Safety_Glasses.jpg",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "trockentraining": {
+  "author": "Amazon.com",
+  "source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "site": "Amazon Berkeley Objects",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
  }
 }
