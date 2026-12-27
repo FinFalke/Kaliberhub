@@ -54,7 +54,7 @@ Texts: `src/lib/i18n.js`. Colours and layout: `src/styles.css`. Pages: `src/comp
   Leave the `volume_*` columns out of `sources/permits.csv` too.
 
 ## Pictures
-`build_images.py` makes the web sizes, `cut_photos.py` puts every gun on the same white background, `build_hero.py` puts real photos of the K31, Stgw 57 and Stgw 90 into the AI display case.
+`build_images.py` makes the web sizes, `cut_photos.py` puts every gun on the same white background, `build_hero.py` puts real photos of three rifles and three pistols, with their names on brass plates, into the AI display case.
 Run them in this order. The display case is under CC BY-SA 3.0 because two of its photos are.
 
 ## Launch on kaliberhub.ch

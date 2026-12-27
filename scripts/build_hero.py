@@ -1,16 +1,22 @@
-"""Puts real photos of the K31, Stgw 57 and Stgw 90 into the display case on the homepage.
-Usage: python3 scripts/build_hero.py <vitrine-ki.png from build_images.py> <folder with the photos> <output folder>   (needs opencv-python-headless)"""
+"""Puts real photos of three rifles and three pistols into the display case on the homepage, each with its name on a brass plate.
+Usage: python3 scripts/build_hero.py <vitrine-ki.png from build_images.py> <folder with the photos> <output folder>   (needs opencv-python-headless and Pillow)"""
 import sys
 from pathlib import Path
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
+root = Path(__file__).parent.parent
 case, photos, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-FIELD = (74, 62, 958, 690)  # the part of the felt that holds the rifles: left, top, right, bottom
+FIELD = (74, 62, 1184, 690)  # the part of the felt that holds the guns: left, top, right, bottom
 # photo, left edge, middle height and width of the rifle in the case, brightness
 RIFLES = [('Schmidt-Rubin K31.jpg', 84, 158, 860, 1.0), ('SIG SG 510.jpg', 84, 352, 862, 1.12), ('SIG SG 550.jpg', 84, 572, 862, 1.12)]
-PLATES = [(486, 198, 574, 226), (486, 434, 574, 462), (560, 652, 646, 680)]  # the brass plates in the AI picture
-PLATE_AT = [(486, 232), (640, 440), (600, 656)]
+# photo in public/fotos (already on white), left edge, top and width of the pistol, brightness, strength of its colours
+PISTOLS = [('sig-p210', 976, 90, 190, 1.12, 1), ('sig-p220', 980, 286, 188, 1.12, 1), ('glock-17', 980, 488, 188, 1.0, .25)]
+# name, left edge, top, width and height of its brass plate
+PLATES = [('Karabiner 31', 440, 188, 196, 42), ('Stgw 57', 610, 350, 146, 42), ('Stgw 90', 590, 600, 146, 42),
+          ('SIG P210', 962, 182, 128, 36), ('SIG P220', 962, 386, 128, 36), ('Glock 17', 962, 588, 128, 36)]
+FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
 
 def cut_out(path):
     """The rifle without its light background, as colours and opacity from 0 to 1."""
@@ -42,8 +48,38 @@ def cut_out(path):
     box = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     return img[box], alpha[box]
 
+def from_white(path):
+    """The gun of a photo that already stands on white; the white inside the trigger guard goes too."""
+    img = cv2.imread(str(path))
+    light = ((img.min(-1) > 205) & (np.ptp(img, -1) < 30)).astype(np.uint8)
+    n, label, stats, _ = cv2.connectedComponentsWithStats(light)
+    empty = np.isin(label, [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] > 1500]).astype(np.uint8)
+    solid = cv2.erode(1 - empty, np.ones((5, 5), np.uint8))
+    return img, cv2.GaussianBlur(solid.astype(np.float32), (0, 0), 1.2)
+
+def brass_plate(text, width, height, scale=4):
+    """A brushed brass plate with two screws and the engraved name, as colours and opacity."""
+    w, h = width * scale, height * scale
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    shine = 1 + .10 * np.cos((x / w - .3) * 5) - .12 * (y / h - .5)
+    brushed = cv2.GaussianBlur(np.random.default_rng(2).normal(size=(h, w)).astype(np.float32), (0, 0), sigmaX=40, sigmaY=1)
+    face = np.array([172, 138, 74], np.float32) * (shine + brushed / brushed.std() * .018)[..., None]
+    edge = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) < 1.3 * scale
+    face[edge & (x / w + y / h < 1)] *= 1.22
+    face[edge & (x / w + y / h >= 1)] *= .68
+    plate = Image.fromarray(np.clip(face, 0, 255).astype(np.uint8))
+    draw = ImageDraw.Draw(plate)
+    for cx in (7 * scale, w - 7 * scale):
+        r = 2.2 * scale
+        draw.ellipse((cx - r, h / 2 - r, cx + r, h / 2 + r), fill=(120, 92, 44), outline=(92, 68, 30), width=scale // 2)
+    size = h
+    while draw.textlength(text, font=(font := ImageFont.truetype(FONT, size))) > w - 26 * scale or size > h * .68: size -= 1
+    draw.text((w / 2 + scale * .5, h / 2 + scale * .6), text, font=font, fill=(214, 184, 120), anchor='mm')
+    draw.text((w / 2, h / 2), text, font=font, fill=(38, 25, 10), anchor='mm')
+    small = np.asarray(plate.resize((width, height), Image.LANCZOS))[..., ::-1].astype(np.float32)
+    return small, np.ones((height, width), np.float32)
+
 pic = cv2.imread(str(case))
-plates = [pic[t:b, l:r].copy() for l, t, r, b in PLATES]
 # Empty felt: the light falls smoothly, so it is rebuilt from the clean felt around the rifles, with grain copied from there.
 l, t, r, b = FIELD
 hsv = cv2.cvtColor(pic, cv2.COLOR_BGR2HSV)
@@ -81,9 +117,15 @@ for name, left, middle, width, light in RIFLES:
     alpha = cv2.resize(alpha, (width, height), interpolation=cv2.INTER_AREA)
     img = np.clip(img * light * np.array([.93, .99, 1.04]), 0, 255)  # warm light of the case
     pic = place(img, alpha, left, middle - height // 2, .55, 7, (8, 4))
-for plate, (left, top) in zip(plates, PLATE_AT):
-    inner = plate[4:-4, 5:-5].astype(np.float32)
-    pic = place(inner, np.ones(inner.shape[:2], np.float32), left + 5, top + 4, .4, 3, (2, 1))
+for name, left, top, width, light, colour in PISTOLS:
+    img, alpha = from_white(root / f'public/fotos/{name}.webp')
+    size = (width, round(img.shape[0] * width / img.shape[1]))
+    img = cv2.resize(img, size, interpolation=cv2.INTER_AREA).astype(np.float32)
+    img = img.mean(-1, keepdims=True) * (1 - colour) + img * colour
+    img = np.clip(img * light * np.array([.93, .99, 1.04]) + 6, 0, 255)
+    pic = place(img, cv2.resize(alpha, size, interpolation=cv2.INTER_AREA), left, top, .55, 7, (8, 4))
+for text, left, top, width, height in PLATES:
+    pic = place(*brass_plate(text, width, height), left, top, .45, 3, (3, 2))
 pic = np.clip(pic, 0, 255).astype(np.uint8)
 cv2.imwrite(str(out / 'vitrine.webp'), pic, [cv2.IMWRITE_WEBP_QUALITY, 84])
 small = cv2.resize(pic, (1000, round(1000 * pic.shape[0] / pic.shape[1])), interpolation=cv2.INTER_AREA)

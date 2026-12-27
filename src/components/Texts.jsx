@@ -71,6 +71,9 @@ const CASE_PHOTOS = [
   ['K31', 'XDukez', `${COMMONS}Schmidt_Rubin_K31.jpg`, 'Copyrighted free use'],
   ['Stgw 57', 'Bouterolle', `${COMMONS}F_ass_57.JPG`, ...CC3],
   ['Stgw 90', 'stw, Rama', `${COMMONS}Stgw_90.jpg`, ...CC3],
+  ['SIG P210', 'Askild Antonsen', `${COMMONS}SIG_210-2_%286825677804%29.jpg`, 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'],
+  ['SIG P220', 'Rama', `${COMMONS}SIG220-Morges_two_sides.jpg`, 'CC BY-SA 2.0 fr', 'https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en'],
+  ['Glock 17', 'Tony Webster, LeoPavouk', `${COMMONS}Glock_17_Gen_5_Gun_white_bg_crop.png`, 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'],
 ];
 
 /** `photos`: [{ id, name, photo }] */
