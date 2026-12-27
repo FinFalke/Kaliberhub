@@ -334,6 +334,23 @@ const PHOTO = {
   'streamlight-waffenlampe-tlr-7-hl-x-1100lm': 'fotos/glock-34',
   '9-mm-manipulationspatronen-5-stuck': 'fotos/sig-sauer-p226',
   'dryfiremag-ubungsmagazin-fur-sig-p320': 'fotos/sig-sauer-p320',
+  // From Unsplash and Pexels, credited in src/data/product-photos.json
+  'olight-osight-k': 'zubehoer/olight-osight-k',
+  'olight-osight-c': 'zubehoer/olight-osight-c',
+  'firefield-rapidstrike-1-6x24-sfp-kit': 'zubehoer/firefield-rapidstrike-1-6x24-sfp-kit',
+  'sightmark-taktische-zielfernrohr-montage-30mm': 'zubehoer/sightmark-taktische-zielfernrohr-montage-30mm',
+  'aimpoint-3-fach-booster-3x-p-30mm-flip-und-twistmount': 'zubehoer/aimpoint-3-fach-booster-3x-p-30mm-flip-und-twistmount',
+  'd-tac-universal-pistolen-holster-mit-clip': 'zubehoer/d-tac-universal-pistolen-holster-mit-clip',
+  'ata-gear-on-duty-pistolen-holster-kydex': 'zubehoer/ata-gear-on-duty-pistolen-holster-kydex',
+  'cytac-universal-pistolenholster-gen2-paddle-rechts': 'zubehoer/cytac-universal-pistolenholster-gen2-paddle-rechts',
+  'cytac-universal-pistolenholster-thumbsmart-paddle-rechts': 'zubehoer/cytac-universal-pistolenholster-thumbsmart-paddle-rechts',
+  'tactical-pistolen-holster-universal': 'zubehoer/tactical-pistolen-holster-universal',
+  'lindnerhof-taktik-single-point-gewehrriemen-lt989': 'zubehoer/lindnerhof-taktik-single-point-gewehrriemen-lt989',
+  'alpen-optics-teton-abbe': 'zubehoer/alpen-optics-teton-abbe',
+  'alpen-optics-chisos-8x32': 'zubehoer/alpen-optics-chisos-8x32',
+  'sig-sauer-canyon-hd': 'zubehoer/sig-sauer-canyon-hd',
+  'alpen-optics-apex-xp-with-lrf-7x24': 'zubehoer/alpen-optics-apex-xp-with-lrf-7x24',
+  'olight-odin': 'zubehoer/olight-odin',
 };
 export const productPhoto = (p) => PHOTO[productId(p)] && `${PHOTO[productId(p)]}.webp`;
 /** The product shown for a category on the overview, where the category's own photo is on its tile. */
