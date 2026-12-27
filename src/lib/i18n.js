@@ -521,6 +521,7 @@ const T = {
   path: ['Pfad', 'Fil d’Ariane', 'Percorso', 'Path'],
   symbolNote: ['Symbolbild, zeigt nicht dieses Modell', 'Image symbolique, ne montre pas ce modèle', 'Immagine simbolica, non mostra questo modello', 'Illustration, does not show this model'],
   photo: ['Foto', 'Photo', 'Foto', 'Photo'],
+  photoPermission: ['mit Genehmigung verwendet', 'utilisée avec autorisation', 'usata con autorizzazione', 'used with permission'],
   resized: ['Hintergrund entfernt, verkleinert', 'arrière-plan supprimé, réduite', 'sfondo rimosso, ridotta', 'background removed, resized'],
   cropped: ['zugeschnitten', 'recadrée', 'ritagliata', 'cropped'],
   via: ['via Wikimedia Commons', 'via Wikimedia Commons', 'via Wikimedia Commons', 'via Wikimedia Commons'],

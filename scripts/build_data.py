@@ -29,7 +29,7 @@ PHOTO_ID = {'SIG P220': 'sig-sauer-p220', 'AK-47 / AKM': 'ak-47', 'AR-15': 'ar-1
   'SIG MCX': 'sig-sauer-mcx', 'B&T APC9': 'brugger-and-thomet-apc9', 'Smith & Wesson 686': 'smith-and-wesson-model-686', 'Mauser K98k': 'karabiner-98k',
   'CZ BREN 2': 'cz-806-bren-2', 'Springfield Hellcat': 'springfield-armory-hellcat', 'Mauser 98': 'gewehr-98', 'Schmidt-Rubin K31': 'k31',
   'Luger P08': 'luger-pistol', 'SIG 556': 'sig556', 'Heckler & Koch USP': 'h-and-k-usp', 'Steyr SSG 69': 'ssg-69', 'Browning BAR (hunting)': 'browning-bar',
-  'SIG SG 550 (Stgw 90)': 'sig-sg-550', 'SIG SG 510 (Stgw 57)': 'sig-sg-510'}
+  'SIG SG 550 (Stgw 90)': 'sig-sg-550', 'SIG SG 510 (Stgw 57)': 'sig-sg-510', 'Sauer 404': 'sauer-404-classic'}
 PHOTO_NOTE = {'Tikka T3x': 'olderT3', 'Glock 45': 'custom', 'SIG MCX': 'olderMcx', 'Canik TP9': 'sfx', 'Glock 34': 'light', 'Heckler & Koch SFP9 (VP9)': 'light', 'Steyr AUG': 'nomag'}
 CALIBER = {'.204 Ruger through .500 Jeffery available': '.204 Ruger – .500 Jeffery', '9x19mm Parabellum': '9mm Luger', '5.56x45mm NATO': '5.56×45 NATO', '7.62x51mm NATO': '7.62×51 NATO', '7.5x55mm Swiss': '7.5×55 Swiss'}
 

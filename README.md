@@ -65,6 +65,7 @@ Before the launch:
 - Fill in `OWNER`; the build of the live site fails without it. Have Impressum and Datenschutz (`src/lib/legal.js`) read once by the owner
 - Vercel: change to the Pro plan, the free plan is for non-commercial use only
 - Contact form: `SMTP_USER` and `SMTP_PASS` in Vercel, then send a test
+- Photos with the licence "Permission" in `sources/photo-credits.csv`: get the written permission and the credit line, or take them out
 - Confirm the dealer prices; check the accessory prices and enter the commission links
 - Ask the weapons office whether KaliberHub needs a licence, at the latest before the first dealer's guns appear
 

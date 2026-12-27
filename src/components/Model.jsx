@@ -8,6 +8,7 @@ const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 
 export function PhotoCredit({ p }) {
   const { t } = useSite();
+  if (!p.source) return `${t('photo')}: ${t('photoPermission')}`;
   return (
     <>
       {t('photo')}: <a href={p.source}>{p.author}</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}, {t('via')} ({p.cropped && `${t('cropped')}, `}{t('resized')})
