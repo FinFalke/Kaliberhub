@@ -39,7 +39,7 @@ Dry-fire training: laser cartridges and laser pistols stay out until a weapons o
 The safe shops are asked for a commission first: until one agrees, no ad mark and none of its pictures. Brand logos come from `src/data/logos.json`; a brand without a logo we may use shows its name.
 
 ## Events
-`/anlaesse/`: the calendar in `src/lib/events.js`, free for every event. Past events disappear by themselves. Pages about a fair are in `FAIRS` there; add an exhibitor only after it has agreed. Sold placement (`ad`, `code`) is prepared but not in use.
+`/events/`: the calendar in `src/lib/events.js`, free for every event. Past events disappear by themselves. Every event has a page (`FAIRS` there), with a photo (`public/events/`, credit required). Exhibitors and sponsors are plain names from the organiser's own list for that edition, never from an earlier one; logo, link and a highlighted place (`exhibitors`) only for a business that has agreed. The filter uses each event's `topics`. Sold placement (`ad`, `code`) is prepared but not in use.
 
 ## Premium partner pages
 `/partner/<id>/` with `stand/` and, if the partner has them, `kurse/`, `waffen/` and `gutscheine/`. The partners are listed in `src/lib/partners.js`; their texts are in `src/data/partners/`, their pictures in `public/partner/<id>/`.

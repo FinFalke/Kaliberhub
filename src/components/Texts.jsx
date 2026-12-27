@@ -1,5 +1,6 @@
 import CATEGORY_PHOTOS from '../data/category-photos.json';
 import LOGOS from '../data/logos.json';
+import { EVENT_PHOTOS } from '../lib/events.js';
 import { LANGS } from '../lib/i18n.js';
 import { LIVE, ownerKnown, ownerLines } from '../lib/launch.js';
 import { IMPRINT, LEGAL_DATE, PRIVACY } from '../lib/legal.js';
@@ -92,6 +93,9 @@ export function Sources({ photos }) {
       <ul class="credits">{Object.entries(CATEGORY_PHOTOS).map(([kind, p]) => <li><b>{t(TYPES.includes(kind) ? kind : `acc_${p.kind ?? kind}`)}</b><span>{p.author && `${p.author}, `}<a href={p.source}>{p.site ?? 'Wikimedia Commons'}</a>, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>)}</ul>
       <h3>{t('srcProducts')}</h3>
       <p>{t('srcProductsText')} Amazon.com, <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <h3>{t('srcEvents')}</h3>
+      <p>{t('srcEventsText')}</p>
+      <ul class="credits">{EVENT_PHOTOS.map((p) => <li><b>{p.name[LANGS.indexOf(t.lang)]}</b><span>{p.author}, <a href={p.source}>Wikimedia Commons</a>, <a href={p.licenceUrl}>{p.licence}</a></span></li>)}</ul>
       <h2>{t('srcPlaces')}</h2>
       <p>{t('navShops')}: <Credit source={SOURCES.dealer} />. {t('navRanges')}: <Credit source={SOURCES.range} />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
       <h2>{t('srcLogos')}</h2>

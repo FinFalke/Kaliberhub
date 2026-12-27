@@ -2,6 +2,10 @@
   "framework": "astro",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/anlaesse/", "destination": "/events/", "permanent": true },
+    { "source": "/anlaesse/:id/", "destination": "/events/:id/", "permanent": true },
+    { "source": "/:lang(fr|it|en)/anlaesse/", "destination": "/:lang/events/", "permanent": true },
+    { "source": "/:lang(fr|it|en)/anlaesse/:id/", "destination": "/:lang/events/:id/", "permanent": true },
     { "source": "/:lang(fr|it|en)/waffengeschaefte/stampfli-weapons-ag-luzern/", "destination": "/:lang/waffengeschaefte/stampfli-waffen-ag-luzern/", "permanent": false },
     { "source": "/:lang(fr|it|en)/schiessstaende/cinematir-fribourg/", "destination": "/:lang/schiessstaende/cinematir-fribourg-granges-paccot/", "permanent": false },
     { "source": "/waffengeschaefte/stampfli-weapons-ag-luzern/", "destination": "/waffengeschaefte/stampfli-waffen-ag-luzern/", "permanent": false },

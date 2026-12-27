@@ -8,6 +8,6 @@ export const getStaticPaths = () => langPaths().flatMap(({ params }) => FAIRS.ma
 const { lang = 'de' } = Astro.params;
 const { fair } = Astro.props;
 const i = LANGS.indexOf(lang);
-const path = `anlaesse/${fair.id}/`;
+const path = `events/${fair.id}/`;
 ---
 <Base lang={lang} path={path} title={`${fair.name[i]} | KaliberHub`} description={fair.lead[i]}><Page view="Events" lang={lang} path={path} fair={fair} /></Base>

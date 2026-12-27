@@ -7,7 +7,7 @@ export const getStaticPaths = langPaths;
 const { lang = 'de' } = Astro.params;
 const t = translator(lang);
 ---
-<Base lang={lang} path="anlaesse/" title={`${t('evTitle')} | KaliberHub`} description={t('evLead')}><Page view="Events" lang={lang} path="anlaesse/" /></Base>
+<Base lang={lang} path="events/" title={`${t('evTitle')} | KaliberHub`} description={t('evLead')}><Page view="Events" lang={lang} path="events/" /></Base>
 <script>
   import { startEvents } from '../../../lib/events-ui.js';
   startEvents();
