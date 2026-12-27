@@ -1,8 +1,9 @@
+import LOGOS from '../data/logos.json';
 import { CATEGORIES, PRICES_READ, PRODUCTS, SHOPS, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
 import { LANGS } from '../lib/i18n.js';
 import { categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
-import { Shell } from './Shell.jsx';
+import { BrandLogo, Shell } from './Shell.jsx';
 
 const LEAFLET = 'https://kapo.tg.ch/public/upload/assets/149177/2301neu%20Waffenzubehoer.pdf?fp=1';
 const chf = (n) => (Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`);
@@ -78,7 +79,7 @@ export function Accessories({ cat, brand, product }) {
     <Shell>
       <main class="wrap searchpage acc">
         <Crumbs end={brand.name} />
-        <h1>{brand.name}</h1>
+        <div class="makerhead">{LOGOS[brand.name] && <BrandLogo name={brand.name} />}<h1>{brand.name}</h1></div>
         <p class="lead">{t('accBrandLead', { b: brand.name })}</p>
         <div class="grid">{brand.list.map((p) => <Product p={p} />)}</div>
         <Notes />
@@ -91,7 +92,7 @@ export function Accessories({ cat, brand, product }) {
         <h1>{t('navAcc')}</h1>
         <p class="lead">{t('accLead')}</p>
         <section><AccessoryTiles /></section>
-        <section><h2>{t('accBrands')}</h2><div class="brandlist">{productBrands.map((b) => <a href={links.productBrand(b.name)}><b>{b.name}</b><small>{t(b.list.length === 1 ? 'accCount1' : 'accCount', { n: b.list.length })}</small></a>)}</div></section>
+        <section><h2>{t('accBrands')}</h2><div class="logos">{productBrands.map((b) => <a href={links.productBrand(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t(b.list.length === 1 ? 'accCount1' : 'accCount', { n: b.list.length })}</small></a>)}</div><p class="quiet">{t('logoNote')}</p></section>
         <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={PRODUCTS.find((p) => p.cat === c)} />)}</div></section>
         <Notes />
       </main>

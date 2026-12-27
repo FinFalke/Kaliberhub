@@ -9,6 +9,7 @@ FILES = {'Beretta': ('beretta.svg', 'Beretta logo.svg'), 'Blaser': ('blaser.svg'
          'Merkel': ('merkel.svg', 'Merkel Logo.svg'), 'Winchester': ('winchester.svg', 'Winchester-logo.svg'), 'FN': ('fn.png', 'FN Logo.png'), 'Glock': ('glock.svg', 'Glock Logo 2017.svg'),
          'Remington': ('remington.svg', 'Remington logo.svg'), 'Savage': ('savage-arms.svg', 'Savage Arms logo.svg'), 'Springfield Armory': ('springfield-armory.svg', 'Springfield Armory.svg'),
          'Franchi': ('franchi.svg', 'Logo Franchi.svg'), 'Anschütz': ('anschuetz.svg', 'Anschuetz Logo 2016.svg'),
+         'Aimpoint': ('aimpoint.svg', 'Aimpoint logo.svg'),
          # Sent by Stefan on 24 December 2026, not from Wikimedia; no source to credit.
          'SIG Sauer': ('sig-sauer.png', None), 'Tikka': ('tikka.png', None), 'CZ': ('cz.png', None)}
 # The licence of these asks for the author's name and a link to the licence.
@@ -29,5 +30,8 @@ for brand, (file, title) in FILES.items():
         im = im.crop(box); im.thumbnail((400, 240), Image.LANCZOS); im.save(root/'public/marken'/name, quality=90)
     if not title: out[brand] = dict(file=name); continue
     out[brand] = dict(file=name, source=m.get('page') or 'https://commons.wikimedia.org/wiki/File:' + title.replace(' ', '_'), licence=m.get('lic', 'Public domain'), **CREDIT.get(brand, {}))
+# Files from https://github.com/simple-icons/simple-icons, coloured and cropped by hand; only their entries are written here.
+SIMPLE = {'3M Peltor': '3m.svg', 'Meta': 'meta.svg'}
+for brand, file in SIMPLE.items(): out[brand] = dict(file=file, source='https://github.com/simple-icons/simple-icons', site='Simple Icons', licence='CC0 1.0', licenceUrl='https://creativecommons.org/publicdomain/zero/1.0/')
 (root/'src/data/logos.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(len(out), 'logos')

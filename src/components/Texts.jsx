@@ -93,7 +93,7 @@ export function Sources({ photos }) {
       <p>{t('navShops')}: <Credit source={SOURCES.dealer} />. {t('navRanges')}: <Credit source={SOURCES.range} />. {t('rangeOpen')} <a href={links.asset('daten/schiessstaende.json')} download>{t('download')}</a>. {t('srcTowns')}, <a href="https://www.swisstopo.admin.ch/">© swisstopo</a>.</p>
       <h2>{t('srcLogos')}</h2>
       <p>{t('logoNote')}</p>
-      <ul class="credits">{Object.entries(LOGOS).filter(([, l]) => l.source).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>Wikimedia Commons</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
+      <ul class="credits">{Object.entries(LOGOS).filter(([, l]) => l.source).map(([name, l]) => <li><b>{name}</b><span>{l.author && `${l.author}, `}<a href={l.source}>{l.site ?? 'Wikimedia Commons'}</a>, {l.licenceUrl ? <a href={l.licenceUrl}>{l.licence}</a> : l.licence}</span></li>)}</ul>
     </Page>
   );
 }

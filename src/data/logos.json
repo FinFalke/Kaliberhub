@@ -104,5 +104,24 @@
  },
  "CZ": {
   "file": "cz.webp"
+ },
+ "Aimpoint": {
+  "file": "aimpoint.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Aimpoint_logo.svg",
+  "licence": "Public domain"
+ },
+ "3M Peltor": {
+  "file": "3m.svg",
+  "source": "https://github.com/simple-icons/simple-icons",
+  "site": "Simple Icons",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Meta": {
+  "file": "meta.svg",
+  "source": "https://github.com/simple-icons/simple-icons",
+  "site": "Simple Icons",
+  "licence": "CC0 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
  }
 }

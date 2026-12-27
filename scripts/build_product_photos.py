@@ -1,5 +1,5 @@
-"""Makes the photos of the accessory product pages in public/zubehoer (and two in public/kategorien).
-Usage: python3 scripts/build_product_photos.py <empty folder for the downloads>
+"""Makes the photos of the accessory product pages in public/zubehoer (and some in public/kategorien).
+Usage: python3 scripts/build_product_photos.py <empty folder for the downloads> [names]
 Source: Amazon Berkeley Objects (https://amazon-berkeley-objects.s3.amazonaws.com/index.html), images (c) Amazon.com, CC BY 4.0;
 credited on the sources page. The photos show similar things, not the products themselves. Look at every picture afterwards."""
 import subprocess
@@ -40,9 +40,18 @@ PHOTOS = {
     'feldstecher-kompakt': '44/44f1ac54.jpg',
     'trockentraining': 'c2/c29e3a5b.jpg',
     'vr-brille': 'e9/e99d611b.jpg',
+    'tresore': '1d/1d29267c.jpg',
+    'lampen': '3d/3d3866b4.jpg',
+    'zielstoecke': '95/95462f93.jpg',
+    'pistolenkassette': '37/372666c0.jpg',
+    'tresor-zahlenschloss': 'd0/d0a51baf.jpg',
+    'tresor-fingerabdruck': 'c0/c05455b3.jpg',
+    'taschenlampen': 'd7/d7f28697.jpg',
+    'einbein': 'c8/c872b2e3.jpg',
 }
 
 for name, path in PHOTOS.items():
+    if sys.argv[2:] and name not in sys.argv[2:]: continue
     file = Path(sys.argv[1]) / f'{name}.jpg'
     if not file.exists():
         subprocess.run(['curl', '-sf', '-m', '60', '-o', str(file), BUCKET + path.replace('+', '%2B')], check=True)
@@ -72,5 +81,5 @@ for name, path in PHOTOS.items():
     ys, xs = np.flatnonzero(mask.sum(1) > 2), np.flatnonzero(mask.sum(0) > 2)
     img = Image.fromarray(a[max(ys[0] - 6, 0):ys[-1] + 7, max(xs[0] - 6, 0):xs[-1] + 7])
     img.thumbnail((800, 800), Image.LANCZOS)
-    img.save(PUBLIC / ('kategorien' if name in ('taschen', 'trockentraining') else 'zubehoer') / f'{name}.webp', quality=84)
+    img.save(PUBLIC / ('kategorien' if name in ('taschen', 'trockentraining', 'tresore', 'lampen', 'zielstoecke') else 'zubehoer') / f'{name}.webp', quality=84)
     print(name, img.size)

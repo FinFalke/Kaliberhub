@@ -71,5 +71,26 @@
   "site": "Amazon Berkeley Objects",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "tresore": {
+  "author": "Amazon.com",
+  "source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "site": "Amazon Berkeley Objects",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "lampen": {
+  "author": "Amazon.com",
+  "source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "site": "Amazon Berkeley Objects",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "zielstoecke": {
+  "author": "Amazon.com",
+  "source": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+  "site": "Amazon Berkeley Objects",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
  }
 }

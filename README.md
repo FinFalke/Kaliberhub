@@ -36,6 +36,7 @@ When a shop's programme has accepted us, put our commission link into its `prefi
 Prices are typed in by hand: check them and `PRICES_READ` together, or replace the list with the shop's product feed once we are accepted. Shop pictures may be used only from that feed.
 Never add laser or night-vision sights or silencers: brokering them is banned (WG Art. 4 para. 2, Art. 5).
 Dry-fire training: laser cartridges and laser pistols stay out until a weapons office confirms their status, and so do training pistols that look like a real gun. Shops with `pays: false` have no commission programme we know of, so their links are not marked as ads.
+The safe shops are asked for a commission first: until one agrees, no ad mark and none of its pictures. Brand logos come from `src/data/logos.json`; a brand without a logo we may use shows its name.
 
 ## Events
 `/anlaesse/`: the calendar in `src/lib/events.js`, free for every event. Past events disappear by themselves. Pages about a fair are in `FAIRS` there; add an exhibitor only after it has agreed. Sold placement (`ad`, `code`) is prepared but not in use.
