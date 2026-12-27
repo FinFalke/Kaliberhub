@@ -11,7 +11,7 @@ FILES = {'Beretta': ('beretta.svg', 'Beretta logo.svg'), 'Blaser': ('blaser.svg'
          'Franchi': ('franchi.svg', 'Logo Franchi.svg'), 'Anschütz': ('anschuetz.svg', 'Anschuetz Logo 2016.svg'),
          'Aimpoint': ('aimpoint.svg', 'Aimpoint logo.svg'),
          # Sent by Stefan since 24 December 2026, not from Wikimedia; no source to credit.
-         'SIG Sauer': ('sig-sauer.png', None), 'Tikka': ('tikka.png', None), 'CZ': ('cz.png', None), 'Cytac': ('cytac.png', None), 'Bridgehead Tactical': ('bridgehead-tactical-white.png', None), 'Alpen Optics': ('alpen-optics.png', None), 'ISOtunes': ('isotunes.png', None), 'Bushnell': ('bushnell.png', None), 'Olight': ('olight.png', None)}
+         'SIG Sauer': ('sig-sauer.png', None), 'Tikka': ('tikka.png', None), 'CZ': ('cz.png', None), 'Deerhunter': ('deerhunter.png', None), '4Stable Sticks': ('4stable-sticks.png', None), 'Real Avid': ('real-avid.png', None), 'Plano': ('plano.png', None), 'Hoppe’s': ('hoppes.png', None), 'Cytac': ('cytac.png', None), 'Bridgehead Tactical': ('bridgehead-tactical-white.png', None), 'Alpen Optics': ('alpen-optics.png', None), 'ISOtunes': ('isotunes.png', None), 'Bushnell': ('bushnell.png', None), 'Olight': ('olight.png', None)}
 # The licence of these asks for the author's name and a link to the licence.
 CREDIT = {'FN': dict(author='FN-Digital', licenceUrl='https://creativecommons.org/licenses/by-sa/4.0/')}
 info = {m['t'][5:]: m for m in json.loads((src/'m.json').read_text())}
