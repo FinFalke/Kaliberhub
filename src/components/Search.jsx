@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import stats from '../data/stats.json';
 import { translator } from '../lib/i18n.js';
-import { EMPTY, brandOf, find, prepare } from '../lib/search.js';
+import { EMPTY, PHOTOS_FIRST, brandOf, find, prepare } from '../lib/search.js';
 import { Site, siteLinks, useSite } from '../lib/site.js';
 import { CaliberOptions, CategoryOptions, PermitOptions } from './Home.jsx';
 import { KINDS, TYPES, categoryPhoto } from '../lib/popular.js';
@@ -56,7 +56,7 @@ export function SearchPanel({ initial = EMPTY, onChange }) {
       <div class="headrow">
         <p role="status">{failed ? t('loadError') : !list ? t('loading') : hits.length === 1 ? t('result1') : t('results', { n: t.number(hits.length) })}
           {filtered && <button class="plain" type="button" onClick={() => change({ ...EMPTY, sort: f.sort })}>{t('reset')}</button>}</p>
-        <label class="sort">{t('sort')} <select id="sort" {...field('sort')}><option value="pop">{t('sortPop')}</option><option value="name">{t('sortName')}</option></select></label>
+        <label class="sort">{t('sort')} <select id="sort" {...field('sort')}><option value="pop">{t(PHOTOS_FIRST ? 'sortPhoto' : 'sortPop')}</option><option value="name">{t('sortName')}</option></select></label>
       </div>
       {list && !hits.length && <p class="empty">{t('noResults')}</p>}
       <div class="grid">{hits.slice(0, shown).map((e) => <Card key={e.i} e={e} />)}</div>

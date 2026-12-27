@@ -1,4 +1,5 @@
 import { makerId } from './popular.js';
+import { photosFirst } from './search.js';
 
 /**
  * Accessories: links to the products of other shops, for which we can get a commission.
@@ -227,10 +228,9 @@ export const PRODUCTS = [
     ['hauptner', 'dreibein', 'Delta Optical', 'Tripod Carbon ST', 451.05, 'tripod-carbon-st-stativ/A882520001', 'Stativ aus Karbon', 'Trépied en carbone', 'Treppiede in carbonio', 'Carbon tripod'],
   ]),
 ];
-export const productsOf = (cat) => PRODUCTS.filter((p) => p.cat === cat);
+export const productsOf = (cat) => photosFirst(PRODUCTS.filter((p) => p.cat === cat), productPhoto);
 /** The end of a product's address, e.g. 3m-peltor-sporttac. */
 export const productId = (p) => makerId(`${p.brand ?? ''} ${p.name}`);
-export const productBrands = [...Map.groupBy(PRODUCTS.filter((p) => p.brand), (p) => p.brand)].map(([name, list]) => ({ name, list })).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 /**
  * The photo on each product's page, in public/: a similar thing, or a gun that carries one. No photo appears on two products of one category.
  * Products that are missing here have no picture, because there is no free photo of such a thing.
@@ -291,4 +291,5 @@ const PHOTO = {
   'dryfiremag-ubungsmagazin-fur-sig-p320': 'fotos/sig-sauer-p320',
 };
 export const productPhoto = (p) => PHOTO[productId(p)] && `${PHOTO[productId(p)]}.webp`;
+export const productBrands = [...Map.groupBy(PRODUCTS.filter((p) => p.brand), (p) => p.brand)].map(([name, list]) => ({ name, list: photosFirst(list, productPhoto) })).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 export const PHOTO_IDS = Object.keys(PHOTO);

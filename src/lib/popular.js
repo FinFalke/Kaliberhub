@@ -1,5 +1,5 @@
 import PHOTOS from '../data/category-photos.json' with { type: 'json' };
-import { brandOf } from './search.js';
+import { brandOf, photosFirst } from './search.js';
 
 /** The five main categories, as on the homepage. */
 export const MAIN = ['kurzwaffen', 'langwaffen', 'flinten', 'ordonnanz', 'luft'];
@@ -48,9 +48,9 @@ const top = (values, n) => {
   for (const v of values) count.set(v, (count.get(v) ?? 0) + 1);
   return [...count].sort((a, b) => b[1] - a[1]).slice(0, n);
 };
-/** What the page of one maker shows, the most searched guns first. */
+/** What the page of one maker shows. */
 export function makerOf(list, name) {
-  const own = list.filter((e) => brandOf(e.b) === name).sort((a, b) => (b.o ?? 0) - (a.o ?? 0));
+  const own = photosFirst(list.filter((e) => brandOf(e.b) === name).sort((a, b) => (b.o ?? 0) - (a.o ?? 0)));
   const kinds = [...TYPES, 'flinten', 'luft'];
   return { name, list: own, kinds: top(own.flatMap((e) => (e.g ?? []).filter((k) => kinds.includes(k))), 4), calibers: top(own.flatMap((e) => e.c ?? []), 6).map(([c]) => c) };
 }

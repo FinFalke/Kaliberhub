@@ -29,7 +29,7 @@ import { startPlaces } from '../src/lib/places-ui.js';
 import { FAIRS } from '../src/lib/events.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 import { lawExamples, makerId, makerOf, overview, popularBrands, popularModels } from '../src/lib/popular.js';
-import { EMPTY } from '../src/lib/search.js';
+import { EMPTY, photosFirst } from '../src/lib/search.js';
 import { PAGES, Site } from '../src/lib/site.js';
 
 const CHUNKS = 6;
@@ -74,7 +74,7 @@ function App() {
   if (id) {
     const list = data[`daten/modelle-${chunkOf(id)}.json`];
     const m = list?.find((x) => x.id === id);
-    const similar = m?.brand && data.index ? data.index.filter((e) => e.b === m.brand && e.i !== id && ![...m.siblings, ...(m.series ?? [])].some(([s]) => s === e.i)).slice(0, 4) : [];
+    const similar = m?.brand && data.index ? photosFirst(data.index).filter((e) => e.b === m.brand && e.i !== id && ![...m.siblings, ...(m.series ?? [])].some(([s]) => s === e.i)).slice(0, 4) : [];
     view = m ? <Model m={m} similar={similar} /> : list ? <NotFound /> : wait;
   } else if (hash === 'suche') view = <SearchPage><SearchPanel key={round} initial={filters} onChange={(f) => { filters = f; }} /></SearchPage>;
   else if (hash === 'waffenrecht') view = data.index ? <Law examples={lawExamples(data.index)} /> : wait;

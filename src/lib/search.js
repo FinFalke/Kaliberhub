@@ -6,6 +6,13 @@ const TYPE_WORDS = { pistol: 'pistole pistolet pistola', revolver: 'revolver', s
 /** SIG and SIG Sauer are one brand for visitors. */
 export const brandOf = (b) => (b === 'SIG' ? 'SIG Sauer' : b);
 
+/** Lists start with what has a photo. Set to false once most guns and accessories have one: then the most searched come first again; adapt `accNote` in i18n.js too. */
+export const PHOTOS_FIRST = true;
+/** Moves the entries with a photo to the front and keeps the order otherwise. */
+export const photosFirst = (list, has = (e) => e.f) => (PHOTOS_FIRST ? [...list.filter((e) => has(e)), ...list.filter((e) => !has(e))] : list);
+/** What a photo counts in a text search: more than being searched often, less than the exact name. */
+const PHOTO_SCORE = PHOTOS_FIRST ? 12 : 0;
+
 export const EMPTY = { q: '', cat: '', type: '', cal: '', permit: '', brand: '', sort: 'pop' };
 
 /** Adds the searchable text to every entry, once after loading. */
@@ -34,7 +41,7 @@ function score(e, tokens, whole) {
   else if (name.endsWith(whole)) s += 18;
   else if (name.includes(whole)) s += 10;
   else if (e.aka.includes(whole)) s += 8;
-  return s + e.o;
+  return s + e.o + (e.f ? PHOTO_SCORE : 0);
 }
 
 export function find(list, f) {
@@ -54,5 +61,6 @@ export function find(list, f) {
   }
   if (f.sort === 'name') hits.sort((a, b) => a[1].n.localeCompare(b[1].n, 'de', { numeric: true }));
   else if (tokens.length) hits.sort((a, b) => b[0] - a[0]);
-  return hits.map((h) => h[1]);
+  const found = hits.map((h) => h[1]);
+  return tokens.length || f.sort === 'name' ? found : photosFirst(found);
 }

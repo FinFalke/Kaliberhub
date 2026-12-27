@@ -1,5 +1,5 @@
 import LOGOS from '../data/logos.json';
-import { CATEGORIES, PRICES_READ, PRODUCTS, SHOPS, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
+import { CATEGORIES, PRICES_READ, SHOPS, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
 import { LANGS } from '../lib/i18n.js';
 import { categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
@@ -93,7 +93,7 @@ export function Accessories({ cat, brand, product }) {
         <p class="lead">{t('accLead')}</p>
         <section><AccessoryTiles /></section>
         <section><h2>{t('accBrands')}</h2><div class="logos">{productBrands.map((b) => <a href={links.productBrand(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t(b.list.length === 1 ? 'accCount1' : 'accCount', { n: b.list.length })}</small></a>)}</div><p class="quiet">{t('logoNote')}</p></section>
-        <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={PRODUCTS.find((p) => p.cat === c)} />)}</div></section>
+        <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={productsOf(c)[0]} />)}</div></section>
         <Notes />
       </main>
     </Shell>
