@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { CATEGORIES, PRODUCTS, PHOTO_IDS, SHOPS, productId, productPhoto, productsOf, shopLink } from '../src/lib/accessories.js';
+import { CATEGORIES, PRODUCTS, PHOTO_IDS, SHOPS, pickOf, productId, productPhoto, productsOf, shopLink } from '../src/lib/accessories.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 
 test('every product is complete', () => {
@@ -24,6 +24,9 @@ test('photos exist and none is used for two products', () => {
   assert.equal(photos.length, PHOTO_IDS.length);
   assert.equal(new Set(photos).size, photos.length);
   for (const f of photos) assert.ok(existsSync(`public/${f}`), f);
+});
+test('the overview shows a product of each category without repeating the photo of its tile', () => {
+  for (const c of CATEGORIES) assert.ok(pickOf(c) && productPhoto(pickOf(c)) !== `kategorien/${c}.webp`, c);
 });
 test('banned sights and silencers are left out', () => {
   for (const p of PRODUCTS) assert.doesNotMatch(p.name, /laser(?!distanz)|nachtsicht|schalld/i);

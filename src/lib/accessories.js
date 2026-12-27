@@ -232,8 +232,8 @@ export const productsOf = (cat) => photosFirst(PRODUCTS.filter((p) => p.cat === 
 /** The end of a product's address, e.g. 3m-peltor-sporttac. */
 export const productId = (p) => makerId(`${p.brand ?? ''} ${p.name}`);
 /**
- * The photo on each product's page, in public/: a similar thing, or a gun that carries one. No photo appears on two products of one category.
- * Products that are missing here have no picture, because there is no free photo of such a thing.
+ * The photo of each product, in public/: a similar thing, or a gun that carries one. No photo appears on two products of one category.
+ * Products that are missing here show the logo of their brand, because there is no free photo of such a thing.
  * zubehoer/: scripts/build_product_photos.py; kategorien/ and fotos/ are credited one by one on the sources page.
  */
 const PHOTO = {
@@ -288,8 +288,64 @@ const PHOTO = {
   'gaim-vr-set-mit-dryfiremag-fur-glock': 'kategorien/trockentraining',
   'meta-quest-3-vr-brille-512-gb': 'zubehoer/vr-brille',
   'dryfiremag-ubungsmagazin-fur-glock': 'fotos/glock-19',
+  'format-wf-103': 'zubehoer/schrank-schmal',
+  'solognac-waffenschrank-500': 'zubehoer/tresor-hoch',
+  'format-wf-145-5': 'zubehoer/tresor-hebel',
+  'hartmann-tresore-wt-1006': 'zubehoer/tresor-hebel-hoch',
+  'hartmann-tresore-wt-1010': 'zubehoer/tresor-hebel-offen',
+  'solognac-modularer-waffenschrank-s': 'zubehoer/tresor-gross',
+  'format-atlas-s1': 'zubehoer/tresor-offen-gefuettert',
+  'waffenschrank-g1450-k5': 'zubehoer/tresor-breit',
+  'burg-wachter-ranger-n-7-s': 'zubehoer/tresor-offen-tablar',
+  'tigerking-gfp59': 'zubehoer/tresor-mittel',
+  'muller-safe-wfs15': 'zubehoer/tresor-schluessel',
+  'format-capriolo-0-ii': 'zubehoer/tresor-hebel-schmal',
+  'muller-safe-kgw': 'zubehoer/kassette-zahlen',
+  'format-munitionsschrank-mns-610': 'zubehoer/tresor-flach',
+  'format-kwt-800': 'zubehoer/tresor-klein',
+  'format-kwt-900': 'zubehoer/tresor-klein-breit',
+  'rottner-tank': 'zubehoer/tresor-schnellzugriff',
+  'prosafe-gehorschutz-orange-26db': 'zubehoer/kapsel-schwarz-rot',
+  'gehorschutzstopsel-box-100-stk': 'zubehoer/stoepsel-orange',
+  'isotunes-junior-defender': 'zubehoer/kapsel-kinder-blau',
+  'mainer-gehorschutz-mit-aktiver-gerauschunterdruckung': 'zubehoer/kapsel-violett',
+  'isotunes-defy-slim-bluetooth-5-0': 'zubehoer/kapsel-schwarz-gelb',
+  'isotunes-free-2-0-en352': 'zubehoer/stoepsel-form',
+  'isotunes-caliber-bluetooth': 'zubehoer/stoepsel-beige',
+  'plano-element-proof-field-ammo-box': 'zubehoer/hartkoffer',
+  'mauser-range-bag': 'zubehoer/tasche-braun',
+  'blaser-doppelfutteral-essential': 'zubehoer/tasche-lang',
+  'niggeloh-gewehrgurt-pull-mit-schnellverschluss': 'zubehoer/riemen',
+  'delta-optical-forest-gen-3-ed-10x42': 'zubehoer/feldstecher-10x42',
+  'delta-optical-forest-gen-3-ed-8x42': 'zubehoer/feldstecher-8x42',
+  'seeland-safety-vest': 'zubehoer/weste-leucht',
+  'deerhunter-survivor-regenjacke': 'zubehoer/jacke-kapuze',
+  'deerhunter-rogaland-faserpelz-jacke': 'zubehoer/fleece-schwarz',
+  'harkila-fjell-fleecejacke': 'zubehoer/fleece-blau',
+  'muck-boot-gummistiefel-unisex-derwent-ii': 'zubehoer/gummistiefel',
+  'taktische-sonnenbrille-magnetic': 'zubehoer/sonnenbrille',
+  'olight-baton-3-pro-max': 'zubehoer/taschenlampen-silber',
+  'olight-warrior-3s': 'zubehoer/taschenlampen-licht',
+  'olight-perun-3': 'zubehoer/winkellampe',
+  '4stable-sticks-zielstock-monteria': 'zubehoer/einbein-kurz',
+  'primos-triggerstick-vital-tripod-lang': 'zubehoer/stativ-tasche',
+  'bog-death-grip-clamping-tripod': 'zubehoer/stativ-schwer',
+  'primos-triggerstick-generation-3': 'zubehoer/stativ-griff',
+  'blaser-zielstock-aluminium-2-1': 'zubehoer/stativ-bronze',
+  '4stable-sticks-zielstock-classic-mountain': 'zubehoer/stativ-silber',
+  'real-avid-ar15-reinigungsset-5-56mm-223': 'zubehoer/werkzeug-klein',
+  'real-avid-ar15-scraper-verschlussreiniger-5-56mm-223': 'zubehoer/buerste',
+  '1-6x24-taktisches-zielfernrohr-presidio-cr1-sfp-ir-30mm': 'fotos/browning-x-bolt',
+  'athlon-heras-spr-4-20x50-sfp-moa': 'fotos/sako-trg',
+  'noblex-nz6-1-6x24-inception': 'fotos/blaser-r8',
+  'ultra-shot-m-spec-rotpunktvisier-mds-lqd': 'fotos/b-and-t-apc9',
+  'streamlight-waffenlampe-tlr-7-x-725lm': 'fotos/heckler-and-koch-sfp9-vp9',
+  'streamlight-waffenlampe-tlr-7-hl-x-1100lm': 'fotos/glock-34',
+  '9-mm-manipulationspatronen-5-stuck': 'fotos/sig-sauer-p226',
   'dryfiremag-ubungsmagazin-fur-sig-p320': 'fotos/sig-sauer-p320',
 };
 export const productPhoto = (p) => PHOTO[productId(p)] && `${PHOTO[productId(p)]}.webp`;
+/** The product shown for a category on the overview, where the category's own photo is on its tile. */
+export const pickOf = (cat) => productsOf(cat).find((p) => !productPhoto(p)?.startsWith('kategorien/'));
 export const productBrands = [...Map.groupBy(PRODUCTS.filter((p) => p.brand), (p) => p.brand)].map(([name, list]) => ({ name, list: photosFirst(list, productPhoto) })).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 export const PHOTO_IDS = Object.keys(PHOTO);

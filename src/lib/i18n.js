@@ -120,6 +120,7 @@ const T = {
   accView: ['Ansehen', 'Voir', 'Vedi', 'View'],
   accBuy: ['Bei {s} kaufen', 'Acheter chez {s}', 'Acquista da {s}', 'Buy at {s}'],
   accShop: ['Verkauf durch', 'Vendu par', 'Venduto da', 'Sold by'],
+  accSymbolShort: ['Symbolbild', 'Image d’illustration', 'Immagine illustrativa', 'Illustration'],
   accSymbol: ['Symbolbild, zeigt nicht dieses Produkt', 'Image d’illustration, ne montre pas ce produit', 'Immagine illustrativa, non mostra questo prodotto', 'Illustration, does not show this product'],
   accMore: ['Mehr aus {c}', 'Plus dans {c}', 'Altro in {c}', 'More in {c}'],
   accBrands: ['Marken', 'Marques', 'Marche', 'Brands'],

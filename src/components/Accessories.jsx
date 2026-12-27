@@ -1,5 +1,5 @@
 import LOGOS from '../data/logos.json';
-import { CATEGORIES, PRICES_READ, SHOPS, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
+import { CATEGORIES, PRICES_READ, SHOPS, pickOf, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
 import { LANGS } from '../lib/i18n.js';
 import { categoryPhoto } from '../lib/popular.js';
 import { useSite } from '../lib/site.js';
@@ -8,11 +8,13 @@ import { BrandLogo, Shell } from './Shell.jsx';
 const LEAFLET = 'https://kapo.tg.ch/public/upload/assets/149177/2301neu%20Waffenzubehoer.pdf?fp=1';
 const chf = (n) => (Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`);
 
-/** A product in a grid; it leads to the product's own page. */
+/** A product in a grid with the photo of a similar thing, else the brand's logo; it leads to the product's own page. */
 function Product({ p }) {
   const { t, links } = useSite();
+  const image = productPhoto(p);
   return (
-    <a class="card product noimage" href={links.product(p.cat, productId(p))}>
+    <a class="card product" href={links.product(p.cat, productId(p))}>
+      <span class="pic clean">{image ? <><img src={links.asset(image)} alt="" loading="lazy" /><small class="symbolnote">{t('accSymbolShort')}</small></> : p.brand ? <BrandLogo name={p.brand} /> : <span class="nophoto">{t(`acc_${p.cat}`)}</span>}</span>
       <span class="body">
         <b lang={t.lang === 'de' ? undefined : 'de'}>{p.brand && `${p.brand} `}{p.name}</b>
         <small>{p.fact[LANGS.indexOf(t.lang)]}</small>
@@ -93,7 +95,7 @@ export function Accessories({ cat, brand, product }) {
         <p class="lead">{t('accLead')}</p>
         <section><AccessoryTiles /></section>
         <section><h2>{t('accBrands')}</h2><div class="logos">{productBrands.map((b) => <a href={links.productBrand(b.name)}><BrandLogo name={b.name} /><small>{LOGOS[b.name] && <>{b.name}<br /></>}{t(b.list.length === 1 ? 'accCount1' : 'accCount', { n: b.list.length })}</small></a>)}</div><p class="quiet">{t('logoNote')}</p></section>
-        <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={productsOf(c)[0]} />)}</div></section>
+        <section><h2>{t('accPicks')}</h2><div class="grid three">{CATEGORIES.map((c) => <Product p={pickOf(c)} />)}</div></section>
         <Notes />
       </main>
     </Shell>
@@ -102,10 +104,10 @@ export function Accessories({ cat, brand, product }) {
     <Shell>
       <main class="wrap searchpage acc">
         <Crumbs end={t(`acc_${cat}`)} />
-        <div class="acchead"><div><h1>{t(`acc_${cat}`)}</h1><p class="lead">{t(`accText_${cat}`)}</p></div><img src={links.asset(categoryPhoto(cat))} alt="" /></div>
+        <h1>{t(`acc_${cat}`)}</h1>
+        <p class="lead">{t(`accText_${cat}`)}</p>
         {cat === 'visiere' && <p class="note">{t('accLaser')} <a href={LEAFLET}>{t('accLeaflet')}</a></p>}
         {cat === 'trockentraining' && <p class="note">{t('accDryLaser')}</p>}
-        <nav class="chips" aria-label={t('navAcc')}>{CATEGORIES.map((c) => <a href={links.accessories(c)} aria-current={c === cat ? 'page' : undefined}>{t(`acc_${c}`)}</a>)}</nav>
         <div class="grid">{productsOf(cat).map((p) => <Product p={p} />)}</div>
         <Notes />
       </main>
