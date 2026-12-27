@@ -19,7 +19,11 @@ const url = (l) => new URL((l === 'de' ? '/' : `/${l}/`) + path, Astro.site).hre
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body><slot /><script>
+  import { startAlerts } from '../lib/alerts.js';
+  import { startFavourites } from '../lib/favourites.js';
   import { startMenu } from '../lib/menu-ui.js';
   startMenu();
+  startFavourites();
+  startAlerts();
 </script></body>
 </html>

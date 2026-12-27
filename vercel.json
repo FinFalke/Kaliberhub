@@ -13,6 +13,6 @@
     { "source": "/:lang(fr|it|en)/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/:lang/partner/swiss-shooting-range/", "permanent": false },
     { "source": "/:list(schiessstaende|waffengeschaefte)/:id(swiss-shooting-range-spreitenbach|swiss-shooting-range-2-spreitenbach)/", "destination": "/partner/swiss-shooting-range/", "permanent": false }
   ],
-  "crons": [{ "path": "/api/erinnern/", "schedule": "0 7 * * *" }],
+  "crons": [{ "path": "/api/erinnern/", "schedule": "0 7 * * *" }, { "path": "/api/melden/", "schedule": "0 6 * * *" }],
   "headers": [{ "source": "/(.*)", "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }

@@ -18,5 +18,5 @@ export function verify(purpose, token) {
   return data.purpose === purpose && data.until > Date.now() ? data.email : null;
 }
 const COOKIE = '__Secure-konto';
-export const sessionOf = (request) => verify('session', (request.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1));
-export const cookie = (value, seconds) => `${COOKIE}=${value}; Path=/api/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`;
+export const sessionOf = (request, name = COOKIE, purpose = 'session') => verify(purpose, (request.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1));
+export const cookie = (value, seconds, name = COOKIE) => `${name}=${value}; Path=/api/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`;

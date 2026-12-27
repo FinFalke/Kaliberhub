@@ -39,6 +39,7 @@ export function Shell({ children, wideHeaderSearch = true }) {
               <button aria-label={t('go')}><SearchIcon /></button>
             </form>
           )}
+          <a class="favlink" href={links.page('favourites')} aria-label={t('favTitle')} title={t('favTitle')}><HeartIcon /><b data-favcount /></a>
           <details class="burger langs" data-menu>
             <summary aria-label={`${t('language')}: ${NAMES[t.lang]}`}>{t.lang.toUpperCase()}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 8l8 8 8-8" /></svg></summary>
             <div>{LANGS.map((l) => <a href={langLinks[l]} data-lang={l} hreflang={l} lang={l} aria-current={l === t.lang ? 'true' : undefined}>{NAMES[l]}</a>)}</div>
@@ -86,6 +87,13 @@ export const Legal = ({ children }) => <div class="legal">{children}</div>;
 
 export const SearchIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>;
 
+const HeartIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.6 2.5 12 2.5 8.4A5 5 0 0 1 12 6.2a5 5 0 0 1 9.5 2.2c0 3.6-2.5 7.2-9.5 12.1z" /></svg>;
+/** Puts a gun on the visitor's list; src/lib/favourites.js runs it. `label` shows words next to the heart. */
+export function Heart({ id, name, label }) {
+  const { t } = useSite();
+  return <button type="button" class={`heart ${label ? 'wide' : ''}`} data-fav={id} aria-pressed="false" aria-label={label ? undefined : t('favAdd', { m: name })} title={label ? undefined : t('favTitle')}><HeartIcon />{label && <><span class="off">{t('favSave')}</span><span class="on">{t('favSaved')}</span></>}</button>;
+}
+
 /** Leads to the maker's page; small makers have none and lead to the search. */
 export function BrandLink({ name, children }) {
   const { links } = useSite();
@@ -112,6 +120,7 @@ export function Card({ e, extra }) {
   const spec = [cal.slice(0, 2).map(t.caliber).join(', ') + (cal.length > 2 ? ' …' : ''), /^[\d.]+$/.test(e.l ?? '') && `${e.l} mm`, t.type(e.t)].filter(Boolean).join(' · ');
   const [file] = e.f || [];
   return (
+    <div class="cardbox">
     <a class="card" href={links.model(e.i)}>
       <span class={`pic ${file ? 'clean' : ''}`}>
         {file ? <img src={links.asset(`fotos/${file}-klein.webp`)} alt={e.n} loading="lazy" /> : e.s && <img src={links.asset(`symbol/${e.s}.svg`)} alt="" loading="lazy" />}
@@ -123,5 +132,7 @@ export function Card({ e, extra }) {
         {extra}
       </span>
     </a>
+    <Heart id={e.i} name={e.n} />
+    </div>
   );
 }

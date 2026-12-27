@@ -1,6 +1,7 @@
 import { brandOf } from '../lib/search.js';
 import { useSite } from '../lib/site.js';
-import { BrandLink, Badge, Card, Legal, SearchLink, Shell } from './Shell.jsx';
+import { AlertForm } from './Favourites.jsx';
+import { BrandLink, Badge, Card, Heart, Legal, SearchLink, Shell } from './Shell.jsx';
 
 const unit = (v, u) => (/^[\d.,/ –-]+$/.test(v) ? `${v} ${u}` : v);
 const weight = (v) => (/^0?\.\d+$/.test(v) ? `${Math.round(v * 1000)} g` : unit(v, 'kg'));
@@ -48,6 +49,8 @@ export function Model({ m, similar }) {
   ].filter(([, v]) => v);
   const cat = m.cats.at(-1);
   const ph = m.photo;
+  const banned = m.permit?.badge === 'Ausnahmebewilligung';
+  const automatic = !m.permit && (m.action.includes('select-fire') || m.type === 'machine gun');
   return (
     <Shell>
       <main class="wrap model">
@@ -66,6 +69,7 @@ export function Model({ m, similar }) {
           </figure>
           <div>
             <h1>{m.name}</h1>
+            <p><Heart id={m.id} name={m.name} label /></p>
             {m.siblings.length > 0 && <p class="chips" role="group" aria-label={t('versions')}>{m.siblings.map(([id, name]) => <a href={links.model(id)} aria-current={id === m.id ? 'page' : undefined}>{name}</a>)}</p>}
             <PermitBox m={m} />
             <h2>{t('data')}</h2>
@@ -75,7 +79,8 @@ export function Model({ m, similar }) {
         </div>
         <section id="angebote" class="offers">
           <h2>{t('offers')}</h2>
-          <div class="box">{m.permit?.badge === 'Ausnahmebewilligung' ? <p>{t('offersBanned')}</p> : !m.permit && (m.action.includes('select-fire') || m.type === 'machine gun') ? <p>{t('offersInfo')}</p> : <><p><b>{t('offersNone')}</b></p><p>{t('offersText')}</p></>}</div>
+          <div class="box">{banned ? <p>{t('offersBanned')}</p> : automatic ? <p>{t('offersInfo')}</p> : <><p><b>{t('offersNone')}</b></p><p>{t('offersText')}</p></>}</div>
+          {!banned && !automatic && <AlertForm models={[m.id]} price title={t('alTitle')} text={t('alText', { m: m.name })} />}
         </section>
         {(m.variants.length > 0 || m.series?.length > 0) && (
           <section>

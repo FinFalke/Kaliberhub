@@ -9,6 +9,9 @@ const TABLES = [
     plan text not null, interval text not null, club boolean not null, price integer not null, ordered text not null, started text, months integer not null default 0, cancelled text, reminded text)`,
   `create table if not exists invoices (id bigint generated always as identity primary key, subscription bigint not null references subscriptions, issued text not null, company text not null, address text not null,
     plan text not null, club boolean not null, price integer not null, period_from text not null, period_to text not null)`,
+  `create table if not exists alerts (id bigint generated always as identity primary key, email text not null, lang text not null, model text not null, max integer, created timestamptz not null default now(), confirmed timestamptz)`,
+  `create table if not exists offers (id text primary key, model text not null, price integer, state text not null, dealer text not null, town text not null, added timestamptz not null default now())`,
+  'create table if not exists alerts_sent (alert bigint not null references alerts on delete cascade, offer text not null, primary key (alert, offer))',
   'create table if not exists logins (email text not null, at timestamptz not null default now())',
 ];
 export const hasDatabase = () => Boolean(run || process.env.DATABASE_URL);

@@ -30,6 +30,13 @@ To switch it on: 1. TWINT has approved the business in writing (its terms 6.2 ex
 While payment is switched off the page works with invented customers and stores nothing. `api/erinnern.js` runs daily and mails the next payment link seven days before the paid time ends.
 Rules: `src/lib/subscription.js`. Database: `src/server/`. Tests: `npm test`.
 
+## Favourites and offer emails (emails switched off)
+The heart on every gun puts it on `/merkliste/`. That list is stored in the visitor's browser only (`src/lib/favourites.js`).
+Visitors can ask for an email about every new offer for a gun, or only up to a price. They confirm by email (`api/alarm.js`); `api/melden.js` runs daily and sends one email per visitor. Guns that need an Ausnahmebewilligung and machine guns have no form.
+The emails are about the rows of the table `offers` (`src/server/db.js`): the dealers' listings must write one row per gun for sale, price in Rappen, and delete it when the gun is sold. A gun offered again gets a new `id`.
+To switch it on: 1. dealers' guns are in `offers`. 2. `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `SMTP_USER` and `SMTP_PASS` are in Vercel (as for online payment). 3. `ALERTS_ON` is true (`src/lib/alerts.js`). 4. Send yourself a test.
+Google allows 2,000 emails a day per mailbox, 500 while the account is on trial (read December 2026). What does not go out is sent the next day.
+
 ## Accessories with commission links
 `/zubehoer/`, one page per category, per product (`/zubehoer/<category>/<product>/`, its button opens the shop) and per brand (`/zubehoer/marke/<brand>/`). Shops, products and prices are in `src/lib/accessories.js`; the product photos in `public/zubehoer/`, on the lists and product pages, show similar things and are labelled so; products without one show their brand's logo. Descriptions in our own words and the technical data are in `src/lib/product-details.js` (`scripts/build_product_photos.py`, Amazon Berkeley Objects, CC BY 4.0). Category photos are in `public/kategorien/` (`scripts/build_category_photos.py`, credits in `src/data/category-photos.json`).
 When a shop's programme has accepted us, put our commission link into its `prefix` there: all its links change at once. Until then the links work but pay nothing.

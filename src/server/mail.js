@@ -10,12 +10,12 @@ export const readFields = (body, fields) => Object.fromEntries(Object.entries(fi
 export const pageUrl = (path, lang = 'de') => `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'kaliberhub.vercel.app'}/${lang === 'de' ? '' : `${lang}/`}${path}`;
 
 /** Sends a mail through the site's own Google mailbox. Returns 200, 503 (mailbox not set up) or 502 (sending failed). */
-export async function sendMail({ to, replyTo, subject, text }) {
+export async function sendMail({ to, replyTo, subject, text, headers }) {
   const { SMTP_USER, SMTP_PASS, SMTP_HOST = 'smtp.gmail.com', SMTP_PORT = '465' } = process.env;
   if (!SMTP_USER || !SMTP_PASS) return 503;
   try {
     await nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === '465', auth: { user: SMTP_USER, pass: SMTP_PASS } }).sendMail({
-      from: { name: 'KaliberHub', address: SMTP_USER }, to, replyTo, subject: subject.replace(/\s+/g, ' '), text,
+      from: { name: 'KaliberHub', address: SMTP_USER }, to, replyTo, subject: subject.replace(/\s+/g, ' '), text, headers,
     });
     return 200;
   } catch (error) {
@@ -27,6 +27,18 @@ export async function sendMail({ to, replyTo, subject, text }) {
 export const mailUs = (from, subject, text) => sendMail({ to: OFFICE, replyTo: { name: from.name, address: from.email }, subject, text });
 
 const TEXTS = {
+  alertConfirm: {
+    de: ['Bitte bestätigen: E-Mails über neue Angebote', 'Guten Tag\n\nSie möchten eine E-Mail erhalten, wenn es neue Angebote gibt für:\n\n{guns}\n\nBitte bestätigen Sie das mit diesem Link. Er gilt 7 Tage:\n\n{link}\n\nSie haben das nicht verlangt? Dann löschen Sie diese E-Mail, und Sie hören nichts mehr von uns.\n\nKaliberHub'],
+    fr: ['À confirmer: e-mails sur les nouvelles offres', 'Bonjour\n\nVous souhaitez recevoir un e-mail en cas de nouvelles offres pour:\n\n{guns}\n\nVeuillez confirmer avec ce lien. Il est valable 7 jours:\n\n{link}\n\nVous n’avez rien demandé? Supprimez cet e-mail et vous n’entendrez plus parler de nous.\n\nKaliberHub'],
+    it: ['Da confermare: e-mail sulle nuove offerte', 'Buongiorno\n\nDesiderate ricevere un’e-mail quando ci sono nuove offerte per:\n\n{guns}\n\nConfermate con questo link. È valido 7 giorni:\n\n{link}\n\nNon l’avete richiesto? Eliminate questa e-mail e non riceverete altro da noi.\n\nKaliberHub'],
+    en: ['Please confirm: emails about new offers', 'Hello\n\nYou would like an email when there are new offers for:\n\n{guns}\n\nPlease confirm with this link. It is valid for 7 days:\n\n{link}\n\nDid not ask for this? Then delete this email and you will not hear from us again.\n\nKaliberHub'],
+  },
+  alertOffers: {
+    de: ['Neue Angebote für Ihre Waffen', 'Guten Tag\n\nDiese Angebote passen zu Ihren Meldungen:\n\n{offers}\n\nVerkauf und Übergabe erfolgen durch den Händler nach Schweizer Waffenrecht.\n\nMeldungen ändern oder beenden:\n{link}\n\nKaliberHub'],
+    fr: ['Nouvelles offres pour vos armes', 'Bonjour\n\nCes offres correspondent à vos alertes:\n\n{offers}\n\nLa vente et la remise se font par l’armurier, selon le droit suisse sur les armes.\n\nModifier ou arrêter les alertes:\n{link}\n\nKaliberHub'],
+    it: ['Nuove offerte per le vostre armi', 'Buongiorno\n\nQueste offerte corrispondono ai vostri avvisi:\n\n{offers}\n\nVendita e consegna avvengono tramite l’armeria, secondo il diritto svizzero sulle armi.\n\nModificare o terminare gli avvisi:\n{link}\n\nKaliberHub'],
+    en: ['New offers for your guns', 'Hello\n\nThese offers match your alerts:\n\n{offers}\n\nSale and handover are carried out by the dealer, under Swiss gun law.\n\nChange or stop your alerts:\n{link}\n\nKaliberHub'],
+  },
   login: {
     de: ['Ihr Link zum Händlerbereich', 'Guten Tag\n\nMit diesem Link melden Sie sich an. Er gilt 15 Minuten:\n\n{link}\n\nSie haben keinen Link angefordert? Dann können Sie diese E-Mail löschen.\n\nKaliberHub'],
     fr: ['Votre lien pour l’espace professionnel', 'Bonjour\n\nCe lien vous connecte. Il est valable 15 minutes:\n\n{link}\n\nVous n’avez pas demandé de lien? Vous pouvez supprimer cet e-mail.\n\nKaliberHub'],
@@ -47,7 +59,7 @@ const TEXTS = {
   },
 };
 /** Sends one of the texts above to a customer, in their language. */
-export function mailCustomer(kind, to, lang, values) {
+export function mailCustomer(kind, to, lang, values, headers) {
   const [subject, text] = (TEXTS[kind][lang] ?? TEXTS[kind].de).map((s) => s.replace(/\{(\w+)\}/g, (_, k) => values[k]));
-  return sendMail({ to, replyTo: OFFICE, subject, text });
+  return sendMail({ to, replyTo: OFFICE, subject, text, headers });
 }

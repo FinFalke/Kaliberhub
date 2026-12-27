@@ -2,7 +2,7 @@
  * The texts of the Impressum and the privacy page: sections of { head, text }, each [German, French, Italian, English]. A | starts a new paragraph.
  * They describe what the site really does. Change them together with the code, e.g. when online payment is switched on or statistics are added.
  */
-export const LEGAL_DATE = '2026-12-24';
+export const LEGAL_DATE = '2026-12-27';
 
 export const IMPRINT = [
   {
@@ -54,6 +54,15 @@ export const PRIVACY = [
       'Wenn Sie uns schreiben, verwenden wir Ihre Angaben (zum Beispiel Firma, Name, E-Mail-Adresse und Nachricht), um Ihre Anfrage zu beantworten und eine mögliche Zusammenarbeit vorzubereiten. Das Formular läuft über Vercel, unser Postfach liegt bei Google (Google Workspace).|Wir löschen die Nachrichten, wenn wir sie nicht mehr brauchen und keine gesetzliche Pflicht zur Aufbewahrung besteht.',
       'Lorsque vous nous écrivez, nous utilisons vos données (par exemple entreprise, nom, adresse e-mail et message) pour répondre à votre demande et préparer une éventuelle collaboration. Le formulaire passe par Vercel, notre messagerie est hébergée par Google (Google Workspace).|Nous supprimons les messages lorsque nous n’en avons plus besoin et qu’aucune obligation légale de conservation ne s’applique.',
       'Quando ci scrivete, usiamo i vostri dati (per esempio ditta, nome, indirizzo e-mail e messaggio) per rispondere alla vostra richiesta e preparare un’eventuale collaborazione. Il modulo passa da Vercel, la nostra casella di posta è presso Google (Google Workspace).|Cancelliamo i messaggi quando non ci servono più e non vi è alcun obbligo legale di conservazione.', 'If you write to us, we use your details (for example company, name, email address and message) to answer your enquiry and to prepare a possible partnership. The form runs through Vercel, and our mailbox is hosted by Google (Google Workspace).|We delete the messages when we no longer need them and there is no legal duty to keep them.',
+    ],
+  },
+  {
+    head: ['Merkliste und E-Mails über Angebote', 'Favoris et e-mails sur les offres', 'Preferiti ed e-mail sulle offerte', 'Favourites and emails about offers'],
+    text: [
+      'Ihre Merkliste wird nur in Ihrem Browser gespeichert und nicht an uns übertragen.|Wenn Sie E-Mails über neue Angebote bestellen, speichern wir Ihre E-Mail-Adresse, die Sprache, die gewählten Waffenmodelle, Ihren Höchstpreis und welche Angebote wir Ihnen schon gemeldet haben. Wir verwenden diese Angaben nur für diese E-Mails und geben sie nicht an Händler weiter. Die Datenbank liegt bei Neon, die E-Mails verschicken wir über Google.|Nach der Bestätigung Ihrer Adresse merkt sich ein Cookie Ihren Browser für 180 Tage. Nicht bestätigte Anfragen löschen wir nach 7 Tagen, alle übrigen, sobald Sie die Meldung beenden. Das geht mit dem Link in jeder E-Mail.',
+      'Votre liste de favoris est enregistrée uniquement dans votre navigateur et ne nous est pas transmise.|Si vous demandez des e-mails sur les nouvelles offres, nous enregistrons votre adresse e-mail, la langue, les modèles choisis, votre prix maximal et les offres déjà signalées. Nous utilisons ces données uniquement pour ces e-mails et ne les transmettons pas aux armuriers. La base de données se trouve chez Neon, les e-mails sont envoyés par Google.|Après la confirmation de votre adresse, un cookie reconnaît votre navigateur pendant 180 jours. Nous supprimons les demandes non confirmées après 7 jours, les autres dès que vous arrêtez l’alerte. Le lien figurant dans chaque e-mail le permet.',
+      'L’elenco dei preferiti è salvato solo nel vostro browser e non ci viene trasmesso.|Se richiedete e-mail sulle nuove offerte, salviamo il vostro indirizzo e-mail, la lingua, i modelli scelti, il prezzo massimo e le offerte già segnalate. Usiamo questi dati solo per queste e-mail e non li trasmettiamo alle armerie. La banca dati si trova presso Neon, le e-mail vengono inviate tramite Google.|Dopo la conferma dell’indirizzo, un cookie riconosce il vostro browser per 180 giorni. Cancelliamo le richieste non confermate dopo 7 giorni, le altre appena terminate l’avviso. Potete farlo con il link in ogni e-mail.',
+      'Your list of favourites is stored only in your browser and is not sent to us.|If you ask for emails about new offers, we store your email address, the language, the gun models you chose, your maximum price and which offers we have already reported to you. We use these details only for these emails and do not pass them on to dealers. The database is hosted by Neon, and the emails are sent through Google.|Once you have confirmed your address, a cookie remembers your browser for 180 days. We delete unconfirmed requests after 7 days and all others as soon as you stop the alert. You can do that with the link in every email.',
     ],
   },
   {

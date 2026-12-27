@@ -7,6 +7,7 @@ import { Blog } from '../src/components/Blog.jsx';
 import { Booking } from '../src/components/Booking.jsx';
 import { Dealers } from '../src/components/Dealers.jsx';
 import { Events } from '../src/components/Events.jsx';
+import { FavouritesPanel } from '../src/components/Favourites.jsx';
 import { Home } from '../src/components/Home.jsx';
 import { Models } from '../src/components/Models.jsx';
 import { Maker } from '../src/components/Maker.jsx';
@@ -26,6 +27,8 @@ import { EXAMPLES } from '../src/lib/places.js';
 import { PARTNERS } from '../src/lib/partners.js';
 import { startMenu } from '../src/lib/menu-ui.js';
 import { startPlaces } from '../src/lib/places-ui.js';
+import { startAlerts } from '../src/lib/alerts.js';
+import { startFavourites } from '../src/lib/favourites.js';
 import { FAIRS } from '../src/lib/events.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 import { lawExamples, makerId, makerOf, overview, popularBrands, popularModels } from '../src/lib/popular.js';
@@ -102,6 +105,7 @@ function App() {
     view = !p ? <NotFound /> : data.index ? <Partner p={p} sub={sub} guns={data.index} /> : wait;
   }
   else if (hash === 'konto') view = <Shell><main class="wrap searchpage account"><AccountPanel demo /></main></Shell>;
+  else if (hash === 'merkliste') view = <Shell><main class="wrap searchpage"><FavouritesPanel /></main></Shell>;
   else if (hash === 'buchen') view = <Booking />;
   else if (hash === 'quellen') view = data['daten/fotos.json'] ? <Sources photos={data['daten/fotos.json']} /> : wait;
   else if (hash === 'impressum' || hash === 'datenschutz') view = hash === 'impressum' ? <Imprint /> : <Privacy />;
@@ -112,6 +116,8 @@ function App() {
 startContact(null);
 startPlaces();
 startMenu();
+startFavourites();
+startAlerts();
 startCarousels();
 startBooking();
 render(<App />, document.getElementById('app'));
