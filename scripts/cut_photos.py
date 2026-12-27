@@ -9,7 +9,7 @@ from scipy import ndimage
 
 FOLDER = Path(__file__).parent.parent / 'public/fotos'
 # Already on white, and cutting them out would lose thin parts.
-WHITE = 'ak-47-akm benelli-m4 blaser-r8 ruger-10-22 sig-sg-510-stgw-57 sig-sg-550-stgw-90 mauser-98 mauser-k98k sauer-100 sauer-404 sako-85 mauser-m18 steyr-scout haenel-rs9 merkel-rx-helix benelli-argo benelli-super-nova browning-b525 sauer-505'.split()
+WHITE = 'ak-47-akm benelli-m4 blaser-r8 ruger-10-22 sig-sg-510-stgw-57 sig-sg-550-stgw-90 mauser-98 mauser-k98k sauer-100 sauer-404 sako-85 mauser-m18 steyr-scout heckler-and-koch-mr223 haenel-rs9 merkel-rx-helix benelli-argo benelli-super-nova browning-b525 sauer-505'.split()
 # The slower model is better for these.
 HARD = 'browning-bar-hunting canik-tp9 cz-457 cz-75-sp-01 cz-bren-2 sako-trg schmidt-rubin-k31 sig-sauer-p226 sig-sauer-p320 sig-sauer-p365 smith-and-wesson-686 sphinx-3000 springfield-hellcat steyr-aug tikka-t3x walther-pdp'.split()
 # Parts of a picture that are not the gun, as shares of width and height.
