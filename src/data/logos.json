@@ -123,5 +123,23 @@
   "site": "Simple Icons",
   "licence": "CC0 1.0",
   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Olight": {
+  "file": "olight.webp"
+ },
+ "Bushnell": {
+  "file": "bushnell.webp"
+ },
+ "ISOtunes": {
+  "file": "isotunes.webp"
+ },
+ "Alpen Optics": {
+  "file": "alpen-optics.webp"
+ },
+ "Bridgehead Tactical": {
+  "file": "bridgehead-tactical.webp"
+ },
+ "Cytac": {
+  "file": "cytac.webp"
  }
 }
