@@ -2,6 +2,7 @@ import LOGOS from '../data/logos.json';
 import { CATEGORIES, PRICES_READ, SHOPS, pickOf, productBrands, productId, productPhoto, productsOf, shopLink } from '../lib/accessories.js';
 import { LANGS } from '../lib/i18n.js';
 import { categoryPhoto } from '../lib/popular.js';
+import { detailsOf } from '../lib/product-details.js';
 import { useSite } from '../lib/site.js';
 import { BrandLogo, Shell } from './Shell.jsx';
 
@@ -46,6 +47,7 @@ function ProductPage({ p }) {
   const image = productPhoto(p);
   const others = productsOf(p.cat).filter((o) => o !== p).slice(0, 4);
   const { name: shop, pays = true } = SHOPS[p.shop];
+  const details = detailsOf(productId(p), t.lang);
   return (
     <Shell>
       <main class="wrap searchpage acc">
@@ -58,12 +60,14 @@ function ProductPage({ p }) {
             <p class="lead">{p.fact[LANGS.indexOf(t.lang)]}</p>
             <p class="price">{p.price ? chf(p.price) : t('accNoPrice')}</p>
             <p class="actions"><a class="dark" href={shopLink(p)} rel={pays ? 'sponsored' : undefined}>{t('accBuy', { s: shop })}<span class="sr"> ({t('accNew')})</span></a>{pays && <small class="ad">{t('accAd')}</small>}</p>
+            {details && <p>{details.text}</p>}
             <dl>
+              {details?.facts.map(([label, value]) => <><dt>{label}</dt><dd>{value}</dd></>)}
               {p.brand && <><dt>{t('brand')}</dt><dd>{p.brand}</dd></>}
               <dt>{t('category')}</dt><dd><a href={links.accessories(p.cat)}>{t(`acc_${p.cat}`)}</a></dd>
               <dt>{t('accShop')}</dt><dd>{shop}</dd>
             </dl>
-            <p>{t(`accText_${p.cat}`)}</p>
+            <p class="quiet">{t(`accText_${p.cat}`)}</p>
           </section>
         </div>
         {others.length > 0 && <section><h2>{t('accMore', { c: t(`acc_${p.cat}`) })}</h2><div class="grid">{others.map((o) => <Product p={o} />)}</div></section>}

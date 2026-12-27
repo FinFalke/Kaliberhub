@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { CATEGORIES, PRODUCTS, PHOTO_IDS, SHOPS, pickOf, productId, productPhoto, productsOf, shopLink } from '../src/lib/accessories.js';
+import { DETAIL_IDS, detailsOf } from '../src/lib/product-details.js';
 import { LANGS, translator } from '../src/lib/i18n.js';
 
 test('every product is complete', () => {
@@ -36,4 +37,15 @@ test('links are plain until a programme has accepted us, then carry the whole pr
   assert.equal(shopLink(p, { army: { site: 'https://a.example/', prefix: '' } }), `https://a.example/${p.path}`);
   const link = new URL(shopLink(p, { army: { site: 'https://a.example/', prefix: 'https://net.example/c?id=1&ued=' } }));
   assert.equal(link.searchParams.get('ued'), `https://a.example/${p.path}`);
+});
+test('details belong to a product and are complete in every language', () => {
+  const ids = new Set(PRODUCTS.map(productId));
+  for (const id of DETAIL_IDS) {
+    assert.ok(ids.has(id), id);
+    for (const l of LANGS) {
+      const { text, facts } = detailsOf(id, l);
+      assert.ok(text && facts.length, id);
+      for (const [label, value] of facts) assert.ok(label && value && !/undefined|[{}]/.test(value), `${id} ${label}`);
+    }
+  }
 });
