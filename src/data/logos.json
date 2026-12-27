@@ -174,5 +174,14 @@
  },
  "ATA Gear": {
   "file": "ata-gear.webp"
+ },
+ "DryFireMag": {
+  "file": "dryfiremag.webp"
+ },
+ "EUROHUNT": {
+  "file": "eurohunt.webp"
+ },
+ "Lindnerhof Taktik": {
+  "file": "lindnerhof.webp"
  }
 }
