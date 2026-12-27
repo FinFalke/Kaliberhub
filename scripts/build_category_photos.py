@@ -24,6 +24,10 @@ PHOTOS = {
     'feldstecher': ('bino3.jpg', False, None, None, []),
     'kleidung': ('jacket3.jpg', False, None, None, []),
     'schutzbrillen': ('glasses1.jpg', False, None, None, []),
+    # From Unsplash, sent by Stefan on December 27, 2026; originals in the project files, accessories/categories
+    'zielfernrohr': ('zielfernrohr.png', False, None, None, []),
+    'lederholster': ('lederholster.png', False, None, None, [[(298, 499), (305, 503), (323, 524), (322, 549), (331, 582), (330, 594), (318, 589), (289, 560), (289, 502)]]),
+    'tastenfeld': ('tastenfeld.png', False, None, None, []),
 }
 
 if __name__ == '__main__':

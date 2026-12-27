@@ -92,5 +92,26 @@
   "site": "Amazon Berkeley Objects",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "zielfernrohr": {
+  "kind": "visiere",
+  "source": "https://unsplash.com/",
+  "site": "Unsplash",
+  "licence": "Unsplash License",
+  "licenceUrl": "https://unsplash.com/license"
+ },
+ "lederholster": {
+  "kind": "holster",
+  "source": "https://unsplash.com/",
+  "site": "Unsplash",
+  "licence": "Unsplash License",
+  "licenceUrl": "https://unsplash.com/license"
+ },
+ "tastenfeld": {
+  "kind": "tresore",
+  "source": "https://unsplash.com/",
+  "site": "Unsplash",
+  "licence": "Unsplash License",
+  "licenceUrl": "https://unsplash.com/license"
  }
 }

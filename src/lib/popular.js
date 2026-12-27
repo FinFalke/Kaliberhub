@@ -8,8 +8,10 @@ export const TYPES = ['pistolen', 'revolver', 'repetierer', 'halbautomaten', 'un
 export const KINDS = [...MAIN, ...TYPES];
 /** The photo for each category and type; all stand on white (credits in src/data/category-photos.json and models.json). */
 const GUN_PHOTO = { kurzwaffen: 'glock-17', langwaffen: 'schmidt-rubin-k31', flinten: 'benelli-m4', ordonnanz: 'sig-sg-550-stgw-90', luft: 'walther-lg400', pistolen: 'sig-p210', revolver: 'colt-python', repetierer: 'tikka-t3x', halbautomaten: 'browning-bar-hunting', gewehre: 'sako-trg', seriefeuer: 'heckler-and-koch-mp5' };
+/** Accessory categories shown with Stefan's pictures from Unsplash; without an entry here the photo of the same name is back. */
+const NEWER = { visiere: 'zielfernrohr', holster: 'lederholster', tresore: 'tastenfeld' };
 /** Without a photo: `icon`, a drawing in public/. */
-export const categoryPhoto = (kind, icon = 'symbol/langwaffe.svg') => (GUN_PHOTO[kind] ? `fotos/${GUN_PHOTO[kind]}-klein.webp` : PHOTOS[kind] ? `kategorien/${kind}.webp` : icon);
+export const categoryPhoto = (kind, icon = 'symbol/langwaffe.svg') => (GUN_PHOTO[kind] ? `fotos/${GUN_PHOTO[kind]}-klein.webp` : PHOTOS[kind] ? `kategorien/${NEWER[kind] ?? kind}.webp` : icon);
 /** Ordered by how often the brand is searched in Switzerland. */
 const BRANDS = ['SIG Sauer', 'Glock', 'Beretta', 'Blaser', 'Heckler & Koch', 'Walther', 'CZ', 'Steyr', 'Mauser', 'Benelli', 'Tikka', 'Sako', 'Smith & Wesson', 'Ruger', 'Browning', 'Colt'];
 const LAW = {
