@@ -6,6 +6,7 @@ Dealer listings and the reservation checkout can be added later as Astro server 
 - `npm install`, then `npm run dev` to work on it, `npm run build` to build the site into `dist/` (about 17,000 pages, 35 seconds)
 - `npm run data` rebuilds the model data from the files in `sources/` (copied from the project's catalogue folder)
 - `python3 scripts/build_images.py <project-files folder>` rebuilds the pictures (needs Pillow)
+- `python3 scripts/add_photos.py <folder>` adds a folder of finished gun photos with its `credits.csv`; run `build_data.py` afterwards
 - `python3 scripts/build_logos.py <logo folder>` rebuilds the makers' logos
 - `python3 scripts/build_places.py <folder>` loads the dealers and shooting ranges from `dealers.csv` and `ranges.csv`
 - `public/daten/orte.json`: postcode, name and position of every Swiss town (official directory of swisstopo, read December 2026), for the search by distance in `src/lib/nearby.js`

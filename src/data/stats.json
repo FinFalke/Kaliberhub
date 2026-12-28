@@ -41,8 +41,8 @@
    "pistolen": 3,
    "repetierer": 5,
    "seriefeuer": 6,
-   "revolver": 2,
    "gewehre": 2,
+   "revolver": 2,
    "halbautomaten": 2
   },
   "luft": {}

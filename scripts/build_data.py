@@ -30,7 +30,8 @@ PHOTO_ID = {'SIG P220': 'sig-sauer-p220', 'AK-47 / AKM': 'ak-47', 'AR-15': 'ar-1
   'CZ BREN 2': 'cz-806-bren-2', 'Springfield Hellcat': 'springfield-armory-hellcat', 'Mauser 98': 'gewehr-98', 'Schmidt-Rubin K31': 'k31',
   'Luger P08': 'luger-pistol', 'SIG 556': 'sig556', 'Heckler & Koch USP': 'h-and-k-usp', 'Steyr SSG 69': 'ssg-69', 'Browning BAR (hunting)': 'browning-bar',
   'SIG SG 550 (Stgw 90)': 'sig-sg-550', 'SIG SG 510 (Stgw 57)': 'sig-sg-510', 'Sauer 404': 'sauer-404-classic'}
-PHOTO_NOTE = {'Tikka T3x': 'olderT3', 'Glock 45': 'custom', 'SIG MCX': 'olderMcx', 'Canik TP9': 'sfx', 'Glock 34': 'light', 'Heckler & Koch SFP9 (VP9)': 'light', 'Steyr AUG': 'nomag'}
+PHOTO_NOTE = {'Tikka T3x': 'olderT3', 'Glock 45': 'custom', 'SIG MCX': 'olderMcx', 'Canik TP9': 'sfx', 'Glock 34': 'light', 'Heckler & Koch SFP9 (VP9)': 'light', 'Steyr AUG': 'nomag',
+  'hk45': 'compact', 'walther-p5': 'compact', 'sig-sauer-p250': 'p250', 'armalite-ar-15': 'custom', 'glock-22': 'custom', 'cz-scorpion': 'evo'}
 CALIBER = {'.204 Ruger through .500 Jeffery available': '.204 Ruger – .500 Jeffery', '9x19mm Parabellum': '9mm Luger', '5.56x45mm NATO': '5.56×45 NATO', '7.62x51mm NATO': '7.62×51 NATO', '7.5x55mm Swiss': '7.5×55 Swiss'}
 
 # The two search-volume files are bought data and are not in the repository; see README.md.
@@ -50,10 +51,10 @@ exact = {norm(r['model']): r['id'] for r in reversed(rows)}
 photos = {}
 for p in read('photo-credits.csv'):
     if not p['file']: continue
-    gid = PHOTO_ID.get(p['model']) or exact.get(norm(p['model']))
+    gid = p['catalogue_id'] or PHOTO_ID.get(p['model']) or exact.get(norm(p['model']))
     if gid not in byid: print('photo without model:', p['model']); continue
-    photos[gid] = dict(file=slug(p['model']), w=int(p['width']), h=int(p['height']), clean=p['status'] == 'ready', author=p['author'], licence=p['licence'],
-                       licenceUrl=p['licence_url'], source=p['source_page'], cropped='crop' in p['changes'], note=PHOTO_NOTE.get(p['model'], ''))
+    photos[gid] = dict(file=p['catalogue_id'] or slug(p['model']), w=int(p['width']), h=int(p['height']), clean=p['status'] == 'ready', author=p['author'], licence=p['licence'],
+                       licenceUrl=p['licence_url'], source=p['source_page'], cropped='crop' in p['changes'], note=PHOTO_NOTE.get(p['catalogue_id'] or p['model'], ''))
 
 photos['glock-17-gen-5'] = photos['glock-17']  # the picture shows a Gen 5
 
