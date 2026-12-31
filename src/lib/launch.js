@@ -4,7 +4,7 @@
 export const LIVE = false;
 
 /** Shown in the Impressum, in Datenschutz and on invoices. A street address is needed, a post office box is not enough. `extra` (e.g. a company number) may stay empty. */
-export const OWNER = { name: '', street: '', town: '', extra: '' };
+export const OWNER = { name: 'Stefan Fritsch', street: 'Mühlebachstrasse 3', town: '6370 Stans', extra: '' };
 
 export const ownerLines = [OWNER.name, OWNER.street, OWNER.town, OWNER.extra].filter(Boolean);
 export const ownerKnown = Boolean(OWNER.name && OWNER.street && OWNER.town);

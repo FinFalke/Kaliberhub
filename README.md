@@ -70,8 +70,8 @@ Run them in this order. The display case is under CC BY-SA 3.0 because two of it
 kaliberhub.vercel.app always stays hidden from search engines (header in `vercel.json`).
 
 Before the launch:
-- Fill in `OWNER`; the build of the live site fails without it. Have Impressum and Datenschutz (`src/lib/legal.js`) read once by the owner
-- Vercel: change to the Pro plan, the free plan is for non-commercial use only
+- `OWNER` is filled in (Stefan, December 31, 2026). Have Impressum and Datenschutz (`src/lib/legal.js`) read once by the owner
+- Vercel: the launch stays on the free plan (Stefan's decision, December 31, 2026). Change to Pro at the latest with the first income, because the free plan is for non-commercial use only
 - Contact form: `SMTP_USER` and `SMTP_PASS` in Vercel, then send a test
 - Photos with the licence "Permission" in `sources/photo-credits.csv`: get the written permission and the credit line, or take them out
 - Confirm the dealer prices; check the accessory prices and enter the commission links
