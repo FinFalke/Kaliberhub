@@ -75,7 +75,7 @@ Before the launch:
 - Contact form: `SMTP_USER` and `SMTP_PASS` in Vercel, then send a test
 - Photos with the licence "Permission" in `sources/photo-credits.csv`: get the written permission and the credit line, or take them out
 - Confirm the dealer prices; check the accessory prices and enter the commission links
-- Ask the weapons office whether KaliberHub needs a licence, at the latest before the first dealer's guns appear
+- Wait for the weapons office's answer on whether KaliberHub needs a licence: no launch before it (Stefan's decision, December 31, 2026)
 
 The move (needs Stefan's OK):
 1. Vercel > project > Settings > Domains: add `kaliberhub.ch` and `www.kaliberhub.ch`, and let `www` redirect to `kaliberhub.ch`. Vercel shows the exact records for this project.
